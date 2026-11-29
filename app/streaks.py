@@ -337,3 +337,20 @@ def shortest_current_streak(logs, habits, end_date=None):
         (current_streak(logs, habit, end_date=end_date)
          for habit in (habits or [])),
         default=0)
+
+def longest_current_streak_name(logs, habits, end_date=None):
+    """Name of the habit with the longest current streak.
+
+    "" when there are no habits (or no habit has a live streak).
+    First habit wins a tie (creation order), mirroring
+    longest_current_streak.
+    """
+    habits = list(habits or [])
+    if not habits:
+        return ""
+    best_name, best_value = "", 0
+    for habit in habits:
+        streak = current_streak(logs, habit, end_date=end_date)
+        if streak > best_value:
+            best_name, best_value = habit["name"], streak
+    return best_name
