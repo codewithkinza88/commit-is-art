@@ -467,3 +467,12 @@ def count_plants_in_bloom(habits, logs, date_str):
     blooming (or there are no habits).
     """
     return len(names_in_bloom(habits, logs, date_str))
+
+def names_at_seed_stage(habits, logs, date_str):
+    """Names of the plants at the seed stage on a date.
+
+    Wrapper over plants_at_stage with "seed"; [] when no plant
+    is still a seed (or there are no habits). Mirror of
+    names_sprouts, for the seed end of the garden.
+    """
+    return plants_at_stage(habits, logs, date_str, "seed")
