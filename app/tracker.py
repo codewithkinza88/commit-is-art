@@ -641,3 +641,18 @@ def minutes_this_month_for_habit(logs, habit, year, month):
     return sum(minutes_for(logs, habit.get("id"),
                            date(year, month, day).isoformat())
                for day in range(1, days_in_month + 1))
+
+def most_minutes_day_this_month(logs, habits, year, month):
+    """(date, minutes) with the most minutes in a calendar month.
+
+    ("", 0) when nothing was logged that month. Ties go to the
+    most recent day, mirroring best_day_this_month.
+    """
+    days_in_month = calendar.monthrange(year, month)[1]
+    best_date, best_minutes = "", 0
+    for day in range(1, days_in_month + 1):
+        day_str = date(year, month, day).isoformat()
+        minutes = total_minutes_today(logs, habits, day_str)
+        if minutes > 0 and minutes >= best_minutes:
+            best_date, best_minutes = day_str, minutes
+    return best_date, best_minutes
