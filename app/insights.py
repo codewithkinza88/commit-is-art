@@ -327,3 +327,21 @@ def habit_names_by_done_count(logs, habits, end_date=None):
               for habit in habits]
     scored.sort(key=lambda pair: (-pair[1], pair[0]))
     return [name for name, _count in scored]
+
+def habit_with_most_minutes_this_week(logs, habits, end_date=None):
+    """(name, minutes) for the habit with the most minutes this week.
+
+    Minutes over the calendar week Mon..end_date via
+    minutes_this_week_for_habit; ("", 0) when there are no
+    habits (or nothing was logged that week). First habit wins
+    a tie (creation order), mirroring habit_with_most_minutes.
+    """
+    habits = list(habits or [])
+    if not habits:
+        return "", 0
+    best_name, best_minutes = "", 0
+    for habit in habits:
+        minutes = minutes_this_week_for_habit(logs, habit, end_date)
+        if minutes > best_minutes:
+            best_name, best_minutes = habit["name"], minutes
+    return best_name, best_minutes

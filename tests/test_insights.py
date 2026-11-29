@@ -16,6 +16,7 @@ from app.insights import (average_consistency, consistency_message,  # noqa: E40
                           average_minutes_per_habit,
                           habit_names_by_minutes,
                           habit_names_by_done_count,
+                          habit_with_most_minutes_this_week,
                           habit_with_longest_streak,
                           done_rate_this_week,
                           done_rate_for_category,
@@ -316,6 +317,25 @@ def test_habit_names_by_done_count():
           habit_names_by_done_count(logs, [], "2026-11-09") == [])
 
 
+def test_habit_with_most_minutes_this_week():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    h3 = new_habit("Walk", "Health", 0, "🚶", "#BDE0FE", "2026-11-01")
+    logs = {}
+    log_minutes(logs, h1["id"], "2026-11-23", 30)
+    log_minutes(logs, h1["id"], "2026-11-25", 20)
+    log_minutes(logs, h2["id"], "2026-11-25", 40)
+    log_minutes(logs, h1["id"], "2026-11-22", 99)
+    check("pairs the week's top habit with its minutes",
+          habit_with_most_minutes_this_week(logs, [h1, h2, h3], "2026-11-28")
+          == ("Study", 50))
+    check("no habits means an empty pair",
+          habit_with_most_minutes_this_week(logs, [], "2026-11-28") == ("", 0))
+    check("nothing logged this week means an empty pair",
+          habit_with_most_minutes_this_week({}, [h1, h2], "2026-11-28")
+          == ("", 0))
+
+
 if __name__ == "__main__":
     main()
     test_weekly_done_rate()
@@ -333,4 +353,5 @@ if __name__ == "__main__":
     test_habit_with_longest_streak()
     test_done_rate_this_week()
     test_habit_names_by_done_count()
+    test_habit_with_most_minutes_this_week()
     print(f"{PASSED} tests passed")
