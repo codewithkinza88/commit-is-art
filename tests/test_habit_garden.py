@@ -41,6 +41,7 @@ from app.tracker import (  # noqa: E402
     done_count_last_7_days, done_count_this_week,
     minutes_this_week_for_habit, best_day_this_week,
     done_count_last_90_days, minutes_last_90_days_for_habit,
+    is_done_this_week,
     current_streak, daily_summary, last_7_days,
 )
 from app.garden import (  # noqa: E402
@@ -1024,6 +1025,20 @@ def test_minutes_last_90_days_for_habit():
           minutes_last_90_days_for_habit({}, h1, "2026-11-28") == 0)
 
 
+def test_is_done_this_week():
+    habit = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    set_done(logs, habit["id"], "2026-11-25", True)
+    check("a tick mid-week means done this week",
+          is_done_this_week(logs, habit, "2026-11-28") is True)
+    logs2 = {}
+    set_done(logs2, habit["id"], "2026-11-22", True)
+    check("a tick from last Sunday does not count",
+          is_done_this_week(logs2, habit, "2026-11-28") is False)
+    check("no logs means not done this week",
+          is_done_this_week({}, habit, "2026-11-28") is False)
+
+
 if __name__ == "__main__":
     test_add_edit_delete_habit()
     test_tick_and_minutes()
@@ -1092,5 +1107,6 @@ if __name__ == "__main__":
     test_best_day_this_week()
     test_done_count_last_90_days()
     test_minutes_last_90_days_for_habit()
+    test_is_done_this_week()
     print(f"{PASSED} tests passed")
 

@@ -608,3 +608,12 @@ def minutes_last_90_days_for_habit(logs, habit, end_date=None):
     return sum(minutes_for(logs, habit.get("id"),
                            (end - timedelta(days=i)).isoformat())
                for i in range(90))
+
+def is_done_this_week(logs, habit, end_date=None):
+    """True when the habit has any done tick Mon..end_date.
+
+    The calendar-week form of is_done_today: any tick in the
+    week counts, not just today's.
+    """
+    return any(is_done(logs, habit, day)
+               for day in _calendar_week_days(end_date))
