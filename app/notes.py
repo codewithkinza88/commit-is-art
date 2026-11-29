@@ -440,3 +440,12 @@ def notes_this_month_count(notes, year, month):
     written that month.
     """
     return len(notes_this_month(notes, year, month))
+
+def shortest_note_for_habit(notes, habit_id):
+    """Text of the habit's shortest non-empty note.
+
+    "" when the habit has no notes — the text-only mirror of
+    longest_note_for_habit, for the shortest words instead of
+    the longest.
+    """
+    return shortest_note_text(notes or {}, habit_id)
