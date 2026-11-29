@@ -69,3 +69,10 @@ def count_habits_by_category(habits, category):
     The count form of find_habits_by_category.
     """
     return len(find_habits_by_category(habits, category))
+
+def count_habits_by_icon(habits, icon):
+    """How many habits use one icon (0 when none).
+
+    The count form of find_habits_by_icon.
+    """
+    return len(find_habits_by_icon(habits, icon))
