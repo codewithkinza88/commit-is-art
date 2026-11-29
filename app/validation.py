@@ -312,3 +312,18 @@ def validate_day(value):
     if day > MAX_DAY_OF_MONTH:
         return False, 0, "Day cannot be more than 31"
     return True, day, ""
+
+def validate_count(value):
+    """(is_valid, count, error) for a non-negative whole number.
+
+    Mirror of validate_minutes without the daily cap: any
+    non-negative count is valid, and anything below 0 (or
+    non-numeric) is invalid.
+    """
+    try:
+        count = int(value)
+    except (TypeError, ValueError):
+        return False, 0, "Count must be a number"
+    if count < 0:
+        return False, 0, "Count cannot be less than 0"
+    return True, count, ""

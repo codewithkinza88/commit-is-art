@@ -13,7 +13,7 @@ from app.validation import (MAX_NAME_LEN, validate_category,  # noqa: E402
                             validate_habit_days,                         validate_habit_name,
                             validate_icon, validate_minutes, validate_percent, validate_month,
                             validate_day_of_month, validate_hour,
-                            validate_day,
+                            validate_day, validate_count,
                             validate_minute, validate_second,
                             validate_year,
                             validate_habit_id,
@@ -244,6 +244,19 @@ def test_validate_day():
           == (False, 0, "Day cannot be more than 31"))
 
 
+def test_validate_count():
+    check("a count of 5 is valid",
+          validate_count(5) == (True, 5, ""))
+    check("a non-numeric count is invalid",
+          validate_count("five")
+          == (False, 0, "Count must be a number"))
+    check("a count below 0 is invalid",
+          validate_count(-1)
+          == (False, 0, "Count cannot be less than 0"))
+    check("a count of 0 is valid",
+          validate_count(0) == (True, 0, ""))
+
+
 if __name__ == "__main__":
     main()
     test_validate_note_text()
@@ -262,4 +275,5 @@ if __name__ == "__main__":
     test_validate_second()
     test_validate_year()
     test_validate_day()
+    test_validate_count()
     print(f"{PASSED} tests passed")
