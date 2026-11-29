@@ -39,7 +39,7 @@ from app.tracker import (  # noqa: E402
     first_done_date,
     done_count_today, done_count_yesterday, is_done_today,
     done_count_last_7_days, done_count_this_week,
-    minutes_this_week_for_habit,
+    minutes_this_week_for_habit, best_day_this_week,
     current_streak, daily_summary, last_7_days,
 )
 from app.garden import (  # noqa: E402
@@ -977,6 +977,23 @@ def test_minutes_this_week_for_habit():
           minutes_this_week_for_habit({}, h1, "2026-11-28") == 0)
 
 
+def test_best_day_this_week():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    log_minutes(logs, h1["id"], "2026-11-23", 30)
+    log_minutes(logs, h1["id"], "2026-11-25", 40)
+    log_minutes(logs, h1["id"], "2026-11-28", 40)
+    log_minutes(logs, h1["id"], "2026-11-22", 99)
+    check("the best day of the week is found",
+          best_day_this_week(logs, [h1], "2026-11-28")
+          == ("2026-11-28", 40))
+    check("a tie goes to the most recent day",
+          best_day_this_week(logs, [h1], "2026-11-25")
+          == ("2026-11-25", 40))
+    check("nothing logged this week means an empty best day",
+          best_day_this_week({}, [h1], "2026-11-28") == ("", 0))
+
+
 if __name__ == "__main__":
     test_add_edit_delete_habit()
     test_tick_and_minutes()
@@ -1042,5 +1059,6 @@ if __name__ == "__main__":
     test_done_count_last_7_days()
     test_done_count_this_week()
     test_minutes_this_week_for_habit()
+    test_best_day_this_week()
     print(f"{PASSED} tests passed")
 

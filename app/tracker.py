@@ -566,3 +566,16 @@ def minutes_this_week_for_habit(logs, habit, end_date=None):
     """
     return sum(minutes_for(logs, habit.get("id"), day)
                for day in _calendar_week_days(end_date))
+
+def best_day_this_week(logs, habits, end_date=None):
+    """(date, minutes) with the most minutes in the calendar week.
+
+    ("", 0) when nothing was logged that week. The calendar-week
+    form of best_day_last_7_days; ties go to the most recent day.
+    """
+    best_date, best_minutes = "", 0
+    for day_str in _calendar_week_days(end_date):
+        minutes = total_minutes_today(logs, habits, day_str)
+        if minutes > 0 and minutes >= best_minutes:
+            best_date, best_minutes = day_str, minutes
+    return best_date, best_minutes
