@@ -449,3 +449,12 @@ def shortest_note_for_habit(notes, habit_id):
     the longest.
     """
     return shortest_note_text(notes or {}, habit_id)
+
+def first_note_for_habit(notes, habit_id):
+    """Text of the habit's earliest non-empty note.
+
+    "" when the habit has no notes — the text-only mirror of
+    longest_note_for_habit, for the first words instead of the
+    longest.
+    """
+    return earliest_note_text(notes or {}, habit_id)

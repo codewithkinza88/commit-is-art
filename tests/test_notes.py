@@ -13,7 +13,7 @@ from app.notes import (MAX_NOTE_LEN, add_note, count_notes,  # noqa: E402
                        latest_note, latest_note_date, latest_note_text,
                        earliest_note, earliest_note_text,
                        longest_note, longest_note_for_habit,
-                       shortest_note_for_habit,
+                       shortest_note_for_habit, first_note_for_habit,
                                                              longest_note_text,
                                                              notes_count_this_week,
                        notes_for_day, notes_for_habit, notes_on_date,
@@ -540,6 +540,19 @@ def test_shortest_note_for_habit():
           shortest_note_for_habit(notes, "h9") == "")
 
 
+def test_first_note_for_habit():
+    notes = {}
+    add_note(notes, "h1", "2026-11-03", "Read chapter 3")
+    add_note(notes, "h1", "2026-11-12", "Finished chapter 4")
+    add_note(notes, "h2", "2026-11-12", "Watered the plants")
+    check("reads the first note for the habit",
+          first_note_for_habit(notes, "h1") == "Read chapter 3")
+    check("another habit's first note is separate",
+          first_note_for_habit(notes, "h2") == "Watered the plants")
+    check("a habit with no notes has no first note",
+          first_note_for_habit(notes, "h9") == "")
+
+
 if __name__ == "__main__":
     main()
     test_latest_note()
@@ -574,4 +587,5 @@ if __name__ == "__main__":
     test_notes_this_month()
     test_notes_this_month_count()
     test_shortest_note_for_habit()
+    test_first_note_for_habit()
     print(f"{PASSED} tests passed")
