@@ -19,6 +19,7 @@ from app.habits import (  # noqa: E402
     habits_without_target, habit_ids, habits_with_icon,
     archived_habit_names, longest_habit_name,
     shortest_habit_name, archived_habit_ids,
+    habit_names_sorted,
     count_archived, total_target_minutes,
     clone_habit, habit_age_days, validate_effort,
 )
@@ -905,6 +906,17 @@ def test_active_habit_names():
           active_habit_names([]) == [])
 
 
+def test_habit_names_sorted():
+    habits = [new_habit("Study DSA", "Study", 60, "📚", "#A5D8FF", "2026-11-01"),
+              new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")]
+    check("names come back sorted alphabetically",
+          habit_names_sorted(habits) == ["Read", "Study DSA"])
+    check("a single name sorts to itself",
+          habit_names_sorted(habits[:1]) == ["Study DSA"])
+    check("no habits means no names",
+          habit_names_sorted([]) == [])
+
+
 if __name__ == "__main__":
     test_add_edit_delete_habit()
     test_tick_and_minutes()
@@ -965,5 +977,6 @@ if __name__ == "__main__":
     test_done_count_yesterday()
     test_best_day_last_30_days()
     test_active_habit_names()
+    test_habit_names_sorted()
     print(f"{PASSED} tests passed")
 

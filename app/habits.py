@@ -344,3 +344,11 @@ def active_habit_names(habits):
     archived (or there are no habits).
     """
     return [h.get("name", "") for h in active_habits(habits)]
+
+def habit_names_sorted(habits):
+    """Habit names sorted alphabetically.
+
+    The sorted form of habit_names, which keeps creation order;
+    [] when there are no habits.
+    """
+    return sorted(habit_names(habits))
