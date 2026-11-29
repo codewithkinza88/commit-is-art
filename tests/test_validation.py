@@ -12,7 +12,7 @@ from app.validation import (MAX_NAME_LEN, validate_category,  # noqa: E402
                             validate_colour, validate_date_str,
                             validate_habit_days,                         validate_habit_name,
                             validate_icon, validate_minutes, validate_percent, validate_month,
-                            validate_day_of_month,
+                            validate_day_of_month, validate_hour,
                             validate_habit_id,
                             validate_note_text,                         validate_target_minutes,
                             validate_search_query,
@@ -174,6 +174,17 @@ def test_validate_day_of_month():
           == (False, 31, "Day cannot be more than 31"))
 
 
+def test_validate_hour():
+    check("an hour in range is valid",
+          validate_hour(12) == (True, 12, ""))
+    check("a non-numeric hour is invalid",
+          validate_hour("noon") == (False, 0, "Hour must be a number"))
+    check("an hour below 0 is invalid",
+          validate_hour(-1) == (False, 0, "Hour cannot be less than 0"))
+    check("an hour over 23 is capped at 23",
+          validate_hour(24) == (False, 23, "Hour cannot be more than 23"))
+
+
 if __name__ == "__main__":
     main()
     test_validate_note_text()
@@ -187,4 +198,5 @@ if __name__ == "__main__":
     test_validate_search_query()
     test_validate_month()
     test_validate_day_of_month()
+    test_validate_hour()
     print(f"{PASSED} tests passed")
