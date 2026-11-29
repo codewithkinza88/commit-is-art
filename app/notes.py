@@ -424,3 +424,11 @@ def notes_for_habit_today(notes, habit_id, date_str):
     return [(day, text)
             for day, text in notes_for_habit(notes or {}, habit_id)
             if day == date_str]
+
+def notes_this_month(notes, year, month):
+    """(date, habit_id, text) for non-empty notes in a calendar month.
+
+    The list form beside notes_in_month, ordered by date then
+    habit id; [] when nothing was written that month.
+    """
+    return notes_in_month(notes or {}, year, month)

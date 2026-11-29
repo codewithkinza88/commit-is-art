@@ -22,7 +22,7 @@ from app.notes import (MAX_NOTE_LEN, add_note, count_notes,  # noqa: E402
                        notes_for_habit_today,
                        notes_for_habit_last_14_days,
                        notes_for_habit_last_30_days, notes_this_week,
-                       notes_this_week_count,
+                       notes_this_week_count, notes_this_month,
                        notes_count_last_7_days,
                        notes_count_last_14_days,
                        notes_count_last_30_days,
@@ -496,6 +496,22 @@ def test_notes_for_habit_today():
           notes_for_habit_today(notes, "h9", "2026-11-12") == [])
 
 
+def test_notes_this_month():
+    notes = {}
+    add_note(notes, "h1", "2026-11-23", "Read chapter 3")
+    add_note(notes, "h1", "2026-10-22", "Old note")
+    add_note(notes, "h2", "2026-11-28", "Watered the plants")
+    check("lists the notes of the calendar month",
+          notes_this_month(notes, 2026, 11)
+          == [("2026-11-23", "h1", "Read chapter 3"),
+              ("2026-11-28", "h2", "Watered the plants")])
+    check("notes from another month are listed for that month",
+          notes_this_month(notes, 2026, 10)
+          == [("2026-10-22", "h1", "Old note")])
+    check("no notes this month means an empty list",
+          notes_this_month({}, 2026, 11) == [])
+
+
 if __name__ == "__main__":
     main()
     test_latest_note()
@@ -527,4 +543,5 @@ if __name__ == "__main__":
     test_notes_this_week_count()
     test_longest_note_for_habit()
     test_notes_for_habit_today()
+    test_notes_this_month()
     print(f"{PASSED} tests passed")
