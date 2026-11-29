@@ -556,3 +556,13 @@ def done_count_this_week(logs, habits, end_date=None):
     """
     return sum(done_count_today(logs, habits, day)
                for day in _calendar_week_days(end_date))
+
+def minutes_this_week_for_habit(logs, habit, end_date=None):
+    """Minutes for one habit in the calendar week Mon..end_date.
+
+    Sums minutes_for over the week; 0 when the habit logged
+    nothing that week. Mirror of minutes_for_habit_last_7_days,
+    but for the calendar week.
+    """
+    return sum(minutes_for(logs, habit.get("id"), day)
+               for day in _calendar_week_days(end_date))

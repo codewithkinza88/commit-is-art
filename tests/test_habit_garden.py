@@ -39,6 +39,7 @@ from app.tracker import (  # noqa: E402
     first_done_date,
     done_count_today, done_count_yesterday, is_done_today,
     done_count_last_7_days, done_count_this_week,
+    minutes_this_week_for_habit,
     current_streak, daily_summary, last_7_days,
 )
 from app.garden import (  # noqa: E402
@@ -962,6 +963,20 @@ def test_done_count_this_week():
           done_count_this_week({}, [h1, h2], "2026-11-28") == 0)
 
 
+def test_minutes_this_week_for_habit():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    log_minutes(logs, h1["id"], "2026-11-23", 30)
+    log_minutes(logs, h1["id"], "2026-11-25", 20)
+    log_minutes(logs, h1["id"], "2026-11-22", 10)
+    check("sums the minutes of the calendar week",
+          minutes_this_week_for_habit(logs, h1, "2026-11-28") == 50)
+    check("only Monday's minutes count on a Monday",
+          minutes_this_week_for_habit(logs, h1, "2026-11-23") == 30)
+    check("no minutes this week means 0",
+          minutes_this_week_for_habit({}, h1, "2026-11-28") == 0)
+
+
 if __name__ == "__main__":
     test_add_edit_delete_habit()
     test_tick_and_minutes()
@@ -1026,5 +1041,6 @@ if __name__ == "__main__":
     test_is_done_today()
     test_done_count_last_7_days()
     test_done_count_this_week()
+    test_minutes_this_week_for_habit()
     print(f"{PASSED} tests passed")
 
