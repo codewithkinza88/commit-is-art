@@ -486,3 +486,21 @@ def done_count_yesterday(logs, habits, end_date=None):
         end = end_date or date.today()
     yesterday = (end - timedelta(days=1)).isoformat()
     return done_count_today(logs, habits, yesterday)
+
+def best_day_last_30_days(logs, habits, end_date=None):
+    """(date, minutes) with the most minutes in the last 30 days.
+
+    ("", 0) when nothing was logged in the window. The 30-day
+    form of best_day_last_7_days; ties go to the most recent day.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    best_date, best_minutes = "", 0
+    for i in range(29, -1, -1):
+        day_str = (end - timedelta(days=i)).isoformat()
+        minutes = total_minutes_today(logs, habits, day_str)
+        if minutes > 0 and minutes >= best_minutes:
+            best_date, best_minutes = day_str, minutes
+    return best_date, best_minutes

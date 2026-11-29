@@ -31,6 +31,7 @@ from app.tracker import (  # noqa: E402
     minutes_for_habit_last_30_days,
     minutes_for_habit_yesterday, is_done_yesterday,
     days_done_this_month, best_day_this_month, best_day_last_7_days,
+    best_day_last_30_days,
     best_day_by_minutes, days_done_this_week, days_done_last_7_days,
     days_done_last_14_days, days_done_last_30_days,
     first_done_date,
@@ -871,6 +872,25 @@ def test_done_count_yesterday():
           done_count_yesterday({}, [h1, h2], "2026-11-09") == 0)
 
 
+def test_best_day_last_30_days():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    log_minutes(logs, h1["id"], "2026-11-09", 30)
+    log_minutes(logs, h1["id"], "2026-10-20", 40)
+    log_minutes(logs, h1["id"], "2026-10-09", 50)
+    check("the best day in the last 30 days is found",
+          best_day_last_30_days(logs, [h1], "2026-11-09")
+          == ("2026-10-20", 40))
+    logs2 = {}
+    log_minutes(logs2, h1["id"], "2026-11-08", 25)
+    log_minutes(logs2, h1["id"], "2026-11-09", 25)
+    check("a tie goes to the most recent day",
+          best_day_last_30_days(logs2, [h1], "2026-11-09")
+          == ("2026-11-09", 25))
+    check("nothing logged means an empty best day",
+          best_day_last_30_days({}, [h1], "2026-11-09") == ("", 0))
+
+
 if __name__ == "__main__":
     test_add_edit_delete_habit()
     test_tick_and_minutes()
@@ -929,5 +949,6 @@ if __name__ == "__main__":
     test_days_done_last_30_days()
     test_minutes_for_habit_last_30_days()
     test_done_count_yesterday()
+    test_best_day_last_30_days()
     print(f"{PASSED} tests passed")
 
