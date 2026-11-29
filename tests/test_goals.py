@@ -14,7 +14,7 @@ from app.tracker import log_minutes  # noqa: E402
 from app.goals import (minutes_in_last_7_days, weekly_goal_progress,  # noqa: E402
                        weekly_goal_warning, weekly_goal_remaining,
                        weekly_goal_reached, weekly_goal_percent,
-                       weekly_goal_minutes)
+                       weekly_goal_minutes, weekly_goal_target)
 
 PASSED = 0
 
@@ -118,6 +118,18 @@ def test_weekly_goal_minutes():
           weekly_goal_minutes(logs, habit, 0, date(2026, 11, 7)) == 30)
 
 
+def test_weekly_goal_target():
+    habit = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    log_minutes(logs, habit["id"], "2026-11-07", 30)
+    check("the goal target is read",
+          weekly_goal_target(logs, habit, 60, date(2026, 11, 7)) == 60)
+    check("no goal means a target of 0",
+          weekly_goal_target(logs, habit, 0, date(2026, 11, 7)) == 0)
+    check("a negative target is read as 0",
+          weekly_goal_target(logs, habit, -10, date(2026, 11, 7)) == 0)
+
+
 if __name__ == "__main__":
     test_minutes_in_last_7_days()
     test_weekly_goal_progress()
@@ -127,4 +139,5 @@ if __name__ == "__main__":
     test_weekly_goal_reached()
     test_weekly_goal_percent()
     test_weekly_goal_minutes()
+    test_weekly_goal_target()
     print(f"{PASSED} tests passed")

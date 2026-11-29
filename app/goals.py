@@ -92,3 +92,12 @@ def weekly_goal_minutes(logs, habit, weekly_target_minutes, end_date=None):
     """
     return int(weekly_goal_progress(logs, habit, weekly_target_minutes,
                                     end_date)["minutes"])
+
+def weekly_goal_target(logs, habit, weekly_target_minutes, end_date=None):
+    """The weekly minutes goal itself (int, 0 when there is no goal).
+
+    The "target" of weekly_goal_progress — the accessor form
+    beside weekly_goal_minutes.
+    """
+    return int(weekly_goal_progress(logs, habit, weekly_target_minutes,
+                                    end_date)["target"])
