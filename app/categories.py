@@ -84,3 +84,16 @@ def best_category_minutes(logs, habits, date_str):
     """
     entry = best_category(logs, habits, date_str)
     return entry["minutes"] if entry else 0
+
+def worst_category(logs, habits, date_str):
+    """The category with the lowest % done today (None if no habits).
+
+    Mirror of best_category with min instead of max over the same
+    (percent, minutes, category) key, so ties break by fewest
+    minutes then smallest category name.
+    """
+    summary = category_summary(logs, habits, date_str)
+    if not summary:
+        return None
+    return min(summary.values(),
+               key=lambda e: (e["percent"], e["minutes"], e["category"]))

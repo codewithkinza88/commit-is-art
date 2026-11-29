@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app.habits import new_habit  # noqa: E402
 from app.tracker import set_done, log_minutes  # noqa: E402
-from app.categories import best_category, category_summary, legend_categories, total_minutes_by_category, categories_used, count_categories, best_category_minutes  # noqa: E402
+from app.categories import best_category, category_summary, legend_categories, total_minutes_by_category, categories_used, count_categories, best_category_minutes, worst_category  # noqa: E402
 
 PASSED = 0
 
@@ -117,6 +117,22 @@ def test_best_category_minutes():
           best_category_minutes(logs2, [h1], "2026-11-09") == 0)
 
 
+def test_worst_category():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-09", True)
+    log_minutes(logs, h1["id"], "2026-11-09", 30)
+    check("the category with the lowest percent done is worst",
+          worst_category(logs, [h1, h2], "2026-11-09")["category"] == "Books")
+    check("no habits means no worst category",
+          worst_category(logs, [], "2026-11-09") is None)
+    logs2 = {}
+    log_minutes(logs2, h1["id"], "2026-11-09", 30)
+    check("a tie at 0 percent breaks by fewest minutes",
+          worst_category(logs2, [h1, h2], "2026-11-09")["category"] == "Books")
+
+
 if __name__ == "__main__":
     test_category_summary()
     test_best_category()
@@ -125,4 +141,5 @@ if __name__ == "__main__":
     test_categories_used()
     test_count_categories()
     test_best_category_minutes()
+    test_worst_category()
     print(f"{PASSED} tests passed")
