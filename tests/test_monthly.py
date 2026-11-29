@@ -22,7 +22,8 @@ from app.monthly import (average_minutes_on_logged_days,  # noqa: E402
                          average_minutes_this_month,
                          total_done_this_month,
                          best_day_in_month,
-                         total_minutes_in_month)
+                         total_minutes_in_month,
+                         total_done_this_year)
 
 PASSED = 0
 
@@ -345,6 +346,21 @@ def test_total_minutes_in_month():
           total_minutes_in_month({}, [h1], 2026, 11) == 0)
 
 
+def test_total_done_this_year():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-08", True)
+    set_done(logs, h1["id"], "2026-11-09", True)
+    set_done(logs, h1["id"], "2026-12-25", True)
+    set_done(logs, h1["id"], "2025-01-05", True)
+    check("counts the done ticks of the year",
+          total_done_this_year(logs, [h1], 2026) == 3)
+    check("a tick from another year does not count",
+          total_done_this_year(logs, [h1], 2025) == 1)
+    check("no done ticks in the year means 0",
+          total_done_this_year({}, [h1], 2026) == 0)
+
+
 if __name__ == "__main__":
     test_monthly_november()
     test_monthly_february_leap_year()
@@ -368,4 +384,5 @@ if __name__ == "__main__":
     test_total_done_this_month()
     test_best_day_in_month()
     test_total_minutes_in_month()
+    test_total_done_this_year()
     print(f"{PASSED} tests passed")

@@ -279,3 +279,11 @@ def total_minutes_in_month(logs, habits, year, month):
     return sum(total_minutes_today(logs, habits,
                                    date(year, month, day).isoformat())
                for day in range(1, days_in_month + 1))
+
+def total_done_this_year(logs, habits, year):
+    """Count of done ticks in a calendar year (0 when none).
+
+    Sums total_done_this_month over all twelve months.
+    """
+    return sum(total_done_this_month(logs, habits, year, month)
+               for month in range(1, 13))
