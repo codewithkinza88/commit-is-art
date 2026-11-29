@@ -83,3 +83,13 @@ def badge_emojis(logs, habits, date_str):
     """
     return [badge["emoji"]
             for badge in badges_for(logs, habits, date_str)]
+
+def badge_keys(logs, habits, date_str):
+    """Keys of the badges earned up to and including date_str.
+
+    [key for each badge in badges_for], in award order; [] when
+    nothing is earned yet (or there are no habits). Mirror of
+    badge_labels.
+    """
+    return [badge["key"]
+            for badge in badges_for(logs, habits, date_str)]
