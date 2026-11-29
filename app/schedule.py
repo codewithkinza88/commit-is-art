@@ -258,3 +258,22 @@ def count_due_next_week(habits, end_date=None):
     The count form of due_next_week_names.
     """
     return len(due_next_week_names(habits, end_date))
+
+def due_tomorrow_habit_names(habits, end_date=None):
+    """Names of the habits due tomorrow, from end_date.
+
+    Tomorrow is the day after end_date; a habit without "days"
+    is due every day, so it always counts. Creation order is
+    kept; [] when nothing is due tomorrow (or there are no
+    habits). The date-based form beside due_tomorrow_names.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    tomorrow = end + _timedelta(days=1)
+    return [habit.get("name", "")
+            for habit in habits_due_on(habits or [], tomorrow.weekday())]

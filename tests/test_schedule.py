@@ -17,6 +17,7 @@ from app.schedule import (count_due_every_day, count_due_on_weekday,
                           habits_not_due_today, habits_not_due_tomorrow,
                           due_today_names, due_tomorrow_names,
                           due_this_week_names, due_next_week_names,
+                          due_tomorrow_habit_names,
                           count_due_next_week,
                           habits_due_tomorrow, count_due_today_done,
                           habits_due_on_weekday_name,
@@ -378,6 +379,23 @@ def test_count_due_next_week():
           count_due_next_week([], "2026-11-28") == 0)
 
 
+def test_due_tomorrow_habit_names():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    h3 = new_habit("Walk", "Health", 0, "🚶", "#BDE0FE", "2026-11-01")
+    h1["days"] = [0]
+    h2["days"] = [6]
+    habits = [h1, h2, h3]
+    check("names the habits due on Sunday from Saturday",
+          due_tomorrow_habit_names(habits, "2026-11-28")
+          == ["Read", "Walk"])
+    check("Sunday wraps to Monday for tomorrow",
+          due_tomorrow_habit_names(habits, "2026-11-29")
+          == ["Study", "Walk"])
+    check("no habits means no names",
+          due_tomorrow_habit_names([], "2026-11-28") == [])
+
+
 if __name__ == "__main__":
     main()
     test_due_this_week()
@@ -402,4 +420,5 @@ if __name__ == "__main__":
     test_due_this_week_names()
     test_due_next_week_names()
     test_count_due_next_week()
+    test_due_tomorrow_habit_names()
     print(f"{PASSED} tests passed")
