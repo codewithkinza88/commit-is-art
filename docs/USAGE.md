@@ -193,3 +193,12 @@ the month gets a done rate and an average over the days elapsed,
 and next week's due habits are named. Notes can be listed for the
 week, the garden names its blooming plants, and minutes, seconds
 and years get their own checks.
+
+## The month, the year and tomorrow 🌱 (version 1.20.0)
+
+One habit gets its own done count, minutes, best day and
+done-this-month answer, the last 30 days get their own counts,
+and the year gets a done total. The garden names its seeds and
+reads its blooming share, notes can be listed for the month,
+and tomorrow's due habits are named. Days are checked strictly
+1..31 and counts must be non-negative.

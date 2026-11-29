@@ -2,6 +2,17 @@
 
 All notable changes to Habit Garden are listed here.
 
+## 2026-11-29 — The month, the year and tomorrow (version 1.20.0)
+
+- Month, one habit: `done_count_this_month_for_habit()` counts the done ticks, `minutes_this_month_for_habit()` sums the minutes, `most_minutes_day_this_month()` finds the best day and `is_done_this_month()` says whether the habit was done at all that month.
+- Last 30 days, one habit: `done_count_last_30_days_for_habit()` counts the done ticks and `minutes_last_30_days_for_habit()` sums the minutes over the last 30 days.
+- Insights: `habit_names_by_done_count()` sorts the habits by done ticks, `habit_with_most_minutes_this_week()` pairs the week's top habit with its minutes, `done_rate_last_7_days()` is the last-7-days done rate and `average_done_rate()` averages every habit's done rate.
+- Streaks and categories: `longest_best_streak_name()` names the longest best streak and `average_best_streak_value()` reads its exact mean, `category_with_lowest_done_rate()` finds the week's weakest category and `count_categories_with_done()` counts the categories with a done tick.
+- Month and year: `best_day_in_month()` finds the month's best day, `total_minutes_in_month()` sums the month's minutes and `total_done_this_year()` counts the year's done ticks.
+- Garden and notes: `names_at_seed_stage()` names the seeds, `count_blooming_plants()` counts the blooming plants and `garden_bloom_percent()` reads the blooming share, `notes_this_month()` lists the month's notes with `notes_this_month_count()`, and `shortest_note_for_habit()` and `first_note_for_habit()` read the shortest and first note.
+- Schedule and validation: `due_tomorrow_habit_names()` names the habits due tomorrow with `count_habits_due_tomorrow()`, and `validate_day()` checks a day 1..31 strictly while `validate_count()` checks a non-negative count.
+- Export: `habits_text_for_date()` gives one "name: done/total" line per habit for a single date, as text.
+
 ## 2026-11-28 — This week, the month and next week (version 1.19.0)
 
 - This week: `done_count_this_week()`, `minutes_this_week_for_habit()`, `best_day_this_week()` and `is_done_this_week()` track the calendar week Mon..today, `done_rate_this_week()` is the week's done rate, and `best_category_by_done_rate()` finds the week's best category.
