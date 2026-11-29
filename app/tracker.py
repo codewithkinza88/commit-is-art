@@ -531,3 +531,28 @@ def done_count_last_7_days(logs, habits, end_date=None):
     return sum(done_count_today(logs, habits,
                                 (end - timedelta(days=i)).isoformat())
                for i in range(7))
+
+def _calendar_week_days(end_date=None):
+    """ISO date strings for the calendar week Mon..end_date.
+
+    The week starts on Monday; end_date may be a date or an ISO
+    string (default today). Used by the *_this_week helpers.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    monday = end - timedelta(days=end.weekday())
+    return [(monday + timedelta(days=i)).isoformat()
+            for i in range(end.weekday() + 1)]
+
+
+def done_count_this_week(logs, habits, end_date=None):
+    """Done ticks in the calendar week Mon..end_date (0 when none).
+
+    Sums done_count_today over the week; mirror of
+    done_count_last_7_days, but for the calendar week instead of
+    a rolling window.
+    """
+    return sum(done_count_today(logs, habits, day)
+               for day in _calendar_week_days(end_date))

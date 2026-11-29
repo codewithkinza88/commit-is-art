@@ -38,7 +38,7 @@ from app.tracker import (  # noqa: E402
     days_done_last_14_days, days_done_last_30_days,
     first_done_date,
     done_count_today, done_count_yesterday, is_done_today,
-    done_count_last_7_days,
+    done_count_last_7_days, done_count_this_week,
     current_streak, daily_summary, last_7_days,
 )
 from app.garden import (  # noqa: E402
@@ -946,6 +946,22 @@ def test_done_count_last_7_days():
           done_count_last_7_days({}, [h1, h2], "2026-11-09") == 0)
 
 
+def test_done_count_this_week():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-23", True)
+    set_done(logs, h1["id"], "2026-11-24", True)
+    set_done(logs, h2["id"], "2026-11-28", True)
+    set_done(logs, h1["id"], "2026-11-22", True)
+    check("counts the done ticks of the calendar week",
+          done_count_this_week(logs, [h1, h2], "2026-11-28") == 3)
+    check("a tick from the previous Sunday does not count",
+          done_count_this_week(logs, [h1, h2], "2026-11-23") == 1)
+    check("no done ticks this week means 0",
+          done_count_this_week({}, [h1, h2], "2026-11-28") == 0)
+
+
 if __name__ == "__main__":
     test_add_edit_delete_habit()
     test_tick_and_minutes()
@@ -1009,5 +1025,6 @@ if __name__ == "__main__":
     test_habit_names_sorted()
     test_is_done_today()
     test_done_count_last_7_days()
+    test_done_count_this_week()
     print(f"{PASSED} tests passed")
 
