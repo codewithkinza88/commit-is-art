@@ -251,3 +251,10 @@ def due_next_week_names(habits, end_date=None):
                for i in range(7)):
             names.append(habit.get("name", ""))
     return names
+
+def count_due_next_week(habits, end_date=None):
+    """How many habits are due next week (0 when none).
+
+    The count form of due_next_week_names.
+    """
+    return len(due_next_week_names(habits, end_date))
