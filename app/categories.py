@@ -76,3 +76,11 @@ def count_categories(habits):
     The count form of categories_used.
     """
     return len(categories_used(habits))
+
+def best_category_minutes(logs, habits, date_str):
+    """Minutes of the best category on a date (0 when no habits).
+
+    The minutes of the entry best_category returns.
+    """
+    entry = best_category(logs, habits, date_str)
+    return entry["minutes"] if entry else 0

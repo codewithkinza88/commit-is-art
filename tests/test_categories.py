@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app.habits import new_habit  # noqa: E402
 from app.tracker import set_done, log_minutes  # noqa: E402
-from app.categories import best_category, category_summary, legend_categories, total_minutes_by_category, categories_used, count_categories  # noqa: E402
+from app.categories import best_category, category_summary, legend_categories, total_minutes_by_category, categories_used, count_categories, best_category_minutes  # noqa: E402
 
 PASSED = 0
 
@@ -101,6 +101,22 @@ def test_count_categories():
           count_categories([]) == 0)
 
 
+def test_best_category_minutes():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-09", True)
+    log_minutes(logs, h1["id"], "2026-11-09", 30)
+    check("the best category's minutes are read",
+          best_category_minutes(logs, [h1, h2], "2026-11-09") == 30)
+    check("no habits means 0 minutes",
+          best_category_minutes(logs, [], "2026-11-09") == 0)
+    logs2 = {}
+    set_done(logs2, h1["id"], "2026-11-09", True)
+    check("a best category with no minutes reads 0",
+          best_category_minutes(logs2, [h1], "2026-11-09") == 0)
+
+
 if __name__ == "__main__":
     test_category_summary()
     test_best_category()
@@ -108,4 +124,5 @@ if __name__ == "__main__":
     test_legend_categories()
     test_categories_used()
     test_count_categories()
+    test_best_category_minutes()
     print(f"{PASSED} tests passed")
