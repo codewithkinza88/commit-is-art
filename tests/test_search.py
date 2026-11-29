@@ -12,6 +12,7 @@ from app.habits import new_habit  # noqa: E402
 from app.search import (count_matches, find_habits,  # noqa: E402
                         find_habits_by_effort, find_habits_by_icon,
                         find_habits_by_category, count_notes_matching,
+                        count_habits_by_category,
                         find_notes_by_habit)
 
 PASSED = 0
@@ -96,9 +97,24 @@ def test_find_notes_by_habit():
           find_notes_by_habit(notes, "h9") == [])
 
 
+def test_count_habits_by_category():
+    habits = [
+        new_habit("Study - DSA", "Study", 60, "📚", "#A5D8FF", "2026-11-01"),
+        new_habit("Read a book", "Books", 30, "📖", "#FBCFE8", "2026-11-01"),
+        new_habit("Drink water", "Health", 0, "💧", "#BDE0FE", "2026-11-01"),
+    ]
+    check("counts the habits in one category",
+          count_habits_by_category(habits, "study") == 1)
+    check("counts another category separately",
+          count_habits_by_category(habits, "Books") == 1)
+    check("a category with no habits counts 0",
+          count_habits_by_category(habits, "Mind") == 0)
+
+
 if __name__ == "__main__":
     main()
     test_find_habits_by_category()
     test_count_notes_matching()
     test_find_notes_by_habit()
+    test_count_habits_by_category()
     print(f"{PASSED} tests passed")

@@ -62,3 +62,10 @@ def find_notes_by_habit(notes, habit_id):
     has no notes.
     """
     return notes_for_habit(notes or {}, habit_id)
+
+def count_habits_by_category(habits, category):
+    """How many habits are in one category (0 when none).
+
+    The count form of find_habits_by_category.
+    """
+    return len(find_habits_by_category(habits, category))
