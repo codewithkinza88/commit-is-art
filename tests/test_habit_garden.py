@@ -34,7 +34,7 @@ from app.tracker import (  # noqa: E402
     best_day_by_minutes, days_done_this_week, days_done_last_7_days,
     days_done_last_14_days, days_done_last_30_days,
     first_done_date,
-    done_count_today,
+    done_count_today, done_count_yesterday,
     current_streak, daily_summary, last_7_days,
 )
 from app.garden import (  # noqa: E402
@@ -856,6 +856,21 @@ def test_minutes_for_habit_last_30_days():
           minutes_for_habit_last_30_days({}, habit, "2026-11-09") == 0)
 
 
+def test_done_count_yesterday():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-08", True)
+    set_done(logs, h2["id"], "2026-11-08", True)
+    set_done(logs, h1["id"], "2026-11-09", True)
+    check("counts the habits done yesterday",
+          done_count_yesterday(logs, [h1, h2], "2026-11-09") == 2)
+    check("today's ticks do not count as yesterday",
+          done_count_yesterday(logs, [h1, h2], "2026-11-08") == 0)
+    check("no done habits yesterday means 0",
+          done_count_yesterday({}, [h1, h2], "2026-11-09") == 0)
+
+
 if __name__ == "__main__":
     test_add_edit_delete_habit()
     test_tick_and_minutes()
@@ -913,5 +928,6 @@ if __name__ == "__main__":
     test_archived_habit_ids()
     test_days_done_last_30_days()
     test_minutes_for_habit_last_30_days()
+    test_done_count_yesterday()
     print(f"{PASSED} tests passed")
 
