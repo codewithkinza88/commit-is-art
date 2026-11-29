@@ -13,7 +13,8 @@ from app.habits import new_habit  # noqa: E402
 from app.tracker import log_minutes  # noqa: E402
 from app.goals import (minutes_in_last_7_days, weekly_goal_progress,  # noqa: E402
                        weekly_goal_warning, weekly_goal_remaining,
-                       weekly_goal_reached, weekly_goal_percent)
+                       weekly_goal_reached, weekly_goal_percent,
+                       weekly_goal_minutes)
 
 PASSED = 0
 
@@ -105,6 +106,18 @@ def test_weekly_goal_percent():
           weekly_goal_percent(logs, habit, 0, date(2026, 11, 7)) == 0)
 
 
+def test_weekly_goal_minutes():
+    habit = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    log_minutes(logs, habit["id"], "2026-11-07", 30)
+    check("the minutes towards the goal are read",
+          weekly_goal_minutes(logs, habit, 60, date(2026, 11, 7)) == 30)
+    check("no minutes logged means 0",
+          weekly_goal_minutes({}, habit, 60, date(2026, 11, 7)) == 0)
+    check("minutes still count when there is no goal",
+          weekly_goal_minutes(logs, habit, 0, date(2026, 11, 7)) == 30)
+
+
 if __name__ == "__main__":
     test_minutes_in_last_7_days()
     test_weekly_goal_progress()
@@ -113,4 +126,5 @@ if __name__ == "__main__":
     test_weekly_goal_remaining()
     test_weekly_goal_reached()
     test_weekly_goal_percent()
+    test_weekly_goal_minutes()
     print(f"{PASSED} tests passed")

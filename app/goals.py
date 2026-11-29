@@ -83,3 +83,12 @@ def weekly_goal_percent(logs, habit, weekly_target_minutes, end_date=None):
         return 0
     minutes = minutes_in_last_7_days(logs, habit, end_date)
     return min(100, round(100 * minutes / target))
+
+def weekly_goal_minutes(logs, habit, weekly_target_minutes, end_date=None):
+    """Minutes logged towards the weekly goal (int).
+
+    The "minutes" of weekly_goal_progress — the accessor form
+    beside weekly_goal_remaining.
+    """
+    return int(weekly_goal_progress(logs, habit, weekly_target_minutes,
+                                    end_date)["minutes"])
