@@ -210,3 +210,12 @@ def count_due_today_done(habits, logs, weekday, date_str):
 
     return sum(1 for habit in habits_due_on(habits or [], weekday)
                if is_done(logs or {}, habit, date_str))
+
+def habits_not_due_tomorrow(habits, weekday):
+    """Habits not due tomorrow ((weekday + 1) % 7, 0=Mon .. 6=Sun).
+
+    Creation order is kept; [] when every habit is due tomorrow
+    (or there are no habits). Mirror of habits_not_due_today.
+    """
+    tomorrow = (weekday + 1) % 7
+    return [h for h in (habits or []) if not is_due_today(h, tomorrow)]
