@@ -380,3 +380,20 @@ def latest_note_date(notes, habit_id):
     The date part of latest_note; "" when the habit has no notes.
     """
     return latest_note(notes, habit_id)[0]
+
+def notes_this_week(notes, end_date=None):
+    """(date, habit_id, text) for non-empty notes in the calendar week.
+
+    Notes dated Mon..end_date, ordered by date then habit id;
+    [] when nothing was written that week. The calendar-week
+    form of notes_in_range.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    monday = (end - _timedelta(days=end.weekday())).isoformat()
+    return notes_in_range(notes or {}, monday, end.isoformat())
