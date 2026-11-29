@@ -504,3 +504,17 @@ def best_day_last_30_days(logs, habits, end_date=None):
         if minutes > 0 and minutes >= best_minutes:
             best_date, best_minutes = day_str, minutes
     return best_date, best_minutes
+
+def is_done_today(logs, habit, end_date=None):
+    """True when the habit is done on end_date (default today).
+
+    The today-form wrapper of is_done, defaulting to today via
+    today_str; end_date may be a date or an ISO date string.
+    """
+    if isinstance(end_date, str):
+        day = end_date
+    elif end_date is None:
+        day = today_str()
+    else:
+        day = end_date.isoformat()
+    return is_done(logs, habit, day)

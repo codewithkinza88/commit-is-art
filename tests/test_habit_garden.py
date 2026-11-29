@@ -37,7 +37,7 @@ from app.tracker import (  # noqa: E402
     best_day_by_minutes, days_done_this_week, days_done_last_7_days,
     days_done_last_14_days, days_done_last_30_days,
     first_done_date,
-    done_count_today, done_count_yesterday,
+    done_count_today, done_count_yesterday, is_done_today,
     current_streak, daily_summary, last_7_days,
 )
 from app.garden import (  # noqa: E402
@@ -917,6 +917,18 @@ def test_habit_names_sorted():
           habit_names_sorted([]) == [])
 
 
+def test_is_done_today():
+    habit = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    set_done(logs, habit["id"], "2026-11-09", True)
+    check("a habit done on the date is done today",
+          is_done_today(logs, habit, "2026-11-09") is True)
+    check("a habit not done on the date is not done today",
+          is_done_today(logs, habit, "2026-11-08") is False)
+    check("no logs means not done today",
+          is_done_today({}, habit, "2026-11-09") is False)
+
+
 if __name__ == "__main__":
     test_add_edit_delete_habit()
     test_tick_and_minutes()
@@ -978,5 +990,6 @@ if __name__ == "__main__":
     test_best_day_last_30_days()
     test_active_habit_names()
     test_habit_names_sorted()
+    test_is_done_today()
     print(f"{PASSED} tests passed")
 
