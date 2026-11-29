@@ -476,3 +476,15 @@ def names_at_seed_stage(habits, logs, date_str):
     names_sprouts, for the seed end of the garden.
     """
     return plants_at_stage(habits, logs, date_str, "seed")
+
+def count_blooming_plants(habits, logs, date_str):
+    """How many plants sit at the blooming stage on a date.
+
+    Only the blooming stage counts (a full-bloom plant is
+    counted by count_full_bloom instead); 0 when no plant is
+    blooming (or there are no habits). Mirror of
+    count_full_bloom, for the stage below it.
+    """
+    plants = [plant_for(h, logs, date_str) for h in (habits or [])]
+    return sum(1 for plant in plants
+               if plant.get("stage") == "blooming")
