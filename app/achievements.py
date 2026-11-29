@@ -93,3 +93,12 @@ def badge_keys(logs, habits, date_str):
     """
     return [badge["key"]
             for badge in badges_for(logs, habits, date_str)]
+
+def has_badge_by_key(logs, habits, date_str, key):
+    """True when a badge with this key is earned by date_str.
+
+    The key form of has_badge, which matches by label — checks
+    the keys from badge_keys; False when nothing is earned yet
+    (or there are no habits, or no badge carries the key).
+    """
+    return (key or "") in badge_keys(logs, habits, date_str)

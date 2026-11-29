@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app.habits import new_habit  # noqa: E402
 from app.tracker import set_done, log_minutes  # noqa: E402
-from app.achievements import badges_count, badges_for, badge_labels, has_badge, badge_emojis, badge_keys  # noqa: E402
+from app.achievements import badges_count, badges_for, badge_labels, has_badge, badge_emojis, badge_keys, has_badge_by_key  # noqa: E402
 
 PASSED = 0
 
@@ -125,6 +125,18 @@ def test_badge_keys():
           == len(badge_labels(logs, habits, "2026-11-07")))
 
 
+def test_has_badge_by_key():
+    habits = [new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")]
+    logs = {}
+    log_minutes(logs, habits[0]["id"], "2026-11-07", 60)
+    check("a badge earned is found by key",
+          has_badge_by_key(logs, habits, "2026-11-07", "first_step") is True)
+    check("a badge not earned is not found",
+          has_badge_by_key(logs, habits, "2026-11-07", "week_strong") is False)
+    check("no habits means no badge",
+          has_badge_by_key({}, [], "2026-11-07", "first_step") is False)
+
+
 if __name__ == "__main__":
     test_no_badges_when_nothing_done()
     test_first_step_and_perfect_day()
@@ -135,4 +147,5 @@ if __name__ == "__main__":
     test_has_badge()
     test_badge_emojis()
     test_badge_keys()
+    test_has_badge_by_key()
     print(f"{PASSED} tests passed")
