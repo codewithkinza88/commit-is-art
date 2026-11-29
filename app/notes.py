@@ -432,3 +432,11 @@ def notes_this_month(notes, year, month):
     habit id; [] when nothing was written that month.
     """
     return notes_in_month(notes or {}, year, month)
+
+def notes_this_month_count(notes, year, month):
+    """How many non-empty notes were written in a calendar month.
+
+    The count form of notes_this_month; 0 when nothing was
+    written that month.
+    """
+    return len(notes_this_month(notes, year, month))
