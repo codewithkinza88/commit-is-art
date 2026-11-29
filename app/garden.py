@@ -428,3 +428,14 @@ def total_flowers(habits, logs, date_str):
         plant = plant_for(habit, logs, date_str)
         total += len(FLOWERS_BY_STAGE.get(plant.get("stage"), ""))
     return total
+
+def average_flowers_per_plant(habits, logs, date_str):
+    """Mean flowers per plant on a date, rounded to 1 decimal.
+
+    total_flowers divided by total_plants; 0.0 when there are no
+    habits.
+    """
+    plants = total_plants(habits)
+    if not plants:
+        return 0.0
+    return round(total_flowers(habits, logs, date_str) / plants, 1)
