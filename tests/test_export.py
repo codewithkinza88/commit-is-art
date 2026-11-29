@@ -13,7 +13,8 @@ from app.tracker import set_done, log_minutes  # noqa: E402
 from app.export import (habits_to_csv, habits_to_text,  # noqa: E402
                         habits_to_lines,
                         logs_to_csv, logs_to_lines, logs_to_text,
-                        month_to_text, notes_to_csv, notes_to_text,
+                        month_lines, month_to_text, notes_to_csv,
+                        notes_to_text,
                         notes_to_lines,
                         streaks_to_csv, streaks_to_text, summary_lines,
                         summary_to_text, week_to_text, week_lines)
@@ -286,6 +287,21 @@ def test_logs_to_text():
           len(logs_to_text(logs2).splitlines()) == 3)
 
 
+def test_month_lines():
+    h1 = new_habit("Study", "Study", 0, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-08", True)
+    set_done(logs, h1["id"], "2026-11-09", True)
+    log_minutes(logs, h1["id"], "2026-11-09", 45)
+    lines = month_lines(logs, [h1], 2026, 11)
+    check("month lines start with the month header",
+          lines[0] == "Habit Garden — November 2026")
+    check("month lines have one line per day plus a total",
+          len(lines) == 32)
+    check("month lines end with the month total",
+          lines[-1] == "Month total: 45 minutes")
+
+
 if __name__ == "__main__":
     test_habits_to_csv()
     test_logs_to_csv()
@@ -304,4 +320,5 @@ if __name__ == "__main__":
     test_notes_to_lines()
     test_logs_to_lines()
     test_logs_to_text()
+    test_month_lines()
     print(f"{PASSED} tests passed")

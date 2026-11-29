@@ -271,3 +271,21 @@ def logs_to_text(logs):
     mirror of streaks_to_text.
     """
     return "\n".join(logs_to_lines(logs))
+
+def month_lines(logs, habits, year, month):
+    """One calendar month as a list of short readable lines.
+
+    The list form of month_to_text: a header, one line per day of
+    the month (date, done/total, percent, minutes) from
+    monthly_summary, plus a total line at the end.
+    """
+    from app.monthly import monthly_summary
+    import calendar as _calendar
+
+    summary = monthly_summary(logs, habits, year, month)
+    lines = [f"Habit Garden — {_calendar.month_name[month]} {year}"]
+    for day in summary["days"]:
+        lines.append(f"{day['date']}: {day['done']}/{day['total']} "
+                     f"({day['percent']}%) • {day['total_minutes']} min")
+    lines.append(f"Month total: {summary['total_minutes']} minutes")
+    return lines
