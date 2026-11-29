@@ -8,13 +8,18 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from datetime import date, timedelta
+
 from app.celebration import (celebration_for,  # noqa: E402
                              celebration_message,
                              days_to_next_milestone,
                              is_milestone,
                              milestone_message, milestones_reached, milestones_count,
                              next_milestone_streak,
-                             next_milestone_message)
+                             next_milestone_message, streak_milestones_reached)
+
+from app.habits import new_habit  # noqa: E402
+from app.tracker import set_done  # noqa: E402
 
 PASSED = 0
 
@@ -100,6 +105,26 @@ def test_milestones_count():
           milestones_count(3) == 0)
 
 
+def test_streak_milestones_reached():
+    h1 = new_habit("Study", "Study", 0, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 0, "📖", "#FFC6FF", "2026-11-01")
+    logs = {}
+    for day in ("2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06",
+                "2026-11-07", "2026-11-08", "2026-11-09"):
+        set_done(logs, h1["id"], day, True)
+    day = date(2026, 10, 11)
+    while day <= date(2026, 11, 9):
+        set_done(logs, h2["id"], day.isoformat(), True)
+        day += timedelta(days=1)
+    check("a 7-day and a 30-day streak reach their milestones",
+          streak_milestones_reached(logs, [h1, h2], date(2026, 11, 9))
+          == [("Study", 7), ("Read", 7), ("Read", 30)])
+    check("no habits means no milestones",
+          streak_milestones_reached(logs, [], date(2026, 11, 9)) == [])
+    check("short streaks reach no milestones",
+          streak_milestones_reached({}, [h1, h2], date(2026, 11, 9)) == [])
+
+
 if __name__ == "__main__":
     main()
     test_days_to_next_milestone()
@@ -109,4 +134,5 @@ if __name__ == "__main__":
     test_celebration_message()
     test_next_milestone_streak()
     test_milestones_count()
+    test_streak_milestones_reached()
     print(f"{PASSED} tests passed")

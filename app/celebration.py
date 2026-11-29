@@ -10,6 +10,10 @@ MILESTONES = {7: "One whole week! 🌸",
               100: "One hundred days — a real garden! 🌳"}
 
 
+# Milestones for current streaks across the whole garden.
+STREAK_MILESTONES = (7, 30, 90, 365)
+
+
 def milestone_message(streak):
     """Celebration text when streak hits a milestone, else ''."""
     return MILESTONES.get(int(streak or 0), "")
@@ -106,3 +110,20 @@ def milestones_count(streak):
     The count form of milestones_reached.
     """
     return len(milestones_reached(streak))
+
+def streak_milestones_reached(logs, habits, end_date=None):
+    """(name, milestone) pairs for streaks at 7/30/90/365 days.
+
+    One pair per milestone a habit's current streak has reached,
+    in creation order with milestones ascending; [] when no
+    streak has reached a milestone (or there are no habits).
+    """
+    from app.tracker import current_streak
+
+    reached = []
+    for habit in (habits or []):
+        streak = current_streak(logs, habit, end_date=end_date)
+        for milestone in STREAK_MILESTONES:
+            if streak >= milestone:
+                reached.append((habit.get("name", ""), milestone))
+    return reached
