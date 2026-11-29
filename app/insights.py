@@ -6,7 +6,7 @@ habit needs the most attention right now.
 
 from app.tracker import (is_done, minutes_for,
                          minutes_for_habit_last_7_days,
-                         total_minutes_last_7_days)
+                         total_minutes_last_7_days, current_streak)
 
 
 def consistency_score(logs, habits, date_strs):
@@ -261,3 +261,27 @@ def habit_names_by_minutes(logs, habits, end_date=None):
               for habit in habits]
     scored.sort(key=lambda pair: (-pair[1], pair[0]))
     return [name for name, _minutes in scored]
+
+def habit_with_longest_streak(logs, habits, end_date=None):
+    """(name, streak) for the longest current streak.
+
+    ("", 0) when there are no habits (or no habit has a live
+    streak). First habit wins a tie (creation order). end_date
+    may be a date or an ISO string (current_streak needs a date,
+    so a string is parsed first).
+    """
+    from datetime import date as _date
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date
+    habits = list(habits or [])
+    if not habits:
+        return "", 0
+    best_name, best_value = "", 0
+    for habit in habits:
+        streak = current_streak(logs, habit, end_date=end)
+        if streak > best_value:
+            best_name, best_value = habit["name"], streak
+    return best_name, best_value
