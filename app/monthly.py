@@ -267,3 +267,15 @@ def best_day_in_month(logs, habits, year, month):
         if minutes > 0 and minutes >= best_minutes:
             best_date, best_minutes = day_str, minutes
     return best_date, best_minutes
+
+def total_minutes_in_month(logs, habits, year, month):
+    """Total minutes logged in a calendar month (0 when none).
+
+    Sums total_minutes_today over every day of the month; the
+    log-based form beside the summary accessor
+    total_minutes_this_month.
+    """
+    days_in_month = calendar.monthrange(year, month)[1]
+    return sum(total_minutes_today(logs, habits,
+                                   date(year, month, day).isoformat())
+               for day in range(1, days_in_month + 1))

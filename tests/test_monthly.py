@@ -21,7 +21,8 @@ from app.monthly import (average_minutes_on_logged_days,  # noqa: E402
                          perfect_days_this_month, month_done_rate,
                          average_minutes_this_month,
                          total_done_this_month,
-                         best_day_in_month)
+                         best_day_in_month,
+                         total_minutes_in_month)
 
 PASSED = 0
 
@@ -330,6 +331,20 @@ def test_best_day_in_month():
           best_day_in_month({}, [h1], 2026, 11) == ("", 0))
 
 
+def test_total_minutes_in_month():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    log_minutes(logs, h1["id"], "2026-11-05", 30)
+    log_minutes(logs, h1["id"], "2026-11-12", 20)
+    log_minutes(logs, h1["id"], "2026-10-12", 99)
+    check("sums the minutes of the month",
+          total_minutes_in_month(logs, [h1], 2026, 11) == 50)
+    check("minutes from another month do not count",
+          total_minutes_in_month(logs, [h1], 2026, 10) == 99)
+    check("no minutes in the month means 0",
+          total_minutes_in_month({}, [h1], 2026, 11) == 0)
+
+
 if __name__ == "__main__":
     test_monthly_november()
     test_monthly_february_leap_year()
@@ -352,4 +367,5 @@ if __name__ == "__main__":
     test_average_minutes_this_month()
     test_total_done_this_month()
     test_best_day_in_month()
+    test_total_minutes_in_month()
     print(f"{PASSED} tests passed")
