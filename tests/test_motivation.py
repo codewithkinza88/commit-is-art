@@ -9,7 +9,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app.motivation import (comeback_message, evening_message,  # noqa: E402
-                            message_for_percent, morning_message,
+                            afternoon_message, message_for_percent,
+                            morning_message,
                             nightly_message, streak_message, weekly_cheer,
                             welcome_message)
 
@@ -101,6 +102,21 @@ def test_welcome_message():
           welcome_message("   ") == "Welcome to the garden — a new seed is planted! 🌱")
 
 
+def test_afternoon_message():
+    check("no habits yet gets the fresh-seed message",
+          afternoon_message(0, 0)
+          == "No habits yet — the afternoon is a fresh seed. 🌱")
+    check("all done gets the blooming-afternoon message",
+          afternoon_message(2, 2)
+          == "Every habit done — enjoy a blooming afternoon! 🌸")
+    check("none done yet gets the grow message",
+          afternoon_message(0, 3)
+          == "Nothing ticked yet — the afternoon is yours to grow! 🌱")
+    check("part done names the count",
+          afternoon_message(1, 3)
+          == "1 of 3 done — a lovely afternoon's growing! 🪴")
+
+
 if __name__ == "__main__":
     test_message_for_percent()
     test_nightly_message()
@@ -110,4 +126,5 @@ if __name__ == "__main__":
     test_comeback_message()
     test_weekly_cheer()
     test_welcome_message()
+    test_afternoon_message()
     print(f"{PASSED} tests passed")

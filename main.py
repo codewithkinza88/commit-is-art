@@ -42,7 +42,8 @@ from app.notes import (count_notes, latest_note,
                        notes_count_last_30_days)
 from app.ordering import sort_habits
 from app.motivation import (comeback_message, evening_message,
-                            morning_message, nightly_message, weekly_cheer,
+                            afternoon_message, morning_message,
+                            nightly_message, weekly_cheer,
                             welcome_message)
 from app.notifications import (build_notifications, notification_key,
                                should_refresh, unread_count)
@@ -843,6 +844,7 @@ def main(page: ft.Page):
         steady_text = (f"🌟 Most consistent: {steady['name']}"
                        if steady else "🌟 Most consistent: —")
         evening = evening_message(summary["done"], summary["total"])
+        afternoon = afternoon_message(summary["done"], summary["total"])
         badges = badges_for(logs, habits, today)
         labels = badge_labels(logs, habits, today)
         badges_text = (", ".join(
@@ -938,6 +940,7 @@ def main(page: ft.Page):
                         size=16, color=TEXT),
                 ft.Text(evening, size=15, weight=ft.FontWeight.BOLD,
                         color=DEEP_ROSE),
+                ft.Text(afternoon, size=15, color=PINK),
                 ft.Text(comeback, size=15, color=PINK) if comeback else ft.Container(),
                 ft.Text(f"Total time: {summary['total_minutes']} minutes",
                         size=15, color=MUTED),

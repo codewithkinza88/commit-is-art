@@ -114,3 +114,19 @@ def welcome_message(name):
         return "Welcome to the garden — a new seed is planted! 🌱"
     return f"Welcome to the garden, {clean}! 🌱"
 
+
+def afternoon_message(done, total):
+    """A short afternoon message for the Tonight view.
+
+    Mirror of evening_message / morning_message: no habits yet,
+    all done, none done, and "{done} of {total} done" in between.
+    """
+    done = max(0, int(done or 0))
+    total = max(0, int(total or 0))
+    if total == 0:
+        return "No habits yet — the afternoon is a fresh seed. 🌱"
+    if done >= total:
+        return "Every habit done — enjoy a blooming afternoon! 🌸"
+    if done == 0:
+        return "Nothing ticked yet — the afternoon is yours to grow! 🌱"
+    return f"{done} of {total} done — a lovely afternoon's growing! 🪴"
