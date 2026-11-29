@@ -20,7 +20,7 @@ from app.garden import (  # noqa: E402
     plants_at_stage, names_in_full_bloom, names_blooming,
     names_sprouts, names_growing, names_seeds, total_flowers,
     average_flowers_per_plant, count_plants_at_stage,
-    names_in_bloom,
+    names_in_bloom, count_plants_in_bloom,
     garden_stage_names,
 )
 from app.habits import new_habit  # noqa: E402
@@ -455,6 +455,25 @@ def test_names_in_bloom():
           names_in_bloom([h3], logs, "2026-11-09") == [])
 
 
+def test_count_plants_in_bloom():
+    h1 = new_habit("Study", "Study", 0, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 0, "📖", "#FFC6FF", "2026-11-01")
+    h3 = new_habit("Walk", "Health", 0, "🚶", "#BDE0FE", "2026-11-01")
+    logs = {}
+    for day in ("2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09"):
+        set_done(logs, h1["id"], day, True)
+    for day in ("2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06",
+                "2026-11-07", "2026-11-08", "2026-11-09"):
+        set_done(logs, h2["id"], day, True)
+    set_done(logs, h3["id"], "2026-11-09", True)
+    check("counts the blooming and full-bloom plants",
+          count_plants_in_bloom([h1, h2, h3], logs, "2026-11-09") == 2)
+    check("no blooming plant counts 0",
+          count_plants_in_bloom([h3], logs, "2026-11-09") == 0)
+    check("no habits counts 0",
+          count_plants_in_bloom([], logs, "2026-11-09") == 0)
+
+
 if __name__ == "__main__":
     test_garden_flowers()
     test_plant_of_the_day()
@@ -477,4 +496,5 @@ if __name__ == "__main__":
     test_average_flowers_per_plant()
     test_count_plants_at_stage()
     test_names_in_bloom()
+    test_count_plants_in_bloom()
     print(f"{PASSED} tests passed")

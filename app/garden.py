@@ -459,3 +459,11 @@ def names_in_bloom(habits, logs, date_str):
     plants = [plant_for(h, logs, date_str) for h in (habits or [])]
     return [plant["name"] for plant in plants
             if plant.get("stage") in ("blooming", "full_bloom")]
+
+def count_plants_in_bloom(habits, logs, date_str):
+    """How many plants are blooming or in full bloom on a date.
+
+    The count form of names_in_bloom; 0 when no plant is
+    blooming (or there are no habits).
+    """
+    return len(names_in_bloom(habits, logs, date_str))
