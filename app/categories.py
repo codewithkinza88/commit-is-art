@@ -180,3 +180,27 @@ def category_with_lowest_done_rate(logs, habits, end_date=None):
         return None
     return min(summary.values(),
                key=lambda e: (e["percent"], e["minutes"], e["category"]))
+
+def count_categories_with_done(logs, habits, end_date=None):
+    """How many categories have at least one done tick this week.
+
+    0 when no category has a done tick (or there are no habits).
+    The count form beside category_with_lowest_done_rate.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    from app.schedule import habits_due_on
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    monday = end - _timedelta(days=end.weekday())
+    done_categories = set()
+    for i in range(end.weekday() + 1):
+        day = monday + _timedelta(days=i)
+        for habit in habits_due_on(habits or [], day.weekday()):
+            if is_done(logs, habit, day.isoformat()):
+                done_categories.add(habit.get("category") or "Daily Life")
+    return len(done_categories)

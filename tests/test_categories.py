@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app.habits import new_habit  # noqa: E402
 from app.tracker import set_done, log_minutes  # noqa: E402
-from app.categories import best_category, category_summary, legend_categories, total_minutes_by_category, categories_used, count_categories, best_category_minutes, worst_category, best_category_by_done_rate, category_with_lowest_done_rate  # noqa: E402
+from app.categories import best_category, category_summary, legend_categories, total_minutes_by_category, categories_used, count_categories, best_category_minutes, worst_category, best_category_by_done_rate, category_with_lowest_done_rate, count_categories_with_done  # noqa: E402
 
 PASSED = 0
 
@@ -177,6 +177,25 @@ def test_category_with_lowest_done_rate():
               "minutes": 0, "percent": 0})
 
 
+def test_count_categories_with_done():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    h1["days"] = [0, 2, 4]
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-23", True)
+    set_done(logs, h2["id"], "2026-11-23", True)
+    check("two categories with a done tick count 2",
+          count_categories_with_done(logs, [h1, h2], "2026-11-28") == 2)
+    logs2 = {}
+    set_done(logs2, h1["id"], "2026-11-23", True)
+    check("one category with a done tick counts 1",
+          count_categories_with_done(logs2, [h1, h2], "2026-11-28") == 1)
+    check("no done tick counts 0",
+          count_categories_with_done({}, [h1, h2], "2026-11-28") == 0)
+    check("no habits counts 0",
+          count_categories_with_done(logs, [], "2026-11-28") == 0)
+
+
 if __name__ == "__main__":
     test_category_summary()
     test_best_category()
@@ -188,4 +207,5 @@ if __name__ == "__main__":
     test_worst_category()
     test_best_category_by_done_rate()
     test_category_with_lowest_done_rate()
+    test_count_categories_with_done()
     print(f"{PASSED} tests passed")
