@@ -4,8 +4,9 @@ Different from monthly totals: this looks at consistency and which
 habit needs the most attention right now.
 """
 
-from app.tracker import (is_done, minutes_for,
+from app.tracker import (days_done_last_7_days, is_done, minutes_for,
                          minutes_for_habit_last_7_days,
+                         minutes_this_week_for_habit,
                          total_minutes_last_7_days, current_streak)
 
 
@@ -313,3 +314,16 @@ def done_rate_this_week(logs, habits, end_date=None):
     if not due:
         return 0.0
     return round(100 * done / due, 1)
+
+def habit_names_by_done_count(logs, habits, end_date=None):
+    """Habit names sorted by done ticks over the last 7 days, most first.
+
+    Ties break by name, so the order is stable; [] when there are
+    no habits. The done-count form of habit_names_by_minutes.
+    """
+    habits = list(habits or [])
+    scored = [(habit.get("name", ""),
+               days_done_last_7_days(logs, habit, end_date))
+              for habit in habits]
+    scored.sort(key=lambda pair: (-pair[1], pair[0]))
+    return [name for name, _count in scored]

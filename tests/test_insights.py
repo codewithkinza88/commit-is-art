@@ -15,6 +15,7 @@ from app.insights import (average_consistency, consistency_message,  # noqa: E40
                           needs_attention, weekly_done_rate, done_rate_for_habit,
                           average_minutes_per_habit,
                           habit_names_by_minutes,
+                          habit_names_by_done_count,
                           habit_with_longest_streak,
                           done_rate_this_week,
                           done_rate_for_category,
@@ -295,6 +296,26 @@ def test_done_rate_this_week():
           done_rate_this_week({}, [h1, h2], "2026-11-28") == 0.0)
 
 
+def test_habit_names_by_done_count():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    h3 = new_habit("Walk", "Health", 0, "🚶", "#BDE0FE", "2026-11-01")
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-08", True)
+    set_done(logs, h1["id"], "2026-11-09", True)
+    set_done(logs, h2["id"], "2026-11-08", True)
+    set_done(logs, h2["id"], "2026-11-09", True)
+    set_done(logs, h3["id"], "2026-11-09", True)
+    check("names sort by done ticks, most first",
+          habit_names_by_done_count(logs, [h1, h2, h3], "2026-11-09")
+          == ["Read", "Study", "Walk"])
+    check("a tie on done ticks breaks by name",
+          habit_names_by_done_count(logs, [h3, h2], "2026-11-09")
+          == ["Read", "Walk"])
+    check("no habits means no names",
+          habit_names_by_done_count(logs, [], "2026-11-09") == [])
+
+
 if __name__ == "__main__":
     main()
     test_weekly_done_rate()
@@ -311,4 +332,5 @@ if __name__ == "__main__":
     test_habit_names_by_minutes()
     test_habit_with_longest_streak()
     test_done_rate_this_week()
+    test_habit_names_by_done_count()
     print(f"{PASSED} tests passed")
