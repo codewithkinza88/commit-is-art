@@ -12,7 +12,7 @@ from app.notes import (MAX_NOTE_LEN, add_note, count_notes,  # noqa: E402
                        count_notes_for_day, find_notes, get_note, has_note,
                        latest_note, latest_note_date, latest_note_text,
                        earliest_note, earliest_note_text,
-                       longest_note,
+                       longest_note, longest_note_for_habit,
                                                              longest_note_text,
                                                              notes_count_this_week,
                        notes_for_day, notes_for_habit, notes_on_date,
@@ -467,6 +467,19 @@ def test_notes_this_week_count():
           notes_this_week_count({}, "2026-11-28") == 0)
 
 
+def test_longest_note_for_habit():
+    notes = {}
+    add_note(notes, "h1", "2026-11-03", "Short")
+    add_note(notes, "h1", "2026-11-12", "A much longer note here")
+    add_note(notes, "h2", "2026-11-10", "Watered the plants")
+    check("reads the longest note for the habit",
+          longest_note_for_habit(notes, "h1") == "A much longer note here")
+    check("another habit's longest note is separate",
+          longest_note_for_habit(notes, "h2") == "Watered the plants")
+    check("a habit with no notes has no longest note",
+          longest_note_for_habit(notes, "h9") == "")
+
+
 if __name__ == "__main__":
     main()
     test_latest_note()
@@ -496,4 +509,5 @@ if __name__ == "__main__":
     test_latest_note_date()
     test_notes_this_week()
     test_notes_this_week_count()
+    test_longest_note_for_habit()
     print(f"{PASSED} tests passed")

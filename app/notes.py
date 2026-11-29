@@ -405,3 +405,12 @@ def notes_this_week_count(notes, end_date=None):
     written that week.
     """
     return len(notes_this_week(notes, end_date))
+
+def longest_note_for_habit(notes, habit_id):
+    """Text of the habit's longest non-empty note.
+
+    "" when the habit has no notes — the text-only form of
+    longest_note, mirroring longest_note_text.
+    """
+    _date, text = longest_note(notes or {}, habit_id)
+    return text
