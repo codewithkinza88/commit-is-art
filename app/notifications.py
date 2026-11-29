@@ -142,3 +142,12 @@ def count_unread_for_habit(notifications, habit_id):
     """
     return sum(1 for n in (notifications or [])
                if n.get("habit_id") == habit_id)
+
+def count_unread_by_kind(notifications, kind):
+    """Unread notifications of one kind (0 when none).
+
+    Notifications carry "kind" and the list holds unread only
+    (see unread_count), so this counts the ones of this kind.
+    """
+    return sum(1 for n in (notifications or [])
+               if n.get("kind") == kind)
