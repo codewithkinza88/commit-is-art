@@ -13,7 +13,7 @@ from app.validation import (MAX_NAME_LEN, validate_category,  # noqa: E402
                             validate_habit_days,                         validate_habit_name,
                             validate_icon, validate_minutes, validate_percent, validate_month,
                             validate_day_of_month, validate_hour,
-                            validate_minute,
+                            validate_minute, validate_second,
                             validate_habit_id,
                             validate_note_text,                         validate_target_minutes,
                             validate_search_query,
@@ -200,6 +200,20 @@ def test_validate_minute():
           == (False, 59, "Minute cannot be more than 59"))
 
 
+def test_validate_second():
+    check("a second in range is valid",
+          validate_second(45) == (True, 45, ""))
+    check("a non-numeric second is invalid",
+          validate_second("half")
+          == (False, 0, "Second must be a number"))
+    check("a second below 0 is invalid",
+          validate_second(-5)
+          == (False, 0, "Second cannot be less than 0"))
+    check("a second over 59 is capped at 59",
+          validate_second(60)
+          == (False, 59, "Second cannot be more than 59"))
+
+
 if __name__ == "__main__":
     main()
     test_validate_note_text()
@@ -215,4 +229,5 @@ if __name__ == "__main__":
     test_validate_day_of_month()
     test_validate_hour()
     test_validate_minute()
+    test_validate_second()
     print(f"{PASSED} tests passed")

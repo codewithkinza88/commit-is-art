@@ -165,6 +165,7 @@ MAX_MONTH = 12
 MAX_DAY_OF_MONTH = 31
 MAX_HOUR = 23
 MAX_MINUTE = 59
+MAX_SECOND = 59
 
 
 def validate_percent(value):
@@ -261,3 +262,19 @@ def validate_minute(value):
     if minute > MAX_MINUTE:
         return False, MAX_MINUTE, "Minute cannot be more than 59"
     return True, minute, ""
+
+def validate_second(value):
+    """(is_valid, second, error) for a second value 0..59.
+
+    Mirror of validate_minute: non-numeric input and seconds
+    below 0 are invalid, and anything over 59 is capped at 59.
+    """
+    try:
+        second = int(value)
+    except (TypeError, ValueError):
+        return False, 0, "Second must be a number"
+    if second < 0:
+        return False, 0, "Second cannot be less than 0"
+    if second > MAX_SECOND:
+        return False, MAX_SECOND, "Second cannot be more than 59"
+    return True, second, ""
