@@ -354,3 +354,20 @@ def longest_current_streak_name(logs, habits, end_date=None):
         if streak > best_value:
             best_name, best_value = habit["name"], streak
     return best_name
+
+def shortest_best_streak_name(logs, habits, end_date=None):
+    """Name of the habit with the shortest best streak ever.
+
+    "" when there are no habits. First habit wins a tie
+    (creation order), mirroring shortest_best_streak — a habit
+    never done has a best streak of 0 and still counts.
+    """
+    habits = list(habits or [])
+    if not habits:
+        return ""
+    best_name, best_value = None, None
+    for habit in habits:
+        streak = best_streak(logs, habit, end_date=end_date)
+        if best_value is None or streak < best_value:
+            best_name, best_value = habit["name"], streak
+    return best_name or ""
