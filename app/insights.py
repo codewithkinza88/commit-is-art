@@ -373,3 +373,26 @@ def done_rate_last_7_days(logs, habits, end_date=None):
     if not due:
         return 0.0
     return round(100 * done / due, 1)
+
+def average_done_rate(logs, habits, end_date=None):
+    """Mean done rate across all habits over the last 7 days.
+
+    Each habit's rate is its done days / 7 (via
+    done_rate_for_habit), averaged and shown as a percent;
+    0.0 when there are no habits. The rate form of
+    average_minutes_per_habit.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    habits = list(habits or [])
+    if not habits:
+        return 0.0
+    date_strs = [(end - _timedelta(days=i)).isoformat() for i in range(7)]
+    rates = [done_rate_for_habit(logs, habit, date_strs)
+             for habit in habits]
+    return round(100 * sum(rates) / len(rates), 1)

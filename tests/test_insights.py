@@ -18,6 +18,7 @@ from app.insights import (average_consistency, consistency_message,  # noqa: E40
                           habit_names_by_done_count,
                           habit_with_most_minutes_this_week,
                           done_rate_last_7_days,
+                          average_done_rate,
                           habit_with_longest_streak,
                           done_rate_this_week,
                           done_rate_for_category,
@@ -352,6 +353,23 @@ def test_done_rate_last_7_days():
           done_rate_last_7_days({}, [h1, h2], "2026-11-09") == 0.0)
 
 
+def test_average_done_rate():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    logs = {}
+    for day in ("2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06",
+                "2026-11-07", "2026-11-08", "2026-11-09"):
+        set_done(logs, h1["id"], day, True)
+    for day in ("2026-11-07", "2026-11-08", "2026-11-09"):
+        set_done(logs, h2["id"], day, True)
+    check("a full week and three of seven days average to 71.4",
+          average_done_rate(logs, [h1, h2], "2026-11-09") == 71.4)
+    check("no habits means no average and 0.0",
+          average_done_rate(logs, [], "2026-11-09") == 0.0)
+    check("nothing done in the window means 0.0",
+          average_done_rate({}, [h1, h2], "2026-11-09") == 0.0)
+
+
 if __name__ == "__main__":
     main()
     test_weekly_done_rate()
@@ -371,4 +389,5 @@ if __name__ == "__main__":
     test_habit_names_by_done_count()
     test_habit_with_most_minutes_this_week()
     test_done_rate_last_7_days()
+    test_average_done_rate()
     print(f"{PASSED} tests passed")
