@@ -277,3 +277,10 @@ def due_tomorrow_habit_names(habits, end_date=None):
     tomorrow = end + _timedelta(days=1)
     return [habit.get("name", "")
             for habit in habits_due_on(habits or [], tomorrow.weekday())]
+
+def count_habits_due_tomorrow(habits, end_date=None):
+    """How many habits are due tomorrow, from end_date (0 when none).
+
+    The count form of due_tomorrow_habit_names.
+    """
+    return len(due_tomorrow_habit_names(habits, end_date))
