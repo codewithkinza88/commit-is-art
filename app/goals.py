@@ -101,3 +101,15 @@ def weekly_goal_target(logs, habit, weekly_target_minutes, end_date=None):
     """
     return int(weekly_goal_progress(logs, habit, weekly_target_minutes,
                                     end_date)["target"])
+
+def weekly_goal_remaining_minutes(logs, habits, target, end_date=None):
+    """Minutes left to reach a weekly minutes goal across all habits.
+
+    max(0, target - minutes this week), where the minutes are the
+    last-7-days totals from weekly_goal_progress summed over the
+    habits; 0 when there is no goal or it is already met.
+    """
+    target = max(0, int(target or 0))
+    minutes = sum(weekly_goal_progress(logs, habit, target, end_date)["minutes"]
+                  for habit in (habits or []))
+    return max(0, target - minutes)
