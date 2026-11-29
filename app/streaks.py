@@ -326,3 +326,14 @@ def average_current_streak(logs, habits, end_date=None):
     total = sum(current_streak(logs, habit, end_date=end_date)
                 for habit in habits)
     return round(total / len(habits), 1)
+
+def shortest_current_streak(logs, habits, end_date=None):
+    """Smallest current streak across all habits (0 when none).
+
+    Mirror of shortest_best_streak, but over current_streak
+    from tracker.py.
+    """
+    return min(
+        (current_streak(logs, habit, end_date=end_date)
+         for habit in (habits or [])),
+        default=0)
