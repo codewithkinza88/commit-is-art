@@ -185,3 +185,11 @@ its latest note. Yesterday gets its own done count, the best day of
 the last 30 days is named, and the garden averages its flowers per
 plant while badges, weekly goals and the worst category get their
 own short forms.
+
+## This week, the month and next week 🌱 (version 1.19.0)
+
+The calendar week gets its own done counts, minutes and best day,
+the month gets a done rate and an average over the days elapsed,
+and next week's due habits are named. Notes can be listed for the
+week, the garden names its blooming plants, and minutes, seconds
+and years get their own checks.

@@ -2,6 +2,16 @@
 
 All notable changes to Habit Garden are listed here.
 
+## 2026-11-28 — This week, the month and next week (version 1.19.0)
+
+- This week: `done_count_this_week()`, `minutes_this_week_for_habit()`, `best_day_this_week()` and `is_done_this_week()` track the calendar week Mon..today, `done_rate_this_week()` is the week's done rate, and `best_category_by_done_rate()` finds the week's best category.
+- Last 90 days: `done_count_last_90_days()` counts the done ticks and `minutes_last_90_days_for_habit()` sums one habit's minutes over the last 90 days.
+- Insights and streaks: `habit_names_by_minutes()` sorts the habits by minutes, `longest_current_streak_name()` and `shortest_best_streak_name()` name the streak leaders, and `habit_with_longest_streak()` pairs the name with its streak.
+- Month: `month_done_rate()` is the month's done rate, `average_minutes_this_month()` averages the minutes over the days elapsed, and `total_done_this_month()` counts the month's done ticks.
+- Garden and notes: `names_in_bloom()` names the blooming plants and `count_plants_in_bloom()` counts them, `notes_this_week()` lists the week's notes with `notes_this_week_count()`, `longest_note_for_habit()` reads the longest note, and `notes_for_habit_today()` lists one day's notes.
+- Schedule and validation: `due_next_week_names()` names the habits due next week with `count_due_next_week()`, and `validate_minute()`, `validate_second()` and `validate_year()` check a minute 0..59, a second 0..59 and a year 2000..2100.
+- Export, celebration and goals: `habits_summary_lines()` gives one "name: done/total" line per habit, `streak_milestones_reached()` lists the streaks at 7/30/90/365 days, and `weekly_goal_remaining_minutes()` reads the minutes left on the weekly goal.
+
 ## 2026-11-27 — Yesterday, this week and the afternoon (version 1.18.0)
 
 - Yesterday and the last 7 days: `done_count_yesterday()` counts the habits done yesterday, `best_day_last_30_days()` finds the best day of the last month, `is_done_today()` is the today-form of `is_done`, and `done_count_last_7_days()` sums the done ticks of the last week.
