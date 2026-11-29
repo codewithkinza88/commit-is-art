@@ -16,6 +16,7 @@ from app.insights import (average_consistency, consistency_message,  # noqa: E40
                           average_minutes_per_habit,
                           habit_names_by_minutes,
                           habit_with_longest_streak,
+                          done_rate_this_week,
                           done_rate_for_category,
                           done_rate_overall, habit_with_most_minutes,
                           best_category_by_minutes)
@@ -278,6 +279,22 @@ def test_habit_with_longest_streak():
           habit_with_longest_streak({}, [h1, h2], "2026-11-09") == ("", 0))
 
 
+def test_done_rate_this_week():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    h1["days"] = [0, 2, 4]
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-23", True)
+    set_done(logs, h2["id"], "2026-11-23", True)
+    set_done(logs, h2["id"], "2026-11-28", True)
+    check("three done ticks of nine due is 33.3 percent",
+          done_rate_this_week(logs, [h1, h2], "2026-11-28") == 33.3)
+    check("no habits means nothing due and 0.0",
+          done_rate_this_week(logs, [], "2026-11-28") == 0.0)
+    check("nothing done this week means 0.0",
+          done_rate_this_week({}, [h1, h2], "2026-11-28") == 0.0)
+
+
 if __name__ == "__main__":
     main()
     test_weekly_done_rate()
@@ -293,4 +310,5 @@ if __name__ == "__main__":
     test_average_minutes_per_habit()
     test_habit_names_by_minutes()
     test_habit_with_longest_streak()
+    test_done_rate_this_week()
     print(f"{PASSED} tests passed")

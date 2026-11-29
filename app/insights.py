@@ -285,3 +285,31 @@ def habit_with_longest_streak(logs, habits, end_date=None):
         if streak > best_value:
             best_name, best_value = habit["name"], streak
     return best_name, best_value
+
+def done_rate_this_week(logs, habits, end_date=None):
+    """Done ticks / due ticks in the calendar week, as a percent.
+
+    Due ticks count each habit due on each day Mon..end_date
+    (via habits_due_on); 0.0 when nothing was due that week.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    from app.schedule import habits_due_on
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    monday = end - _timedelta(days=end.weekday())
+    due = 0
+    done = 0
+    for i in range(end.weekday() + 1):
+        day = monday + _timedelta(days=i)
+        for habit in habits_due_on(habits or [], day.weekday()):
+            due += 1
+            if is_done(logs, habit, day.isoformat()):
+                done += 1
+    if not due:
+        return 0.0
+    return round(100 * done / due, 1)
