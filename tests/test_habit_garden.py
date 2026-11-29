@@ -47,6 +47,7 @@ from app.tracker import (  # noqa: E402
     most_minutes_day_this_month,
     done_count_last_30_days_for_habit,
     minutes_last_30_days_for_habit,
+    is_done_this_month,
     current_streak, daily_summary, last_7_days,
 )
 from app.garden import (  # noqa: E402
@@ -1117,6 +1118,20 @@ def test_minutes_last_30_days_for_habit():
           minutes_last_30_days_for_habit({}, h1, "2026-11-28") == 0)
 
 
+def test_is_done_this_month():
+    habit = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    set_done(logs, habit["id"], "2026-11-25", True)
+    check("a tick mid-month means done this month",
+          is_done_this_month(logs, habit, 2026, 11) is True)
+    logs2 = {}
+    set_done(logs2, habit["id"], "2026-10-22", True)
+    check("a tick from last month does not count",
+          is_done_this_month(logs2, habit, 2026, 11) is False)
+    check("no logs means not done this month",
+          is_done_this_month({}, habit, 2026, 11) is False)
+
+
 if __name__ == "__main__":
     test_add_edit_delete_habit()
     test_tick_and_minutes()
@@ -1191,5 +1206,6 @@ if __name__ == "__main__":
     test_most_minutes_day_this_month()
     test_done_count_last_30_days_for_habit()
     test_minutes_last_30_days_for_habit()
+    test_is_done_this_month()
     print(f"{PASSED} tests passed")
 

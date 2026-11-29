@@ -686,3 +686,11 @@ def minutes_last_30_days_for_habit(logs, habit, end_date=None):
     return sum(minutes_for(logs, habit.get("id"),
                            (end - timedelta(days=i)).isoformat())
                for i in range(30))
+
+def is_done_this_month(logs, habit, year, month):
+    """True when the habit has any done tick in a calendar month.
+
+    The month form of is_done_today: any tick in the month
+    counts, not just today's.
+    """
+    return done_count_this_month_for_habit(logs, habit, year, month) > 0
