@@ -313,3 +313,19 @@ def habits_summary_lines(habits, logs, date_str):
     if not habits:
         lines.append("No habits yet 🌱")
     return lines
+
+def habits_text_for_date(habits, logs, date_str):
+    """One short "name: done/total" line per habit for a date, as text.
+
+    For a single date each habit reads "Name: 1/1" when done and
+    "Name: 0/1" when not; a header first, and a friendly line
+    when there are no habits. The text form of
+    habits_summary_lines, for one date instead of a week.
+    """
+    lines = [f"Habit Garden — {date_str}"]
+    for habit in (habits or []):
+        done = 1 if is_done(logs, habit, date_str) else 0
+        lines.append(f"{habit.get('name', '')}: {done}/1")
+    if not habits:
+        lines.append("No habits yet 🌱")
+    return "\n".join(lines)
