@@ -162,6 +162,7 @@ def validate_minutes(value):
 
 MAX_PERCENT = 100
 MAX_MONTH = 12
+MAX_DAY_OF_MONTH = 31
 
 
 def validate_percent(value):
@@ -210,3 +211,19 @@ def validate_month(value):
     if month > MAX_MONTH:
         return False, MAX_MONTH, "Month cannot be more than 12"
     return True, month, ""
+
+def validate_day_of_month(value):
+    """(is_valid, day, error) for a day-of-month value 1..31.
+
+    Mirror of validate_month: non-numeric input and days below 1
+    are invalid, and anything over 31 is capped at 31.
+    """
+    try:
+        day = int(value)
+    except (TypeError, ValueError):
+        return False, 0, "Day must be a number"
+    if day < 1:
+        return False, 0, "Day cannot be less than 1"
+    if day > MAX_DAY_OF_MONTH:
+        return False, MAX_DAY_OF_MONTH, "Day cannot be more than 31"
+    return True, day, ""

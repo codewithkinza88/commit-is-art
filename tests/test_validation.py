@@ -12,6 +12,7 @@ from app.validation import (MAX_NAME_LEN, validate_category,  # noqa: E402
                             validate_colour, validate_date_str,
                             validate_habit_days,                         validate_habit_name,
                             validate_icon, validate_minutes, validate_percent, validate_month,
+                            validate_day_of_month,
                             validate_habit_id,
                             validate_note_text,                         validate_target_minutes,
                             validate_search_query,
@@ -159,6 +160,20 @@ def test_validate_month():
           validate_month(13) == (False, 12, "Month cannot be more than 12"))
 
 
+def test_validate_day_of_month():
+    check("a day in range is valid",
+          validate_day_of_month(15) == (True, 15, ""))
+    check("a non-numeric day is invalid",
+          validate_day_of_month("fifteenth")
+          == (False, 0, "Day must be a number"))
+    check("a day below 1 is invalid",
+          validate_day_of_month(0)
+          == (False, 0, "Day cannot be less than 1"))
+    check("a day over 31 is capped at 31",
+          validate_day_of_month(32)
+          == (False, 31, "Day cannot be more than 31"))
+
+
 if __name__ == "__main__":
     main()
     test_validate_note_text()
@@ -171,4 +186,5 @@ if __name__ == "__main__":
     test_validate_habit_id()
     test_validate_search_query()
     test_validate_month()
+    test_validate_day_of_month()
     print(f"{PASSED} tests passed")
