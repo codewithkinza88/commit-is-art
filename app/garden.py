@@ -439,3 +439,12 @@ def average_flowers_per_plant(habits, logs, date_str):
     if not plants:
         return 0.0
     return round(total_flowers(habits, logs, date_str) / plants, 1)
+
+def count_plants_at_stage(habits, logs, date_str, stage):
+    """How many plants sit at one growth stage on a date.
+
+    The count form of plants_at_stage — the count form beside
+    count_seeds / count_sprouts; 0 when no plant sits at that
+    stage (or there are no habits).
+    """
+    return len(plants_at_stage(habits, logs, date_str, stage))
