@@ -617,3 +617,15 @@ def is_done_this_week(logs, habit, end_date=None):
     """
     return any(is_done(logs, habit, day)
                for day in _calendar_week_days(end_date))
+
+def done_count_this_month_for_habit(logs, habit, year, month):
+    """Done ticks for one habit in a calendar month (0 when none).
+
+    Counts the days is_done is True (ticked, or minutes reached
+    the target) over every day of the month; the one-habit count
+    form of days_done_this_month.
+    """
+    days_in_month = calendar.monthrange(year, month)[1]
+    return sum(1 for day in range(1, days_in_month + 1)
+               if is_done(logs, habit,
+                          date(year, month, day).isoformat()))
