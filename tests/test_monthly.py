@@ -18,7 +18,8 @@ from app.monthly import (average_minutes_on_logged_days,  # noqa: E402
                          quietest_weekday, best_day_minutes,
                          best_day_date_str, total_minutes_this_month,
                          average_percent_this_month,
-                         perfect_days_this_month, month_done_rate)
+                         perfect_days_this_month, month_done_rate,
+                         average_minutes_this_month)
 
 PASSED = 0
 
@@ -282,6 +283,18 @@ def test_month_done_rate():
           month_done_rate({}, [h1], 2026, 11) == 0.0)
 
 
+def test_average_minutes_this_month():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    log_minutes(logs, h1["id"], "2026-10-05", 62)
+    check("sixty-two minutes over thirty-one October days is 2.0",
+          average_minutes_this_month(logs, [h1], 2026, 10) == 2.0)
+    check("no minutes in the month means 0.0",
+          average_minutes_this_month({}, [h1], 2026, 10) == 0.0)
+    check("a future month has no elapsed days and means 0.0",
+          average_minutes_this_month(logs, [h1], 2027, 1) == 0.0)
+
+
 if __name__ == "__main__":
     test_monthly_november()
     test_monthly_february_leap_year()
@@ -301,4 +314,5 @@ if __name__ == "__main__":
     test_average_percent_this_month()
     test_perfect_days_this_month()
     test_month_done_rate()
+    test_average_minutes_this_month()
     print(f"{PASSED} tests passed")

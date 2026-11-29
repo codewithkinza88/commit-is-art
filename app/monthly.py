@@ -7,7 +7,7 @@ One summary for a whole calendar month: total minutes, average daily
 import calendar
 from datetime import date
 
-from app.tracker import daily_summary, is_done
+from app.tracker import daily_summary, is_done, total_minutes_today
 
 
 def monthly_summary(logs, habits, year, month):
@@ -215,3 +215,28 @@ def month_done_rate(logs, habits, year, month):
     if not due:
         return 0.0
     return round(100 * done / due, 1)
+
+def average_minutes_this_month(logs, habits, year, month):
+    """Average minutes per elapsed day in a calendar month.
+
+    Total minutes in the month divided by the days elapsed (all
+    the month's days for a past month, up to today for the current
+    month); 0.0 when nothing was logged (or the month has not
+    started yet).
+    """
+    days_in_month = calendar.monthrange(year, month)[1]
+    today = date.today()
+    if (year, month) > (today.year, today.month):
+        return 0.0
+    if (year, month) == (today.year, today.month):
+        elapsed = today.day
+    else:
+        elapsed = days_in_month
+    if not elapsed:
+        return 0.0
+    total = sum(total_minutes_today(logs, habits,
+                                    date(year, month, day).isoformat())
+                for day in range(1, days_in_month + 1))
+    if total <= 0:
+        return 0.0
+    return round(total / elapsed, 1)
