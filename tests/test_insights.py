@@ -13,6 +13,7 @@ from app.insights import (average_consistency, consistency_message,  # noqa: E40
                           consistency_score,                       habits_above_rate, habits_below_rate,
                                                 least_consistent_habit, most_consistent_habit,
                           needs_attention, weekly_done_rate, done_rate_for_habit,
+                          average_minutes_per_habit,
                           done_rate_for_category,
                           done_rate_overall, habit_with_most_minutes,
                           best_category_by_minutes)
@@ -227,6 +228,20 @@ def test_done_rate_for_category():
           done_rate_for_category(logs, [h1, h2], dates, "Mind") == 0)
 
 
+def test_average_minutes_per_habit():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    logs = {}
+    log_minutes(logs, h1["id"], "2026-11-09", 30)
+    log_minutes(logs, h2["id"], "2026-11-09", 40)
+    check("seventy minutes over two habits averages 35",
+          average_minutes_per_habit(logs, [h1, h2], "2026-11-09") == 35.0)
+    check("no habits means 0.0",
+          average_minutes_per_habit(logs, [], "2026-11-09") == 0.0)
+    check("no minutes means 0.0",
+          average_minutes_per_habit({}, [h1, h2], "2026-11-09") == 0.0)
+
+
 if __name__ == "__main__":
     main()
     test_weekly_done_rate()
@@ -239,4 +254,5 @@ if __name__ == "__main__":
     test_habit_with_most_minutes()
     test_best_category_by_minutes()
     test_done_rate_for_category()
+    test_average_minutes_per_habit()
     print(f"{PASSED} tests passed")

@@ -5,7 +5,8 @@ habit needs the most attention right now.
 """
 
 from app.tracker import (is_done, minutes_for,
-                         minutes_for_habit_last_7_days)
+                         minutes_for_habit_last_7_days,
+                         total_minutes_last_7_days)
 
 
 def consistency_score(logs, habits, date_strs):
@@ -235,3 +236,15 @@ def done_rate_for_category(logs, habits, date_strs, category):
     done = sum(1 for habit in in_category for d in date_strs
                if is_done(logs, habit, d))
     return round(100 * done / total)
+
+def average_minutes_per_habit(logs, habits, end_date=None):
+    """Mean minutes per habit over the last 7 days (0.0 when none).
+
+    Total minutes over the last 7 days divided by the number of
+    habits; 0.0 when there are no habits (or nothing was logged).
+    """
+    habits = list(habits or [])
+    if not habits:
+        return 0.0
+    total = total_minutes_last_7_days(logs, habits, end_date)
+    return round(total / len(habits), 1)
