@@ -19,6 +19,7 @@ from app.streaks import (average_best_streak, best_streak,
                          longest_current_streak, longest_streak_overall,
                          median_current_streak,                      streak_leaderboard,                      streak_summaries, streak_summary, streaks_by_habit,
                          total_streak_days, average_streak,
+                         average_current_streak,
                          median_best_streak, shortest_best_streak,
                          habits_with_no_streak, streaks_sorted,
                          best_streaks_sorted, count_habits_on_streak)
@@ -417,6 +418,21 @@ def test_habits_with_best_streak_at_least():
                                            date(2026, 11, 9)) == [])
 
 
+def test_average_current_streak():
+    h1 = new_habit("Study", "Study", 0, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 0, "📖", "#FFC6FF", "2026-11-01")
+    logs = {}
+    for day in ("2026-11-07", "2026-11-08", "2026-11-09"):
+        set_done(logs, h1["id"], day, True)
+    set_done(logs, h2["id"], "2026-11-09", True)
+    check("a 3-day and a 1-day current streak average 2.0",
+          average_current_streak(logs, [h1, h2], date(2026, 11, 9)) == 2.0)
+    check("no habits means 0.0",
+          average_current_streak(logs, [], date(2026, 11, 9)) == 0.0)
+    check("no done days means 0.0",
+          average_current_streak({}, [h1, h2], date(2026, 11, 9)) == 0.0)
+
+
 if __name__ == "__main__":
     test_best_streak()
     test_average_streak()
@@ -442,4 +458,5 @@ if __name__ == "__main__":
     test_count_habits_on_streak()
     test_streak_summaries()
     test_habits_with_best_streak_at_least()
+    test_average_current_streak()
     print(f"{PASSED} tests passed")

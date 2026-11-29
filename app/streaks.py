@@ -313,3 +313,16 @@ def habits_with_best_streak_at_least(logs, habits, minimum, end_date=None):
     minimum = max(0, int(minimum or 0))
     return [habit["name"] for habit in (habits or [])
             if best_streak(logs, habit, end_date=end_date) >= minimum]
+
+def average_current_streak(logs, habits, end_date=None):
+    """Mean current streak across all habits (0.0 when none).
+
+    average_streak is the mean BEST streak, so this is genuinely
+    new: it uses current_streak from tracker.py.
+    """
+    habits = list(habits or [])
+    if not habits:
+        return 0.0
+    total = sum(current_streak(logs, habit, end_date=end_date)
+                for habit in habits)
+    return round(total / len(habits), 1)
