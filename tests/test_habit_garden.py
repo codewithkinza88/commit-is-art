@@ -40,6 +40,7 @@ from app.tracker import (  # noqa: E402
     done_count_today, done_count_yesterday, is_done_today,
     done_count_last_7_days, done_count_this_week,
     minutes_this_week_for_habit, best_day_this_week,
+    done_count_last_90_days,
     current_streak, daily_summary, last_7_days,
 )
 from app.garden import (  # noqa: E402
@@ -994,6 +995,21 @@ def test_best_day_this_week():
           best_day_this_week({}, [h1], "2026-11-28") == ("", 0))
 
 
+def test_done_count_last_90_days():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    logs = {}
+    set_done(logs, h1["id"], "2026-08-31", True)
+    set_done(logs, h2["id"], "2026-11-28", True)
+    set_done(logs, h1["id"], "2026-08-29", True)
+    check("counts the done ticks of the last 90 days",
+          done_count_last_90_days(logs, [h1, h2], "2026-11-28") == 2)
+    check("a tick 90 days back is outside the window",
+          done_count_last_90_days(logs, [h1, h2], "2026-11-27") == 1)
+    check("no done ticks means 0",
+          done_count_last_90_days({}, [h1, h2], "2026-11-28") == 0)
+
+
 if __name__ == "__main__":
     test_add_edit_delete_habit()
     test_tick_and_minutes()
@@ -1060,5 +1076,6 @@ if __name__ == "__main__":
     test_done_count_this_week()
     test_minutes_this_week_for_habit()
     test_best_day_this_week()
+    test_done_count_last_90_days()
     print(f"{PASSED} tests passed")
 

@@ -579,3 +579,17 @@ def best_day_this_week(logs, habits, end_date=None):
         if minutes > 0 and minutes >= best_minutes:
             best_date, best_minutes = day_str, minutes
     return best_date, best_minutes
+
+def done_count_last_90_days(logs, habits, end_date=None):
+    """Done ticks over the 90 days ending on end_date (0 when none).
+
+    Sums done_count_today over the window; the 90-day form of
+    done_count_last_7_days.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    return sum(done_count_today(logs, habits,
+                                (end - timedelta(days=i)).isoformat())
+               for i in range(90))
