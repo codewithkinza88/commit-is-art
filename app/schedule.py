@@ -228,3 +228,26 @@ def due_this_week_names(habits, weekday):
     """
     return [h.get("name", "")
             for h in due_this_week(habits or [], weekday)]
+
+def due_next_week_names(habits, end_date=None):
+    """Names of the habits due next week (next Mon..Sun).
+
+    A habit counts when it is due on any day of next week; a
+    habit without "days" is due every day, so it always counts.
+    Creation order is kept; [] when nothing is due next week
+    (or there are no habits).
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    next_monday = end - _timedelta(days=end.weekday()) + _timedelta(days=7)
+    names = []
+    for habit in (habits or []):
+        if any(is_due_today(habit, (next_monday + _timedelta(days=i)).weekday())
+               for i in range(7)):
+            names.append(habit.get("name", ""))
+    return names
