@@ -296,3 +296,19 @@ def validate_year(value):
     if year > MAX_YEAR:
         return False, MAX_YEAR, "Year cannot be more than 2100"
     return True, year, ""
+
+def validate_day(value):
+    """(is_valid, day, error) for a day value 1..31.
+
+    Mirror of validate_day_of_month, but strict: a day over 31
+    is invalid instead of capped at 31.
+    """
+    try:
+        day = int(value)
+    except (TypeError, ValueError):
+        return False, 0, "Day must be a number"
+    if day < 1:
+        return False, 0, "Day cannot be less than 1"
+    if day > MAX_DAY_OF_MONTH:
+        return False, 0, "Day cannot be more than 31"
+    return True, day, ""
