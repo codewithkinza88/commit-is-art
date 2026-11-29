@@ -46,6 +46,7 @@ from app.tracker import (  # noqa: E402
     minutes_this_month_for_habit,
     most_minutes_day_this_month,
     done_count_last_30_days_for_habit,
+    minutes_last_30_days_for_habit,
     current_streak, daily_summary, last_7_days,
 )
 from app.garden import (  # noqa: E402
@@ -1102,6 +1103,20 @@ def test_done_count_last_30_days_for_habit():
           done_count_last_30_days_for_habit({}, habit, "2026-11-28") == 0)
 
 
+def test_minutes_last_30_days_for_habit():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    log_minutes(logs, h1["id"], "2026-10-30", 30)
+    log_minutes(logs, h1["id"], "2026-11-28", 20)
+    log_minutes(logs, h1["id"], "2026-09-30", 15)
+    check("sums the minutes of the last 30 days",
+          minutes_last_30_days_for_habit(logs, h1, "2026-11-28") == 50)
+    check("minutes 30 days back are outside the window",
+          minutes_last_30_days_for_habit(logs, h1, "2026-11-27") == 30)
+    check("no minutes in the window means 0",
+          minutes_last_30_days_for_habit({}, h1, "2026-11-28") == 0)
+
+
 if __name__ == "__main__":
     test_add_edit_delete_habit()
     test_tick_and_minutes()
@@ -1175,5 +1190,6 @@ if __name__ == "__main__":
     test_minutes_this_month_for_habit()
     test_most_minutes_day_this_month()
     test_done_count_last_30_days_for_habit()
+    test_minutes_last_30_days_for_habit()
     print(f"{PASSED} tests passed")
 
