@@ -166,6 +166,8 @@ MAX_DAY_OF_MONTH = 31
 MAX_HOUR = 23
 MAX_MINUTE = 59
 MAX_SECOND = 59
+MIN_YEAR = 2000
+MAX_YEAR = 2100
 
 
 def validate_percent(value):
@@ -278,3 +280,19 @@ def validate_second(value):
     if second > MAX_SECOND:
         return False, MAX_SECOND, "Second cannot be more than 59"
     return True, second, ""
+
+def validate_year(value):
+    """(is_valid, year, error) for a year value 2000..2100.
+
+    Mirror of validate_month: non-numeric input and years below
+    2000 are invalid, and anything over 2100 is capped at 2100.
+    """
+    try:
+        year = int(value)
+    except (TypeError, ValueError):
+        return False, 0, "Year must be a number"
+    if year < MIN_YEAR:
+        return False, 0, "Year cannot be less than 2000"
+    if year > MAX_YEAR:
+        return False, MAX_YEAR, "Year cannot be more than 2100"
+    return True, year, ""

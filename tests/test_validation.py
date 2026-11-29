@@ -14,6 +14,7 @@ from app.validation import (MAX_NAME_LEN, validate_category,  # noqa: E402
                             validate_icon, validate_minutes, validate_percent, validate_month,
                             validate_day_of_month, validate_hour,
                             validate_minute, validate_second,
+                            validate_year,
                             validate_habit_id,
                             validate_note_text,                         validate_target_minutes,
                             validate_search_query,
@@ -214,6 +215,20 @@ def test_validate_second():
           == (False, 59, "Second cannot be more than 59"))
 
 
+def test_validate_year():
+    check("a year in range is valid",
+          validate_year(2026) == (True, 2026, ""))
+    check("a non-numeric year is invalid",
+          validate_year("next")
+          == (False, 0, "Year must be a number"))
+    check("a year below 2000 is invalid",
+          validate_year(1999)
+          == (False, 0, "Year cannot be less than 2000"))
+    check("a year over 2100 is capped at 2100",
+          validate_year(2101)
+          == (False, 2100, "Year cannot be more than 2100"))
+
+
 if __name__ == "__main__":
     main()
     test_validate_note_text()
@@ -230,4 +245,5 @@ if __name__ == "__main__":
     test_validate_hour()
     test_validate_minute()
     test_validate_second()
+    test_validate_year()
     print(f"{PASSED} tests passed")
