@@ -448,3 +448,14 @@ def count_plants_at_stage(habits, logs, date_str, stage):
     stage (or there are no habits).
     """
     return len(plants_at_stage(habits, logs, date_str, stage))
+
+def names_in_bloom(habits, logs, date_str):
+    """Names of the plants blooming or in full bloom on a date.
+
+    "In bloom" means the blooming or full-bloom stage (streak
+    4+), mirroring count_blooming; creation order is kept, and
+    [] when no plant is blooming (or there are no habits).
+    """
+    plants = [plant_for(h, logs, date_str) for h in (habits or [])]
+    return [plant["name"] for plant in plants
+            if plant.get("stage") in ("blooming", "full_bloom")]
