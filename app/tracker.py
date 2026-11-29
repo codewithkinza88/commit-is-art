@@ -593,3 +593,18 @@ def done_count_last_90_days(logs, habits, end_date=None):
     return sum(done_count_today(logs, habits,
                                 (end - timedelta(days=i)).isoformat())
                for i in range(90))
+
+def minutes_last_90_days_for_habit(logs, habit, end_date=None):
+    """Minutes for one habit over the 90 days ending on end_date.
+
+    Sums minutes_for over the window; 0 when the habit logged
+    nothing in the window. The 90-day form of
+    minutes_for_habit_last_30_days.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    return sum(minutes_for(logs, habit.get("id"),
+                           (end - timedelta(days=i)).isoformat())
+               for i in range(90))
