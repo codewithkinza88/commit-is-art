@@ -138,3 +138,45 @@ def best_category_by_done_rate(logs, habits, end_date=None):
         return None
     return max(summary.values(),
                key=lambda e: (e["percent"], e["minutes"], e["category"]))
+
+def category_with_lowest_done_rate(logs, habits, end_date=None):
+    """The category with the lowest done rate this week.
+
+    A category entry dict {"category", "total", "done",
+    "minutes", "percent"} over the calendar week Mon..end_date
+    (total = due habit-days, done = done ticks, minutes logged
+    that week); None when there are no categories. Mirror of
+    best_category_by_done_rate with min instead of max, so ties
+    break by fewest minutes, then category name.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    from app.schedule import habits_due_on
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    monday = end - _timedelta(days=end.weekday())
+    week_days = [monday + _timedelta(days=i)
+                 for i in range(end.weekday() + 1)]
+    summary = {}
+    for day in week_days:
+        for habit in habits_due_on(habits or [], day.weekday()):
+            category = habit.get("category") or "Daily Life"
+            entry = summary.setdefault(
+                category, {"category": category, "total": 0, "done": 0,
+                           "minutes": 0})
+            entry["total"] += 1
+            if is_done(logs, habit, day.isoformat()):
+                entry["done"] += 1
+            entry["minutes"] += minutes_for(logs, habit.get("id"),
+                                            day.isoformat())
+    for entry in summary.values():
+        total = entry["total"]
+        entry["percent"] = round(100 * entry["done"] / total) if total else 0
+    if not summary:
+        return None
+    return min(summary.values(),
+               key=lambda e: (e["percent"], e["minutes"], e["category"]))
