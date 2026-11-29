@@ -518,3 +518,16 @@ def is_done_today(logs, habit, end_date=None):
     else:
         day = end_date.isoformat()
     return is_done(logs, habit, day)
+
+def done_count_last_7_days(logs, habits, end_date=None):
+    """Done ticks over the 7 days ending on end_date (0 when none).
+
+    Sums done_count_today over the window.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    return sum(done_count_today(logs, habits,
+                                (end - timedelta(days=i)).isoformat())
+               for i in range(7))
