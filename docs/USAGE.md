@@ -176,3 +176,12 @@ seeds and counts every flower. Each habit can be followed across
 the last 30 days — its minutes, its done days, and its notes —
 while badges, weekly goals and milestones get their own short
 forms.
+
+## Yesterday, this week and the afternoon 🌱 (version 1.18.0)
+
+Tonight names the habits due this week, shows an afternoon message
+for how the day is going, and each habit card shows the date of
+its latest note. Yesterday gets its own done count, the best day of
+the last 30 days is named, and the garden averages its flowers per
+plant while badges, weekly goals and the worst category get their
+own short forms.

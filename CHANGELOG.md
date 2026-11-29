@@ -2,6 +2,20 @@
 
 All notable changes to Habit Garden are listed here.
 
+## 2026-11-27 — Yesterday, this week and the afternoon (version 1.18.0)
+
+- Yesterday and the last 7 days: `done_count_yesterday()` counts the habits done yesterday, `best_day_last_30_days()` finds the best day of the last month, `is_done_today()` is the today-form of `is_done`, and `done_count_last_7_days()` sums the done ticks of the last week.
+- Habits: `active_habit_names()` names the active habits and `habit_names_sorted()` sorts the names alphabetically.
+- Validation: `validate_day_of_month()` checks a day 1..31 and `validate_hour()` checks an hour 0..23.
+- Insights and export: `average_minutes_per_habit()` averages the last 7 days over the habits, and `month_lines()` is the list form of `month_to_text`.
+- Notes: `earliest_note()` is the earliest form of `latest_note`, and `latest_note_date()` is its date — each habit card shows the date of its latest note.
+- Schedule: `habits_not_due_tomorrow()` mirrors the not-due-today list, and `due_this_week_names()` names the habits due this week — Tonight shows them.
+- Motivation: `afternoon_message()` is the afternoon form of the evening message — Tonight shows it.
+- Streaks: `average_current_streak()` averages the streaks alive right now, and `shortest_current_streak()` is the smallest one.
+- Badges and goals: `badge_keys()` lists the keys of the badges earned, `has_badge_by_key()` checks one by key, and `weekly_goal_minutes()` and `weekly_goal_target()` read the weekly goal's minutes and target.
+- Search, categories and backup: `count_habits_by_category()` and `count_habits_by_icon()` count the habits in a category or with an icon, `best_category_minutes()` reads the best category's minutes, `worst_category()` finds the lowest category, and `backup_total_items()` totals a backup.
+- Notifications and garden: `count_unread_by_kind()` counts the unread notes of one kind, `average_flowers_per_plant()` averages the flowers, and `count_plants_at_stage()` counts the plants at one stage.
+
 ## 2026-11-26 — Badges, weekly goals and the last 30 days (version 1.17.0)
 
 - Badges: `has_badge()` checks one badge by label and `badge_emojis()` lists the emojis of the badges earned.
