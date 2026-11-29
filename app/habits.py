@@ -336,3 +336,11 @@ def archived_habit_ids(habits):
     """
     return [h.get("id") for h in (habits or [])
             if h.get("archived", False)]
+
+def active_habit_names(habits):
+    """Names of the active (not archived) habits, creation order.
+
+    The names form of active_habits; [] when every habit is
+    archived (or there are no habits).
+    """
+    return [h.get("name", "") for h in active_habits(habits)]

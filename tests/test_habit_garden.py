@@ -12,7 +12,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app.habits import (  # noqa: E402
     new_habit, add_habit, edit_habit, delete_habit, get_habit,
-    archive_habit, active_habits, count_active_habits, habit_names,
+    archive_habit, active_habits, active_habit_names,
+    count_active_habits, habit_names,
     habits_by_category, count_by_category,
     count_by_effort, newest_habit, oldest_habit, habits_with_target,
     habits_without_target, habit_ids, habits_with_icon,
@@ -891,6 +892,19 @@ def test_best_day_last_30_days():
           best_day_last_30_days({}, [h1], "2026-11-09") == ("", 0))
 
 
+def test_active_habit_names():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    habits = [h1, h2]
+    archive_habit(habits, h2["id"])
+    check("the active habit name is listed",
+          active_habit_names(habits) == ["Study"])
+    check("an archived habit name is not listed",
+          active_habit_names([h2]) == [])
+    check("no habits means no names",
+          active_habit_names([]) == [])
+
+
 if __name__ == "__main__":
     test_add_edit_delete_habit()
     test_tick_and_minutes()
@@ -950,5 +964,6 @@ if __name__ == "__main__":
     test_minutes_for_habit_last_30_days()
     test_done_count_yesterday()
     test_best_day_last_30_days()
+    test_active_habit_names()
     print(f"{PASSED} tests passed")
 
