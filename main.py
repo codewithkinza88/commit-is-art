@@ -38,6 +38,7 @@ from app.insights import (best_category_by_minutes,
                           consistency_message, consistency_score,
                           most_consistent_habit, weekly_done_rate)
 from app.notes import (count_notes, latest_note,
+                       latest_note_date,
                        notes_count_last_14_days,
                        notes_count_last_30_days)
 from app.ordering import sort_habits
@@ -502,7 +503,8 @@ def main(page: ft.Page):
                          ("s" if note_count != 1 else "")
                          if note_count else "")
             _latest_date, latest_text = latest_note(notes, habit["id"])
-            latest_preview = (f" • “{latest_text[:40]}”"
+            latest_date = latest_note_date(notes, habit["id"])
+            latest_preview = (f" • “{latest_text[:40]}” — {latest_date}"
                               if latest_text else "")
             best = best_streak(logs, habit)
             effort = habit.get("effort") or "Medium"

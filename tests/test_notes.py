@@ -10,8 +10,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app.notes import (MAX_NOTE_LEN, add_note, count_notes,  # noqa: E402
                        count_notes_for_day, find_notes, get_note, has_note,
-                       latest_note, latest_note_text, earliest_note,
-                       earliest_note_text,
+                       latest_note, latest_note_date, latest_note_text,
+                       earliest_note, earliest_note_text,
                        longest_note,
                                                              longest_note_text,
                                                              notes_count_this_week,
@@ -424,6 +424,19 @@ def test_earliest_note():
           earliest_note(notes, "h9") == ("", ""))
 
 
+def test_latest_note_date():
+    notes = {}
+    add_note(notes, "h1", "2026-11-03", "Read chapter 3")
+    add_note(notes, "h1", "2026-11-12", "Finished chapter 4")
+    add_note(notes, "h2", "2026-11-10", "Watered the plants")
+    check("the latest note date is the newest one",
+          latest_note_date(notes, "h1") == "2026-11-12")
+    check("another habit's latest note date is separate",
+          latest_note_date(notes, "h2") == "2026-11-10")
+    check("a habit with no notes has no latest note date",
+          latest_note_date(notes, "h9") == "")
+
+
 if __name__ == "__main__":
     main()
     test_latest_note()
@@ -450,4 +463,5 @@ if __name__ == "__main__":
     test_notes_count_last_30_days()
     test_earliest_note_text()
     test_earliest_note()
+    test_latest_note_date()
     print(f"{PASSED} tests passed")

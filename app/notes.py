@@ -373,3 +373,10 @@ def earliest_note(notes, habit_id):
     """
     pairs = notes_for_habit(notes or {}, habit_id)
     return pairs[0] if pairs else ("", "")
+
+def latest_note_date(notes, habit_id):
+    """Date of the habit's most recent non-empty note.
+
+    The date part of latest_note; "" when the habit has no notes.
+    """
+    return latest_note(notes, habit_id)[0]
