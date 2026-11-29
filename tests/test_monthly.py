@@ -18,7 +18,7 @@ from app.monthly import (average_minutes_on_logged_days,  # noqa: E402
                          quietest_weekday, best_day_minutes,
                          best_day_date_str, total_minutes_this_month,
                          average_percent_this_month,
-                         perfect_days_this_month)
+                         perfect_days_this_month, month_done_rate)
 
 PASSED = 0
 
@@ -268,6 +268,20 @@ def test_perfect_days_this_month():
           perfect_days_this_month({"perfect_days": 3}) == 3)
 
 
+def test_month_done_rate():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-08", True)
+    set_done(logs, h1["id"], "2026-11-09", True)
+    set_done(logs, h1["id"], "2026-11-10", True)
+    check("three done days of thirty is 10.0 percent",
+          month_done_rate(logs, [h1], 2026, 11) == 10.0)
+    check("no habits means nothing due and 0.0",
+          month_done_rate(logs, [], 2026, 11) == 0.0)
+    check("nothing done in the month means 0.0",
+          month_done_rate({}, [h1], 2026, 11) == 0.0)
+
+
 if __name__ == "__main__":
     test_monthly_november()
     test_monthly_february_leap_year()
@@ -286,4 +300,5 @@ if __name__ == "__main__":
     test_total_minutes_this_month()
     test_average_percent_this_month()
     test_perfect_days_this_month()
+    test_month_done_rate()
     print(f"{PASSED} tests passed")

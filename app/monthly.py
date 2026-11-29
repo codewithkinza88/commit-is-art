@@ -7,7 +7,7 @@ One summary for a whole calendar month: total minutes, average daily
 import calendar
 from datetime import date
 
-from app.tracker import daily_summary
+from app.tracker import daily_summary, is_done
 
 
 def monthly_summary(logs, habits, year, month):
@@ -194,3 +194,24 @@ def perfect_days_this_month(summary):
     The accessor form beside average_percent_this_month.
     """
     return int((summary or {}).get("perfect_days") or 0)
+
+def month_done_rate(logs, habits, year, month):
+    """Done ticks / due ticks in a calendar month, as a percent.
+
+    Due ticks count each habit due on each day of the month (via
+    habits_due_on); 0.0 when nothing was due that month.
+    """
+    from app.schedule import habits_due_on
+
+    days_in_month = calendar.monthrange(year, month)[1]
+    due = 0
+    done = 0
+    for day in range(1, days_in_month + 1):
+        day_date = date(year, month, day)
+        for habit in habits_due_on(habits or [], day_date.weekday()):
+            due += 1
+            if is_done(logs, habit, day_date.isoformat()):
+                done += 1
+    if not due:
+        return 0.0
+    return round(100 * done / due, 1)
