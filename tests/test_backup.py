@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app.backup import (backup_filename, backup_to_json, make_backup,  # noqa: E402
                         restore_from_json, should_auto_backup,
-                        backup_counts)
+                        backup_counts, backup_total_items)
 from app.habits import new_habit  # noqa: E402
 
 PASSED = 0
@@ -76,7 +76,20 @@ def test_backup_counts():
           backup_counts(habits + habits, logs, notes)["habits"] == 2)
 
 
+def test_backup_total_items():
+    habits = [new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")]
+    logs = {"2026-11-07": {habits[0]["id"]: {"done": True}}}
+    notes = {"2026-11-07": {habits[0]["id"]: "Studied DSA"}}
+    check("one of each part totals three items",
+          backup_total_items(habits, logs, notes) == 3)
+    check("an empty backup totals 0",
+          backup_total_items([], {}, {}) == 0)
+    check("two habits count as two more items",
+          backup_total_items(habits + habits, logs, notes) == 4)
+
+
 if __name__ == "__main__":
     main()
     test_backup_counts()
+    test_backup_total_items()
     print(f"{PASSED} tests passed")

@@ -76,3 +76,11 @@ def backup_counts(habits, logs, notes):
     return {"habits": len(habits or []),
             "logs": len(logs or {}),
             "notes": len(notes or {})}
+
+def backup_total_items(habits, logs, notes):
+    """Total items in a backup — the sum of the three counts.
+
+    The total size of a backup, from backup_counts; 0 when the
+    backup is empty.
+    """
+    return sum(backup_counts(habits, logs, notes).values())
