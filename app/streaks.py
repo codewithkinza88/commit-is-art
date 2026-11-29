@@ -388,3 +388,15 @@ def longest_best_streak_name(logs, habits, end_date=None):
         if streak > best_value:
             best_name, best_value = habit["name"], streak
     return best_name
+
+def average_best_streak_value(logs, habits, end_date=None):
+    """Mean best streak across all habits, as an exact number.
+
+    The unrounded numeric form beside average_best_streak
+    (which rounds to 1 decimal); 0.0 when there are no habits.
+    """
+    values = [best_streak(logs, habit, end_date=end_date)
+              for habit in (habits or [])]
+    if not values:
+        return 0.0
+    return sum(values) / len(values)
