@@ -629,3 +629,15 @@ def done_count_this_month_for_habit(logs, habit, year, month):
     return sum(1 for day in range(1, days_in_month + 1)
                if is_done(logs, habit,
                           date(year, month, day).isoformat()))
+
+def minutes_this_month_for_habit(logs, habit, year, month):
+    """Minutes for one habit in a calendar month (0 when none).
+
+    Sums minutes_for over every day of the month; the minutes
+    form of done_count_this_month_for_habit, beside
+    minutes_for_habit_this_month.
+    """
+    days_in_month = calendar.monthrange(year, month)[1]
+    return sum(minutes_for(logs, habit.get("id"),
+                           date(year, month, day).isoformat())
+               for day in range(1, days_in_month + 1))
