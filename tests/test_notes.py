@@ -19,6 +19,7 @@ from app.notes import (MAX_NOTE_LEN, add_note, count_notes,  # noqa: E402
                                           notes_for_habit_this_month,
                        notes_for_habit_this_week, notes_in_month,
                        notes_in_range, notes_for_habit_last_7_days,
+                       notes_for_habit_today,
                        notes_for_habit_last_14_days,
                        notes_for_habit_last_30_days, notes_this_week,
                        notes_this_week_count,
@@ -480,6 +481,21 @@ def test_longest_note_for_habit():
           longest_note_for_habit(notes, "h9") == "")
 
 
+def test_notes_for_habit_today():
+    notes = {}
+    add_note(notes, "h1", "2026-11-03", "Read chapter 3")
+    add_note(notes, "h1", "2026-11-12", "Finished chapter 4")
+    add_note(notes, "h2", "2026-11-12", "Watered the plants")
+    check("lists the habit's notes for the day",
+          notes_for_habit_today(notes, "h1", "2026-11-12")
+          == [("2026-11-12", "Finished chapter 4")])
+    check("another day's notes are not listed",
+          notes_for_habit_today(notes, "h1", "2026-11-03")
+          == [("2026-11-03", "Read chapter 3")])
+    check("a habit with no notes that day has none",
+          notes_for_habit_today(notes, "h9", "2026-11-12") == [])
+
+
 if __name__ == "__main__":
     main()
     test_latest_note()
@@ -510,4 +526,5 @@ if __name__ == "__main__":
     test_notes_this_week()
     test_notes_this_week_count()
     test_longest_note_for_habit()
+    test_notes_for_habit_today()
     print(f"{PASSED} tests passed")

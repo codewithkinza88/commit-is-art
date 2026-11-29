@@ -414,3 +414,13 @@ def longest_note_for_habit(notes, habit_id):
     """
     _date, text = longest_note(notes or {}, habit_id)
     return text
+
+def notes_for_habit_today(notes, habit_id, date_str):
+    """(date, text) pairs for one habit on one date.
+
+    Non-empty notes only; [] when the habit wrote nothing that
+    day. The one-day form of notes_for_habit.
+    """
+    return [(day, text)
+            for day, text in notes_for_habit(notes or {}, habit_id)
+            if day == date_str]
