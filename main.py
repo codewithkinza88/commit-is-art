@@ -65,7 +65,8 @@ from app.monthly import (average_minutes_per_day, busiest_weekday,
                          days_logged_this_month, monthly_summary,
                          quietest_weekday)
 from app.schedule import (count_due_this_week, count_due_today_undone,
-                          due_today_names, due_tomorrow_names,
+                          due_this_week_names, due_today_names,
+                          due_tomorrow_names,
                           habits_due_tomorrow)
 from app.celebration import days_to_next_milestone, milestones_reached
 from app.goals import weekly_goal_progress, weekly_goal_warning
@@ -933,6 +934,9 @@ def main(page: ft.Page):
                              if due_tomorrow else "Due tomorrow: nothing — all free! 🌸")
         due_week_text = (f"Due this week: {due_week} habit"
                          + ("s" if due_week != 1 else ""))
+        due_week_names = due_this_week_names(habits, date.today().weekday())
+        due_week_names_text = (f"Due this week: {', '.join(due_week_names)}"
+                               if due_week_names else "Due this week: nothing — all free! 🌸")
         return ft.Column([
             gradient_header("Tonight's review 🌙", message, []),
             gradient_card(ft.Column([
@@ -1021,6 +1025,7 @@ def main(page: ft.Page):
             section_title("Tomorrow (Kal) 🌅"),
             ft.Text(tomorrow_text, size=14, color=TEXT),
             ft.Text(due_week_text, size=14, color=TEXT),
+            ft.Text(due_week_names_text, size=14, color=TEXT),
             ft.Text(due_today_text, size=14, color=TEXT),
             ft.Text(due_tomorrow_text, size=14, color=TEXT),
             section_title("Last 7 days 📅"),

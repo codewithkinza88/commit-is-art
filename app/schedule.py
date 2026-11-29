@@ -219,3 +219,12 @@ def habits_not_due_tomorrow(habits, weekday):
     """
     tomorrow = (weekday + 1) % 7
     return [h for h in (habits or []) if not is_due_today(h, tomorrow)]
+
+def due_this_week_names(habits, weekday):
+    """Names of the habits due this week, creation order.
+
+    The names form of due_this_week; [] when nothing is due this
+    week (or there are no habits). Mirror of due_today_names.
+    """
+    return [h.get("name", "")
+            for h in due_this_week(habits or [], weekday)]
