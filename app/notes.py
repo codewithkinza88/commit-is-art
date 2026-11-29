@@ -397,3 +397,11 @@ def notes_this_week(notes, end_date=None):
         end = end_date or _date.today()
     monday = (end - _timedelta(days=end.weekday())).isoformat()
     return notes_in_range(notes or {}, monday, end.isoformat())
+
+def notes_this_week_count(notes, end_date=None):
+    """How many non-empty notes were written in the calendar week.
+
+    The count form of notes_this_week; 0 when nothing was
+    written that week.
+    """
+    return len(notes_this_week(notes, end_date))

@@ -21,6 +21,7 @@ from app.notes import (MAX_NOTE_LEN, add_note, count_notes,  # noqa: E402
                        notes_in_range, notes_for_habit_last_7_days,
                        notes_for_habit_last_14_days,
                        notes_for_habit_last_30_days, notes_this_week,
+                       notes_this_week_count,
                        notes_count_last_7_days,
                        notes_count_last_14_days,
                        notes_count_last_30_days,
@@ -453,6 +454,19 @@ def test_notes_this_week():
           notes_this_week({}, "2026-11-28") == [])
 
 
+def test_notes_this_week_count():
+    notes = {}
+    add_note(notes, "h1", "2026-11-23", "Read chapter 3")
+    add_note(notes, "h1", "2026-11-22", "Old note")
+    add_note(notes, "h2", "2026-11-28", "Watered the plants")
+    check("counts the notes of the calendar week",
+          notes_this_week_count(notes, "2026-11-28") == 2)
+    check("only Monday's note counts on a Monday",
+          notes_this_week_count(notes, "2026-11-23") == 1)
+    check("no notes this week means 0",
+          notes_this_week_count({}, "2026-11-28") == 0)
+
+
 if __name__ == "__main__":
     main()
     test_latest_note()
@@ -481,4 +495,5 @@ if __name__ == "__main__":
     test_earliest_note()
     test_latest_note_date()
     test_notes_this_week()
+    test_notes_this_week_count()
     print(f"{PASSED} tests passed")
