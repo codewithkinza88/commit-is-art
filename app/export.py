@@ -289,3 +289,27 @@ def month_lines(logs, habits, year, month):
                      f"({day['percent']}%) • {day['total_minutes']} min")
     lines.append(f"Month total: {summary['total_minutes']} minutes")
     return lines
+
+def habits_summary_lines(habits, logs, date_str):
+    """One short "name: done/total" line per habit for a date.
+
+    "done/total" counts the habit's done days in the calendar
+    week Mon..date_str over the days elapsed in that week, so a
+    habit done twice by Wednesday reads "Study: 2/3". A header
+    first; a friendly line when there are no habits.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    end = _date.fromisoformat(date_str)
+    monday = end - _timedelta(days=end.weekday())
+    days = end.weekday() + 1
+    lines = [f"Habit Garden — {date_str}"]
+    for habit in (habits or []):
+        done = sum(1 for i in range(days)
+                   if is_done(logs, habit,
+                              (monday + _timedelta(days=i)).isoformat()))
+        lines.append(f"{habit.get('name', '')}: {done}/{days}")
+    if not habits:
+        lines.append("No habits yet 🌱")
+    return lines

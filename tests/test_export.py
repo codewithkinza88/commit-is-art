@@ -17,7 +17,8 @@ from app.export import (habits_to_csv, habits_to_text,  # noqa: E402
                         notes_to_text,
                         notes_to_lines,
                         streaks_to_csv, streaks_to_text, summary_lines,
-                        summary_to_text, week_to_text, week_lines)
+                        summary_to_text, week_to_text, week_lines,
+                        habits_summary_lines)
 
 PASSED = 0
 
@@ -302,6 +303,24 @@ def test_month_lines():
           lines[-1] == "Month total: 45 minutes")
 
 
+def test_habits_summary_lines():
+    h1 = new_habit("Study", "Study", 0, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 0, "📖", "#F9A8D4", "2026-11-01")
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-23", True)
+    set_done(logs, h1["id"], "2026-11-25", True)
+    lines = habits_summary_lines([h1, h2], logs, "2026-11-25")
+    check("habits summary lines start with the date header",
+          lines[0] == "Habit Garden — 2026-11-25")
+    check("a habit done twice by Wednesday reads 2/3",
+          lines[1] == "Study: 2/3")
+    check("a habit done never by Wednesday reads 0/3",
+          lines[2] == "Read: 0/3")
+    check("no habits gets the friendly line",
+          habits_summary_lines([], logs, "2026-11-25")
+          == ["Habit Garden — 2026-11-25", "No habits yet 🌱"])
+
+
 if __name__ == "__main__":
     test_habits_to_csv()
     test_logs_to_csv()
@@ -321,4 +340,5 @@ if __name__ == "__main__":
     test_logs_to_lines()
     test_logs_to_text()
     test_month_lines()
+    test_habits_summary_lines()
     print(f"{PASSED} tests passed")
