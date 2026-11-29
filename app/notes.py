@@ -364,3 +364,12 @@ def earliest_note_text(notes, habit_id):
     """
     pairs = notes_for_habit(notes or {}, habit_id)
     return pairs[0][1] if pairs else ""
+
+def earliest_note(notes, habit_id):
+    """(date, text) of the habit's earliest non-empty note.
+
+    Returns ("", "") when the habit has no notes — the earliest
+    form of latest_note.
+    """
+    pairs = notes_for_habit(notes or {}, habit_id)
+    return pairs[0] if pairs else ("", "")
