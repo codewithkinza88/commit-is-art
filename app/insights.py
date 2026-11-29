@@ -248,3 +248,16 @@ def average_minutes_per_habit(logs, habits, end_date=None):
         return 0.0
     total = total_minutes_last_7_days(logs, habits, end_date)
     return round(total / len(habits), 1)
+
+def habit_names_by_minutes(logs, habits, end_date=None):
+    """Habit names sorted by minutes over the last 7 days, most first.
+
+    Ties break by name, so the order is stable; [] when there are
+    no habits. The names form of habit_with_most_minutes.
+    """
+    habits = list(habits or [])
+    scored = [(habit.get("name", ""),
+               minutes_for_habit_last_7_days(logs, habit, end_date))
+              for habit in habits]
+    scored.sort(key=lambda pair: (-pair[1], pair[0]))
+    return [name for name, _minutes in scored]

@@ -14,6 +14,7 @@ from app.insights import (average_consistency, consistency_message,  # noqa: E40
                                                 least_consistent_habit, most_consistent_habit,
                           needs_attention, weekly_done_rate, done_rate_for_habit,
                           average_minutes_per_habit,
+                          habit_names_by_minutes,
                           done_rate_for_category,
                           done_rate_overall, habit_with_most_minutes,
                           best_category_by_minutes)
@@ -242,6 +243,24 @@ def test_average_minutes_per_habit():
           average_minutes_per_habit({}, [h1, h2], "2026-11-09") == 0.0)
 
 
+def test_habit_names_by_minutes():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    h3 = new_habit("Walk", "Health", 0, "🚶", "#BDE0FE", "2026-11-01")
+    logs = {}
+    log_minutes(logs, h1["id"], "2026-11-09", 30)
+    log_minutes(logs, h2["id"], "2026-11-09", 40)
+    log_minutes(logs, h3["id"], "2026-11-09", 40)
+    check("names sort by minutes, most first",
+          habit_names_by_minutes(logs, [h1, h2, h3], "2026-11-09")
+          == ["Read", "Walk", "Study"])
+    check("a tie on minutes breaks by name",
+          habit_names_by_minutes(logs, [h3, h2], "2026-11-09")
+          == ["Read", "Walk"])
+    check("no habits means no names",
+          habit_names_by_minutes(logs, [], "2026-11-09") == [])
+
+
 if __name__ == "__main__":
     main()
     test_weekly_done_rate()
@@ -255,4 +274,5 @@ if __name__ == "__main__":
     test_best_category_by_minutes()
     test_done_rate_for_category()
     test_average_minutes_per_habit()
+    test_habit_names_by_minutes()
     print(f"{PASSED} tests passed")
