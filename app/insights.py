@@ -396,3 +396,21 @@ def average_done_rate(logs, habits, end_date=None):
     rates = [done_rate_for_habit(logs, habit, date_strs)
              for habit in habits]
     return round(100 * sum(rates) / len(rates), 1)
+
+def habit_with_most_minutes_last_7_days(logs, habits, end_date=None):
+    """(name, minutes) for the habit with the most minutes in 7 days.
+
+    Minutes over the 7 days ending on end_date via
+    minutes_for_habit_last_7_days; ("", 0) when there are no
+    habits (or nothing was logged in the window). First habit wins
+    a tie (creation order), mirroring habit_with_most_minutes.
+    """
+    habits = list(habits or [])
+    if not habits:
+        return "", 0
+    best_name, best_minutes = "", 0
+    for habit in habits:
+        minutes = minutes_for_habit_last_7_days(logs, habit, end_date)
+        if minutes > best_minutes:
+            best_name, best_minutes = habit["name"], minutes
+    return best_name, best_minutes
