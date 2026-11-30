@@ -301,3 +301,10 @@ def due_today_habit_names(habits, end_date=None):
         end = end_date or _date.today()
     return [habit.get("name", "")
             for habit in habits_due_on(habits or [], end.weekday())]
+
+def count_habits_due_today(habits, end_date=None):
+    """How many habits are due today, from end_date (0 when none).
+
+    The count form of due_today_habit_names.
+    """
+    return len(due_today_habit_names(habits, end_date))
