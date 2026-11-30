@@ -500,3 +500,16 @@ def garden_bloom_percent(habits, logs, date_str):
         return 0.0
     return round(100 * count_plants_in_bloom(habits, logs, date_str)
                  / plants, 1)
+
+def garden_sprout_percent(habits, logs, date_str):
+    """Sprout plants / all plants on a date, as a percent.
+
+    "Sprout" means the sprout stage only (via plants_at_stage);
+    0.0 when there are no plants.
+    """
+    plants = total_plants(habits)
+    if not plants:
+        return 0.0
+    return round(100 * len(plants_at_stage(habits, logs, date_str,
+                                           "sprout"))
+                 / plants, 1)

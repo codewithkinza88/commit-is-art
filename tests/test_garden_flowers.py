@@ -23,6 +23,7 @@ from app.garden import (  # noqa: E402
     names_in_bloom, count_plants_in_bloom,
     names_at_seed_stage, count_blooming_plants,
     garden_bloom_percent,
+    garden_sprout_percent,
     garden_stage_names,
 )
 from app.habits import new_habit  # noqa: E402
@@ -530,6 +531,23 @@ def test_garden_bloom_percent():
           garden_bloom_percent([h3], logs, "2026-11-09") == 0.0)
 
 
+def test_garden_sprout_percent():
+    h1 = new_habit("Study", "Study", 0, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 0, "📖", "#FFC6FF", "2026-11-01")
+    h3 = new_habit("Walk", "Health", 0, "🚶", "#BDE0FE", "2026-11-01")
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-09", True)
+    for day in ("2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09"):
+        set_done(logs, h2["id"], day, True)
+    set_done(logs, h3["id"], "2026-11-09", True)
+    check("two sprout plants of three is 66.7 percent",
+          garden_sprout_percent([h1, h2, h3], logs, "2026-11-09") == 66.7)
+    check("no habits means no sprout percent and 0.0",
+          garden_sprout_percent([], logs, "2026-11-09") == 0.0)
+    check("no sprout plant means 0.0",
+          garden_sprout_percent([h2], logs, "2026-11-09") == 0.0)
+
+
 if __name__ == "__main__":
     test_garden_flowers()
     test_plant_of_the_day()
@@ -556,4 +574,5 @@ if __name__ == "__main__":
     test_names_at_seed_stage()
     test_count_blooming_plants()
     test_garden_bloom_percent()
+    test_garden_sprout_percent()
     print(f"{PASSED} tests passed")
