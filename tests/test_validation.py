@@ -14,7 +14,7 @@ from app.validation import (MAX_NAME_LEN, validate_category,  # noqa: E402
                             validate_icon, validate_minutes, validate_percent, validate_month,
                             validate_day_of_month, validate_hour,
                             validate_day, validate_count,
-                            validate_date,
+                            validate_date, validate_time,
                             validate_minute, validate_second,
                             validate_year,
                             validate_habit_id,
@@ -272,6 +272,19 @@ def test_validate_date():
           == (False, "", "Date must be text"))
 
 
+def test_validate_time():
+    check("a real time is valid",
+          validate_time("09:30") == (True, "09:30", ""))
+    check("a single-digit time is cleaned to two digits",
+          validate_time("9:5") == (True, "09:05", ""))
+    check("an hour over 23 is invalid",
+          validate_time("25:00")
+          == (False, "", "Time must be HH:MM"))
+    check("non-time text is invalid",
+          validate_time("half past")
+          == (False, "", "Time must be HH:MM"))
+
+
 if __name__ == "__main__":
     main()
     test_validate_note_text()
@@ -292,4 +305,5 @@ if __name__ == "__main__":
     test_validate_day()
     test_validate_count()
     test_validate_date()
+    test_validate_time()
     print(f"{PASSED} tests passed")

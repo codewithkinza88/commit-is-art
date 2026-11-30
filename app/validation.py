@@ -344,3 +344,25 @@ def validate_date(value):
     except ValueError:
         return False, "", "Date must be YYYY-MM-DD"
     return True, cleaned, ""
+
+def validate_time(value):
+    """(is_valid, time_str, error) for an HH:MM time value.
+
+    The cleaned "HH:MM" when the value parses as a real time
+    (hours 0..23, minutes 0..59); the tuple form beside
+    validate_hour and validate_minute, mirroring validate_day.
+    """
+    from datetime import time as _time
+
+    if not isinstance(value, str):
+        return False, "", "Time must be text"
+    parts = value.strip().split(":")
+    if len(parts) != 2:
+        return False, "", "Time must be HH:MM"
+    try:
+        hour = int(parts[0])
+        minute = int(parts[1])
+        cleaned = _time(hour, minute).strftime("%H:%M")
+    except ValueError:
+        return False, "", "Time must be HH:MM"
+    return True, cleaned, ""
