@@ -28,6 +28,7 @@ from app.streaks import (average_best_streak, best_streak,
                          average_best_streak_value,
                          current_streaks_sorted,
                          total_best_streak_days,
+                          habits_with_current_streak_at_least,
                          habits_with_no_streak, streaks_sorted,
                          best_streaks_sorted, count_habits_on_streak)
 
@@ -559,6 +560,27 @@ def test_total_best_streak_days():
           total_best_streak_days({}, [h1, h2], date(2026, 11, 9)) == 0)
 
 
+def test_habits_with_current_streak_at_least():
+    h1 = new_habit("Study", "Study", 0, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 0, "📖", "#FFC6FF", "2026-11-01")
+    h3 = new_habit("Walk", "Health", 0, "🚶", "#BDE0FE", "2026-11-01")
+    logs = {}
+    for day in ("2026-11-07", "2026-11-08", "2026-11-09"):
+        set_done(logs, h1["id"], day, True)
+        set_done(logs, h3["id"], day, True)
+    set_done(logs, h2["id"], "2026-11-09", True)
+    check("names the habits with a current streak of at least 2",
+          habits_with_current_streak_at_least(logs, [h1, h2, h3], 2,
+                                              date(2026, 11, 9))
+          == ["Study", "Walk"])
+    check("no habit reaches a streak of 4",
+          habits_with_current_streak_at_least(logs, [h1, h2, h3], 4,
+                                              date(2026, 11, 9)) == [])
+    check("no habits means no names",
+          habits_with_current_streak_at_least(logs, [], 2,
+                                              date(2026, 11, 9)) == [])
+
+
 if __name__ == "__main__":
     test_best_streak()
     test_average_streak()
@@ -592,4 +614,5 @@ if __name__ == "__main__":
     test_average_best_streak_value()
     test_current_streaks_sorted()
     test_total_best_streak_days()
+    test_habits_with_current_streak_at_least()
     print(f"{PASSED} tests passed")

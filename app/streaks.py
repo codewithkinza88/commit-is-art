@@ -420,3 +420,15 @@ def total_best_streak_days(logs, habits, end_date=None):
     """
     return sum(best_streak(logs, habit, end_date=end_date)
                for habit in (habits or []))
+
+def habits_with_current_streak_at_least(logs, habits, minimum,
+                                        end_date=None):
+    """Names of habits whose current streak is at least `minimum`.
+
+    Creation order is kept; [] when no habit reaches the level
+    (or there are no habits). The current-streak form of
+    habits_with_best_streak_at_least.
+    """
+    minimum = max(0, int(minimum or 0))
+    return [habit["name"] for habit in (habits or [])
+            if current_streak(logs, habit, end_date=end_date) >= minimum]
