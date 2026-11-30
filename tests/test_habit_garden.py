@@ -53,6 +53,7 @@ from app.tracker import (  # noqa: E402
     most_minutes_day_this_year,
     done_count_last_14_days_for_habit,
     minutes_last_14_days_for_habit,
+    is_done_this_year,
     current_streak, daily_summary, last_7_days,
 )
 from app.garden import (  # noqa: E402
@@ -1210,6 +1211,20 @@ def test_minutes_last_14_days_for_habit():
           minutes_last_14_days_for_habit({}, h1, "2026-11-28") == 0)
 
 
+def test_is_done_this_year():
+    habit = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    set_done(logs, habit["id"], "2026-11-25", True)
+    check("a tick this year means done this year",
+          is_done_this_year(logs, habit, 2026) is True)
+    logs2 = {}
+    set_done(logs2, habit["id"], "2025-10-22", True)
+    check("a tick from last year does not count",
+          is_done_this_year(logs2, habit, 2026) is False)
+    check("no logs means not done this year",
+          is_done_this_year({}, habit, 2026) is False)
+
+
 if __name__ == "__main__":
     test_add_edit_delete_habit()
     test_tick_and_minutes()
@@ -1290,5 +1305,6 @@ if __name__ == "__main__":
     test_most_minutes_day_this_year()
     test_done_count_last_14_days_for_habit()
     test_minutes_last_14_days_for_habit()
+    test_is_done_this_year()
     print(f"{PASSED} tests passed")
 

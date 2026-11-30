@@ -763,3 +763,11 @@ def minutes_last_14_days_for_habit(logs, habit, end_date=None):
     return sum(minutes_for(logs, habit.get("id"),
                            (end - timedelta(days=i)).isoformat())
                for i in range(14))
+
+def is_done_this_year(logs, habit, year):
+    """True when the habit has any done tick in a calendar year.
+
+    The year form of is_done_this_month: any tick in the year
+    counts, not just this month's.
+    """
+    return done_count_this_year_for_habit(logs, habit, year) > 0
