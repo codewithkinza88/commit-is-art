@@ -733,3 +733,18 @@ def most_minutes_day_this_year(logs, habits, year):
             if minutes > 0 and minutes >= best_minutes:
                 best_date, best_minutes = day_str, minutes
     return best_date, best_minutes
+
+def done_count_last_14_days_for_habit(logs, habit, end_date=None):
+    """Done ticks for one habit over the 14 days ending on end_date.
+
+    Counts the days is_done is True in the window; 0 when the
+    habit was never done in the window. The 14-day form of
+    done_count_last_30_days_for_habit, for one habit.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    return sum(1 for i in range(14)
+               if is_done(logs, habit,
+                          (end - timedelta(days=i)).isoformat()))
