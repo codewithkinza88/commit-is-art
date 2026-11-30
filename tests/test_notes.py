@@ -26,6 +26,7 @@ from app.notes import (MAX_NOTE_LEN, add_note, count_notes,  # noqa: E402
                        notes_this_week_count, notes_this_month,
                        notes_this_month_count,
                        notes_last_7_days,
+                       notes_last_7_days_count,
                        notes_count_last_7_days,
                        notes_count_last_14_days,
                        notes_count_last_30_days,
@@ -573,6 +574,20 @@ def test_notes_last_7_days():
           notes_last_7_days({}, "2026-11-09") == [])
 
 
+def test_notes_last_7_days_count():
+    notes = {}
+    add_note(notes, "h1", "2026-11-01", "Old note")
+    add_note(notes, "h1", "2026-11-03", "Read chapter 3")
+    add_note(notes, "h1", "2026-11-08", "Finished chapter 4")
+    add_note(notes, "h2", "2026-11-09", "Watered the plants")
+    check("counts the notes of the last 7 days",
+          notes_last_7_days_count(notes, "2026-11-09") == 3)
+    check("a window ending earlier counts fewer notes",
+          notes_last_7_days_count(notes, "2026-11-02") == 1)
+    check("no notes in the window means 0",
+          notes_last_7_days_count({}, "2026-11-09") == 0)
+
+
 if __name__ == "__main__":
     main()
     test_latest_note()
@@ -609,4 +624,5 @@ if __name__ == "__main__":
     test_shortest_note_for_habit()
     test_first_note_for_habit()
     test_notes_last_7_days()
+    test_notes_last_7_days_count()
     print(f"{PASSED} tests passed")
