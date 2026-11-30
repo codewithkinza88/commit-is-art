@@ -14,6 +14,7 @@ from app.validation import (MAX_NAME_LEN, validate_category,  # noqa: E402
                             validate_icon, validate_minutes, validate_percent, validate_month,
                             validate_day_of_month, validate_hour,
                             validate_day, validate_count,
+                            validate_date,
                             validate_minute, validate_second,
                             validate_year,
                             validate_habit_id,
@@ -257,6 +258,20 @@ def test_validate_count():
           validate_count(0) == (True, 0, ""))
 
 
+def test_validate_date():
+    check("a real date is valid",
+          validate_date("2026-11-30") == (True, "2026-11-30", ""))
+    check("an impossible date is invalid",
+          validate_date("2026-02-30")
+          == (False, "", "Date must be YYYY-MM-DD"))
+    check("non-date text is invalid",
+          validate_date("not a date")
+          == (False, "", "Date must be YYYY-MM-DD"))
+    check("a non-text date is invalid",
+          validate_date(20261130)
+          == (False, "", "Date must be text"))
+
+
 if __name__ == "__main__":
     main()
     test_validate_note_text()
@@ -276,4 +291,5 @@ if __name__ == "__main__":
     test_validate_year()
     test_validate_day()
     test_validate_count()
+    test_validate_date()
     print(f"{PASSED} tests passed")

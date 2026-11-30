@@ -327,3 +327,20 @@ def validate_count(value):
     if count < 0:
         return False, 0, "Count cannot be less than 0"
     return True, count, ""
+
+def validate_date(value):
+    """(is_valid, date_str, error) for a YYYY-MM-DD date value.
+
+    The cleaned ISO date when the value parses as a real date
+    (impossible dates like 2026-02-30 are rejected); the tuple
+    form beside validate_date_str, mirroring validate_day.
+    """
+    from datetime import date as _date
+
+    if not isinstance(value, str):
+        return False, "", "Date must be text"
+    try:
+        cleaned = _date.fromisoformat(value.strip()).isoformat()
+    except ValueError:
+        return False, "", "Date must be YYYY-MM-DD"
+    return True, cleaned, ""
