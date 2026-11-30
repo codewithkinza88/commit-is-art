@@ -311,3 +311,17 @@ def total_done_in_month(logs, habits, year, month):
     callers that think in month pairs.
     """
     return total_done_this_month(logs, habits, year, month)
+
+def total_minutes_this_year(logs, habits, year):
+    """Total minutes logged in a calendar year (0 when none).
+
+    Sums total_minutes_today over every day of the year; the
+    yearly form of total_minutes_in_month.
+    """
+    total = 0
+    for month in range(1, 13):
+        days_in_month = calendar.monthrange(year, month)[1]
+        for day in range(1, days_in_month + 1):
+            total += total_minutes_today(
+                logs, habits, date(year, month, day).isoformat())
+    return total
