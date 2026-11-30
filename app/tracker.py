@@ -694,3 +694,15 @@ def is_done_this_month(logs, habit, year, month):
     counts, not just today's.
     """
     return done_count_this_month_for_habit(logs, habit, year, month) > 0
+
+def done_count_this_year_for_habit(logs, habit, year):
+    """Done ticks for one habit in a calendar year (0 when none).
+
+    Counts the days is_done is True (ticked, or minutes reached
+    the target) over every day of the year; the yearly form of
+    done_count_this_month_for_habit.
+    """
+    total = 0
+    for month in range(1, 13):
+        total += done_count_this_month_for_habit(logs, habit, year, month)
+    return total
