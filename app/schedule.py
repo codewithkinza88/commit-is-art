@@ -284,3 +284,20 @@ def count_habits_due_tomorrow(habits, end_date=None):
     The count form of due_tomorrow_habit_names.
     """
     return len(due_tomorrow_habit_names(habits, end_date))
+
+def due_today_habit_names(habits, end_date=None):
+    """Names of the habits due today, from end_date.
+
+    Today is end_date itself; a habit without "days" is due
+    every day, so it always counts. Creation order is kept;
+    [] when nothing is due today (or there are no habits). The
+    date-based form beside due_today_names.
+    """
+    from datetime import date as _date
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    return [habit.get("name", "")
+            for habit in habits_due_on(habits or [], end.weekday())]
