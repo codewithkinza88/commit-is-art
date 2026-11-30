@@ -287,3 +287,19 @@ def total_done_this_year(logs, habits, year):
     """
     return sum(total_done_this_month(logs, habits, year, month)
                for month in range(1, 13))
+
+def best_day_this_year(logs, habits, year):
+    """(date, minutes) with the most minutes logged in a year.
+
+    ("", 0) when nothing was logged that year. Ties go to the
+    most recent day. The yearly form of best_day_in_month.
+    """
+    best_date, best_minutes = "", 0
+    for month in range(1, 13):
+        days_in_month = calendar.monthrange(year, month)[1]
+        for day in range(1, days_in_month + 1):
+            day_str = date(year, month, day).isoformat()
+            minutes = total_minutes_today(logs, habits, day_str)
+            if minutes > 0 and minutes >= best_minutes:
+                best_date, best_minutes = day_str, minutes
+    return best_date, best_minutes
