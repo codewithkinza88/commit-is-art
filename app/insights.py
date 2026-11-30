@@ -414,3 +414,31 @@ def habit_with_most_minutes_last_7_days(logs, habits, end_date=None):
         if minutes > best_minutes:
             best_name, best_minutes = habit["name"], minutes
     return best_name, best_minutes
+
+def done_rate_last_30_days(logs, habits, end_date=None):
+    """Done ticks / due ticks over the last 30 days, as a percent.
+
+    Due ticks count each habit due on each day of the window
+    (via habits_due_on); 0.0 when nothing was due in the window.
+    The 30-day form of done_rate_last_7_days.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    from app.schedule import habits_due_on
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    due = 0
+    done = 0
+    for i in range(30):
+        day = end - _timedelta(days=i)
+        for habit in habits_due_on(habits or [], day.weekday()):
+            due += 1
+            if is_done(logs, habit, day.isoformat()):
+                done += 1
+    if not due:
+        return 0.0
+    return round(100 * done / due, 1)
