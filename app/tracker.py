@@ -706,3 +706,14 @@ def done_count_this_year_for_habit(logs, habit, year):
     for month in range(1, 13):
         total += done_count_this_month_for_habit(logs, habit, year, month)
     return total
+
+def minutes_this_year_for_habit(logs, habit, year):
+    """Minutes for one habit in a calendar year (0 when none).
+
+    Sums minutes_for_habit_this_month over all twelve months;
+    the yearly form of minutes_this_month_for_habit.
+    """
+    total = 0
+    for month in range(1, 13):
+        total += minutes_this_month_for_habit(logs, habit, year, month)
+    return total
