@@ -483,3 +483,12 @@ def notes_last_7_days_count(notes, end_date=None):
     written in the window.
     """
     return len(notes_last_7_days(notes, end_date))
+
+def last_note_for_habit(notes, habit_id):
+    """Text of the habit's latest non-empty note.
+
+    "" when the habit has no notes — the text-only mirror of
+    first_note_for_habit, for the last words instead of the
+    first.
+    """
+    return latest_note_text(notes or {}, habit_id)

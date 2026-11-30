@@ -27,6 +27,7 @@ from app.notes import (MAX_NOTE_LEN, add_note, count_notes,  # noqa: E402
                        notes_this_month_count,
                        notes_last_7_days,
                        notes_last_7_days_count,
+                        last_note_for_habit,
                        notes_count_last_7_days,
                        notes_count_last_14_days,
                        notes_count_last_30_days,
@@ -588,6 +589,19 @@ def test_notes_last_7_days_count():
           notes_last_7_days_count({}, "2026-11-09") == 0)
 
 
+def test_last_note_for_habit():
+    notes = {}
+    add_note(notes, "h1", "2026-11-03", "Read chapter 3")
+    add_note(notes, "h1", "2026-11-12", "Finished chapter 4")
+    add_note(notes, "h2", "2026-11-12", "Watered the plants")
+    check("reads the last note for the habit",
+          last_note_for_habit(notes, "h1") == "Finished chapter 4")
+    check("another habit's last note is separate",
+          last_note_for_habit(notes, "h2") == "Watered the plants")
+    check("a habit with no notes has no last note",
+          last_note_for_habit(notes, "h9") == "")
+
+
 if __name__ == "__main__":
     main()
     test_latest_note()
@@ -625,4 +639,5 @@ if __name__ == "__main__":
     test_first_note_for_habit()
     test_notes_last_7_days()
     test_notes_last_7_days_count()
+    test_last_note_for_habit()
     print(f"{PASSED} tests passed")
