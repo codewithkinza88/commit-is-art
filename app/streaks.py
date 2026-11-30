@@ -400,3 +400,14 @@ def average_best_streak_value(logs, habits, end_date=None):
     if not values:
         return 0.0
     return sum(values) / len(values)
+
+def current_streaks_sorted(logs, habits, end_date=None):
+    """(name, current streak) pairs, longest current streak first.
+
+    Ties break by name, so the order is stable; [] when there are
+    no habits. The current-streak form of best_streaks_sorted.
+    """
+    pairs = [(habit["name"],
+              current_streak(logs, habit, end_date=end_date))
+             for habit in (habits or [])]
+    return sorted(pairs, key=lambda pair: (-pair[1], pair[0]))
