@@ -411,3 +411,12 @@ def current_streaks_sorted(logs, habits, end_date=None):
               current_streak(logs, habit, end_date=end_date))
              for habit in (habits or [])]
     return sorted(pairs, key=lambda pair: (-pair[1], pair[0]))
+
+def total_best_streak_days(logs, habits, end_date=None):
+    """Sum of every habit's best streak (0 when no habits).
+
+    The total form beside average_best_streak_value; 0 when
+    there are no habits.
+    """
+    return sum(best_streak(logs, habit, end_date=end_date)
+               for habit in (habits or []))

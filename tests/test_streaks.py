@@ -27,6 +27,7 @@ from app.streaks import (average_best_streak, best_streak,
                          longest_best_streak_name,
                          average_best_streak_value,
                          current_streaks_sorted,
+                         total_best_streak_days,
                          habits_with_no_streak, streaks_sorted,
                          best_streaks_sorted, count_habits_on_streak)
 
@@ -540,6 +541,24 @@ def test_current_streaks_sorted():
           == [("Read", 0), ("Study", 0)])
 
 
+def test_total_best_streak_days():
+    h1 = new_habit("Study", "Study", 0, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 0, "📖", "#FFC6FF", "2026-11-01")
+    h3 = new_habit("Walk", "Health", 0, "🚶", "#BDE0FE", "2026-11-01")
+    logs = {}
+    for day in ("2026-11-07", "2026-11-08", "2026-11-09"):
+        set_done(logs, h1["id"], day, True)
+    for day in ("2026-11-08", "2026-11-09"):
+        set_done(logs, h2["id"], day, True)
+        set_done(logs, h3["id"], day, True)
+    check("three, two and two best streaks total 7",
+          total_best_streak_days(logs, [h1, h2, h3], date(2026, 11, 9)) == 7)
+    check("no habits totals 0",
+          total_best_streak_days(logs, [], date(2026, 11, 9)) == 0)
+    check("habits never done total 0",
+          total_best_streak_days({}, [h1, h2], date(2026, 11, 9)) == 0)
+
+
 if __name__ == "__main__":
     test_best_streak()
     test_average_streak()
@@ -572,4 +591,5 @@ if __name__ == "__main__":
     test_longest_best_streak_name()
     test_average_best_streak_value()
     test_current_streaks_sorted()
+    test_total_best_streak_days()
     print(f"{PASSED} tests passed")
