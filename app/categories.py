@@ -238,3 +238,16 @@ def count_categories_with_minutes(logs, habits, end_date=None):
             if minutes_for(logs, habit.get("id"), day.isoformat()):
                 minute_categories.add(habit.get("category") or "Daily Life")
     return len(minute_categories)
+
+def category_names_by_minutes(logs, habits, date_str):
+    """Category names sorted by minutes logged on a date, most first.
+
+    Ties break by name, so the order is stable; [] when there are
+    no habits. The minutes form of best_category, for a single
+    date instead of one winner.
+    """
+    summary = category_summary(logs, habits, date_str)
+    scored = [(entry["category"], entry["minutes"])
+              for entry in summary.values()]
+    scored.sort(key=lambda pair: (-pair[1], pair[0]))
+    return [name for name, _minutes in scored]

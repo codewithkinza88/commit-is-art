@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app.habits import new_habit  # noqa: E402
 from app.tracker import set_done, log_minutes  # noqa: E402
-from app.categories import best_category, category_summary, legend_categories, total_minutes_by_category, categories_used, count_categories, best_category_minutes, worst_category, best_category_by_done_rate, category_with_lowest_done_rate, count_categories_with_done, category_with_highest_done_rate, count_categories_with_minutes  # noqa: E402
+from app.categories import best_category, category_summary, legend_categories, total_minutes_by_category, categories_used, count_categories, best_category_minutes, worst_category, best_category_by_done_rate, category_with_lowest_done_rate, count_categories_with_done, category_with_highest_done_rate, count_categories_with_minutes, category_names_by_minutes  # noqa: E402
 
 PASSED = 0
 
@@ -237,6 +237,24 @@ def test_count_categories_with_minutes():
           count_categories_with_minutes({}, [h1, h2], "2026-11-28") == 0)
 
 
+def test_category_names_by_minutes():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    h3 = new_habit("Walk", "Health", 0, "🚶", "#BDE0FE", "2026-11-01")
+    logs = {}
+    log_minutes(logs, h1["id"], "2026-11-23", 30)
+    log_minutes(logs, h2["id"], "2026-11-23", 10)
+    log_minutes(logs, h3["id"], "2026-11-23", 30)
+    check("names sort by minutes, most first, ties by name",
+          category_names_by_minutes(logs, [h1, h2, h3], "2026-11-23")
+          == ["Health", "Study", "Books"])
+    check("no habits means no names",
+          category_names_by_minutes(logs, [], "2026-11-23") == [])
+    check("a date with no minutes lists the categories by name",
+          category_names_by_minutes({}, [h1, h2, h3], "2026-11-23")
+          == ["Books", "Health", "Study"])
+
+
 if __name__ == "__main__":
     test_category_summary()
     test_best_category()
@@ -251,4 +269,5 @@ if __name__ == "__main__":
     test_count_categories_with_done()
     test_category_with_highest_done_rate()
     test_count_categories_with_minutes()
+    test_category_names_by_minutes()
     print(f"{PASSED} tests passed")
