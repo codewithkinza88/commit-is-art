@@ -204,3 +204,13 @@ def count_categories_with_done(logs, habits, end_date=None):
             if is_done(logs, habit, day.isoformat()):
                 done_categories.add(habit.get("category") or "Daily Life")
     return len(done_categories)
+
+def category_with_highest_done_rate(logs, habits, end_date=None):
+    """The category with the highest done rate this week.
+
+    A category entry dict {"category", "total", "done",
+    "minutes", "percent"} over the calendar week Mon..end_date;
+    None when there are no categories. The highest-rate form
+    beside best_category_by_done_rate, which it mirrors.
+    """
+    return best_category_by_done_rate(logs, habits, end_date)
