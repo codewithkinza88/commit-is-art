@@ -21,6 +21,7 @@ from app.insights import (average_consistency, consistency_message,  # noqa: E40
                           average_done_rate,
                           habit_with_most_minutes_last_7_days,
                           done_rate_last_30_days,
+                          habit_with_most_done_this_week,
                           habit_with_longest_streak,
                           done_rate_this_week,
                           done_rate_for_category,
@@ -406,6 +407,31 @@ def test_done_rate_last_30_days():
           done_rate_last_30_days({}, [h2], "2026-11-28") == 0.0)
 
 
+def test_habit_with_most_done_this_week():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    h3 = new_habit("Walk", "Health", 0, "🚶", "#BDE0FE", "2026-11-01")
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-23", True)
+    set_done(logs, h1["id"], "2026-11-24", True)
+    set_done(logs, h1["id"], "2026-11-25", True)
+    set_done(logs, h2["id"], "2026-11-25", True)
+    set_done(logs, h2["id"], "2026-11-26", True)
+    check("pairs the week's most-done habit with its count",
+          habit_with_most_done_this_week(logs, [h1, h2, h3], "2026-11-28")
+          == ("Study", 3))
+    check("no habits means an empty pair",
+          habit_with_most_done_this_week(logs, [], "2026-11-28") == ("", 0))
+    check("nothing done this week means an empty pair",
+          habit_with_most_done_this_week({}, [h1, h2], "2026-11-28")
+          == ("", 0))
+    logs3 = {}
+    set_done(logs3, h3["id"], "2026-11-22", True)
+    check("a tick from last Sunday does not count this week",
+          habit_with_most_done_this_week(logs3, [h3], "2026-11-28")
+          == ("", 0))
+
+
 if __name__ == "__main__":
     main()
     test_weekly_done_rate()
@@ -428,4 +454,5 @@ if __name__ == "__main__":
     test_average_done_rate()
     test_habit_with_most_minutes_last_7_days()
     test_done_rate_last_30_days()
+    test_habit_with_most_done_this_week()
     print(f"{PASSED} tests passed")

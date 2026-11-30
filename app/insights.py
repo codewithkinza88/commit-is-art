@@ -442,3 +442,33 @@ def done_rate_last_30_days(logs, habits, end_date=None):
     if not due:
         return 0.0
     return round(100 * done / due, 1)
+
+def habit_with_most_done_this_week(logs, habits, end_date=None):
+    """(name, count) for the habit done most often this week.
+
+    Done ticks over the calendar week Mon..end_date; ("", 0)
+    when there are no habits (or nothing was done that week).
+    First habit wins a tie (creation order), mirroring
+    habit_with_most_minutes_this_week. Note: days_done_this_week
+    counts a rolling 7 days, so the week is counted here
+    directly from Monday, like done_rate_this_week.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    habits = list(habits or [])
+    if not habits:
+        return "", 0
+    monday = end - _timedelta(days=end.weekday())
+    week_days = [(monday + _timedelta(days=i)).isoformat()
+                 for i in range(end.weekday() + 1)]
+    best_name, best_count = "", 0
+    for habit in habits:
+        count = sum(1 for day in week_days if is_done(logs, habit, day))
+        if count > best_count:
+            best_name, best_count = habit["name"], count
+    return best_name, best_count
