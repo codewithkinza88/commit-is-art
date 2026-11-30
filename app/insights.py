@@ -472,3 +472,28 @@ def habit_with_most_done_this_week(logs, habits, end_date=None):
         if count > best_count:
             best_name, best_count = habit["name"], count
     return best_name, best_count
+
+def average_done_rate_this_week(logs, habits, end_date=None):
+    """Mean done rate across all habits this week.
+
+    Each habit's rate is its done days / days elapsed in the
+    calendar week Mon..end_date (via done_rate_for_habit),
+    averaged and shown as a percent; 0.0 when there are no
+    habits. The calendar-week form of average_done_rate.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    habits = list(habits or [])
+    if not habits:
+        return 0.0
+    monday = end - _timedelta(days=end.weekday())
+    date_strs = [(monday + _timedelta(days=i)).isoformat()
+                 for i in range(end.weekday() + 1)]
+    rates = [done_rate_for_habit(logs, habit, date_strs)
+             for habit in habits]
+    return round(100 * sum(rates) / len(rates), 1)
