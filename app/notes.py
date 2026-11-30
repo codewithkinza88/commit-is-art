@@ -458,3 +458,20 @@ def first_note_for_habit(notes, habit_id):
     longest.
     """
     return earliest_note_text(notes or {}, habit_id)
+
+def notes_last_7_days(notes, end_date=None):
+    """(date, habit_id, text) for non-empty notes in the last 7 days.
+
+    Notes dated in the 7 days ending on end_date, ordered by
+    date then habit id; [] when nothing was written in the
+    window. The rolling-window form of notes_this_week.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    start = (end - _timedelta(days=6)).isoformat()
+    return notes_in_range(notes or {}, start, end.isoformat())
