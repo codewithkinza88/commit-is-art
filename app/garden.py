@@ -526,3 +526,15 @@ def garden_growing_percent(habits, logs, date_str):
     return round(100 * len(plants_at_stage(habits, logs, date_str,
                                            "growing"))
                  / plants, 1)
+
+def count_sprout_plants(habits, logs, date_str):
+    """How many plants sit at the sprout stage on a date.
+
+    Only the sprout stage counts (a growing plant is counted by
+    count_growing instead); 0 when no plant is sprouting (or
+    there are no habits). Mirror of count_blooming_plants, for
+    the stage below growing.
+    """
+    plants = [plant_for(h, logs, date_str) for h in (habits or [])]
+    return sum(1 for plant in plants
+               if plant.get("stage") == "sprout")
