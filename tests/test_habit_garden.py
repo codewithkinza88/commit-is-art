@@ -50,6 +50,7 @@ from app.tracker import (  # noqa: E402
     is_done_this_month,
     done_count_this_year_for_habit,
     minutes_this_year_for_habit,
+    most_minutes_day_this_year,
     current_streak, daily_summary, last_7_days,
 )
 from app.garden import (  # noqa: E402
@@ -1162,6 +1163,23 @@ def test_minutes_this_year_for_habit():
           minutes_this_year_for_habit({}, h1, 2026) == 0)
 
 
+def test_most_minutes_day_this_year():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    log_minutes(logs, h1["id"], "2026-11-05", 30)
+    log_minutes(logs, h1["id"], "2026-11-12", 40)
+    log_minutes(logs, h1["id"], "2026-11-20", 40)
+    log_minutes(logs, h1["id"], "2025-10-12", 99)
+    check("the most-minutes day of the year is found, ties to the latest",
+          most_minutes_day_this_year(logs, [h1], 2026)
+          == ("2026-11-20", 40))
+    check("minutes from another year count for that year",
+          most_minutes_day_this_year(logs, [h1], 2025)
+          == ("2025-10-12", 99))
+    check("nothing logged in the year means an empty best day",
+          most_minutes_day_this_year({}, [h1], 2026) == ("", 0))
+
+
 if __name__ == "__main__":
     test_add_edit_delete_habit()
     test_tick_and_minutes()
@@ -1239,5 +1257,6 @@ if __name__ == "__main__":
     test_is_done_this_month()
     test_done_count_this_year_for_habit()
     test_minutes_this_year_for_habit()
+    test_most_minutes_day_this_year()
     print(f"{PASSED} tests passed")
 
