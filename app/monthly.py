@@ -303,3 +303,11 @@ def best_day_this_year(logs, habits, year):
             if minutes > 0 and minutes >= best_minutes:
                 best_date, best_minutes = day_str, minutes
     return best_date, best_minutes
+
+def total_done_in_month(logs, habits, year, month):
+    """Count of done ticks in a calendar month (0 when none).
+
+    The (year, month) form beside total_done_this_month, for
+    callers that think in month pairs.
+    """
+    return total_done_this_month(logs, habits, year, month)
