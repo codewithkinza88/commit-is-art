@@ -214,3 +214,27 @@ def category_with_highest_done_rate(logs, habits, end_date=None):
     beside best_category_by_done_rate, which it mirrors.
     """
     return best_category_by_done_rate(logs, habits, end_date)
+
+def count_categories_with_minutes(logs, habits, end_date=None):
+    """How many categories have at least one logged minute this week.
+
+    0 when no category logged a minute (or there are no habits).
+    The minutes form beside count_categories_with_done.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    from app.schedule import habits_due_on
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    monday = end - _timedelta(days=end.weekday())
+    minute_categories = set()
+    for i in range(end.weekday() + 1):
+        day = monday + _timedelta(days=i)
+        for habit in habits_due_on(habits or [], day.weekday()):
+            if minutes_for(logs, habit.get("id"), day.isoformat()):
+                minute_categories.add(habit.get("category") or "Daily Life")
+    return len(minute_categories)

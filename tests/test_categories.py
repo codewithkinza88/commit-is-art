@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app.habits import new_habit  # noqa: E402
 from app.tracker import set_done, log_minutes  # noqa: E402
-from app.categories import best_category, category_summary, legend_categories, total_minutes_by_category, categories_used, count_categories, best_category_minutes, worst_category, best_category_by_done_rate, category_with_lowest_done_rate, count_categories_with_done, category_with_highest_done_rate  # noqa: E402
+from app.categories import best_category, category_summary, legend_categories, total_minutes_by_category, categories_used, count_categories, best_category_minutes, worst_category, best_category_by_done_rate, category_with_lowest_done_rate, count_categories_with_done, category_with_highest_done_rate, count_categories_with_minutes  # noqa: E402
 
 PASSED = 0
 
@@ -221,6 +221,22 @@ def test_category_with_highest_done_rate():
               "minutes": 0, "percent": 100})
 
 
+def test_count_categories_with_minutes():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    logs = {}
+    log_minutes(logs, h1["id"], "2026-11-23", 30)
+    log_minutes(logs, h2["id"], "2026-11-23", 10)
+    check("two categories with minutes count 2",
+          count_categories_with_minutes(logs, [h1, h2], "2026-11-28") == 2)
+    logs2 = {}
+    log_minutes(logs2, h1["id"], "2026-11-23", 30)
+    check("one category with minutes counts 1",
+          count_categories_with_minutes(logs2, [h1, h2], "2026-11-28") == 1)
+    check("no minutes logged counts 0",
+          count_categories_with_minutes({}, [h1, h2], "2026-11-28") == 0)
+
+
 if __name__ == "__main__":
     test_category_summary()
     test_best_category()
@@ -234,4 +250,5 @@ if __name__ == "__main__":
     test_category_with_lowest_done_rate()
     test_count_categories_with_done()
     test_category_with_highest_done_rate()
+    test_count_categories_with_minutes()
     print(f"{PASSED} tests passed")
