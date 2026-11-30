@@ -202,3 +202,12 @@ and the year gets a done total. The garden names its seeds and
 reads its blooming share, notes can be listed for the month,
 and tomorrow's due habits are named. Days are checked strictly
 1..31 and counts must be non-negative.
+
+## The year, the week and today 🌱 (version 1.21.0)
+
+One habit gets its own done count, minutes, best day and
+done-this-year answer, the last 14 days get their own counts,
+and the year gets a best day and a minutes total. The garden
+reads its sprout and growing shares, notes can be listed for
+the last 7 days, and today's due habits are named. Dates are
+checked as YYYY-MM-DD and times as HH:MM.
