@@ -325,3 +325,15 @@ def total_minutes_this_year(logs, habits, year):
             total += total_minutes_today(
                 logs, habits, date(year, month, day).isoformat())
     return total
+
+def average_minutes_per_day_this_month(logs, habits, year, month):
+    """Total minutes in a month / days in the month (0.0 when none).
+
+    The per-day average beside average_minutes_this_month, for
+    callers that think in calendar days rather than logged days.
+    """
+    days_in_month = calendar.monthrange(year, month)[1]
+    total = total_minutes_in_month(logs, habits, year, month)
+    if not total:
+        return 0.0
+    return round(total / days_in_month, 1)
