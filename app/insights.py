@@ -7,6 +7,7 @@ habit needs the most attention right now.
 from app.tracker import (days_done_last_7_days, is_done, minutes_for,
                          minutes_for_habit_last_7_days,
                          minutes_for_habit_last_30_days,
+                         done_count_this_month_for_habit,
                          minutes_this_week_for_habit,
                          total_minutes_last_7_days, current_streak)
 
@@ -594,3 +595,21 @@ def average_done_rate_last_30_days(logs, habits, end_date=None):
     rates = [done_rate_for_habit(logs, habit, date_strs)
              for habit in habits]
     return round(100 * sum(rates) / len(rates), 1)
+
+def habit_with_most_done_this_month(logs, habits, year, month):
+    """(name, count) for the habit done most often in a month.
+
+    Done ticks in the calendar month via
+    done_count_this_month_for_habit; ("", 0) when there are no
+    habits (or nothing was done that month). First habit wins a
+    tie (creation order), mirroring habit_with_most_done_this_week.
+    """
+    habits = list(habits or [])
+    if not habits:
+        return "", 0
+    best_name, best_count = "", 0
+    for habit in habits:
+        count = done_count_this_month_for_habit(logs, habit, year, month)
+        if count > best_count:
+            best_name, best_count = habit["name"], count
+    return best_name, best_count

@@ -27,6 +27,7 @@ from app.insights import (average_consistency, consistency_message,  # noqa: E40
                           habit_with_most_done_last_7_days,
                           done_rate_last_14_days,
                           average_done_rate_last_30_days,
+                          habit_with_most_done_this_month,
                           habit_with_longest_streak,
                           done_rate_this_week,
                           done_rate_for_category,
@@ -530,6 +531,27 @@ def test_average_done_rate_last_30_days():
           average_done_rate_last_30_days({}, [h1, h2], "2026-11-28") == 0.0)
 
 
+def test_habit_with_most_done_this_month():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-08", True)
+    set_done(logs, h1["id"], "2026-11-09", True)
+    set_done(logs, h2["id"], "2026-11-08", True)
+    set_done(logs, h1["id"], "2026-12-25", True)
+    check("pairs the month's most-done habit with its count",
+          habit_with_most_done_this_month(logs, [h1, h2], 2026, 11)
+          == ("Study", 2))
+    check("a tick from another month counts for that month",
+          habit_with_most_done_this_month(logs, [h1, h2], 2026, 12)
+          == ("Study", 1))
+    check("no habits means an empty pair",
+          habit_with_most_done_this_month(logs, [], 2026, 11) == ("", 0))
+    check("nothing done in the month means an empty pair",
+          habit_with_most_done_this_month({}, [h1, h2], 2026, 11)
+          == ("", 0))
+
+
 if __name__ == "__main__":
     main()
     test_weekly_done_rate()
@@ -558,4 +580,5 @@ if __name__ == "__main__":
     test_habit_with_most_done_last_7_days()
     test_done_rate_last_14_days()
     test_average_done_rate_last_30_days()
+    test_habit_with_most_done_this_month()
     print(f"{PASSED} tests passed")
