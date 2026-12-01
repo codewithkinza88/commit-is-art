@@ -49,6 +49,7 @@ from app.tracker import (  # noqa: E402
     minutes_last_30_days_for_habit,
     is_done_this_month,
     minutes_last_7_days_for_habit,
+    done_count_last_60_days_for_habit,
     done_count_this_year_for_habit,
     minutes_this_year_for_habit,
     most_minutes_day_this_year,
@@ -1240,6 +1241,22 @@ def test_minutes_last_7_days_for_habit():
           minutes_last_7_days_for_habit({}, h1, "2026-11-28") == 0)
 
 
+def test_done_count_last_60_days_for_habit():
+    habit = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    set_done(logs, habit["id"], "2026-11-15", True)
+    set_done(logs, habit["id"], "2026-11-28", True)
+    set_done(logs, habit["id"], "2026-09-29", True)
+    check("counts the done ticks of the last 60 days",
+          done_count_last_60_days_for_habit(logs, habit, "2026-11-28") == 2)
+    check("a tick 60 days back is inside its own window",
+          done_count_last_60_days_for_habit(logs, habit, "2026-09-29") == 1)
+    check("a tick 61 days back is outside the window",
+          done_count_last_60_days_for_habit(logs, habit, "2026-09-28") == 0)
+    check("no done ticks in the window means 0",
+          done_count_last_60_days_for_habit({}, habit, "2026-11-28") == 0)
+
+
 if __name__ == "__main__":
     test_add_edit_delete_habit()
     test_tick_and_minutes()
@@ -1322,5 +1339,6 @@ if __name__ == "__main__":
     test_minutes_last_14_days_for_habit()
     test_is_done_this_year()
     test_minutes_last_7_days_for_habit()
+    test_done_count_last_60_days_for_habit()
     print(f"{PASSED} tests passed")
 
