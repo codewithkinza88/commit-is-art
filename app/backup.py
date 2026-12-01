@@ -84,3 +84,15 @@ def backup_total_items(habits, logs, notes):
     backup is empty.
     """
     return sum(backup_counts(habits, logs, notes).values())
+
+def backup_log_count(backup_data):
+    """How many log entries a backup dict holds (0 when none).
+
+    The logs part of make_backup only — the mirror of
+    backup_total_items for logs. A missing or non-dict backup
+    holds 0 log entries.
+    """
+    if not isinstance(backup_data, dict):
+        return 0
+    logs = backup_data.get("logs")
+    return len(logs) if isinstance(logs, dict) else 0
