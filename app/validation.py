@@ -366,3 +366,24 @@ def validate_time(value):
     except ValueError:
         return False, "", "Time must be HH:MM"
     return True, cleaned, ""
+
+def validate_positive_int(value):
+    """(is_valid, int_value, error) for a whole number above 0.
+
+    The int when value is a whole number above 0 — an int, a
+    whole float like 3.0, or digits as text; error otherwise.
+    Mirror of validate_count, but strict: 0 and below are invalid.
+    """
+    if isinstance(value, bool):
+        return False, 0, "Count must be a number"
+    if isinstance(value, float):
+        if not value.is_integer():
+            return False, 0, "Count must be a whole number"
+        value = int(value)
+    try:
+        count = int(value)
+    except (TypeError, ValueError):
+        return False, 0, "Count must be a number"
+    if count <= 0:
+        return False, 0, "Count must be more than 0"
+    return True, count, ""

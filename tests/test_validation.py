@@ -15,6 +15,7 @@ from app.validation import (MAX_NAME_LEN, validate_category,  # noqa: E402
                             validate_day_of_month, validate_hour,
                             validate_day, validate_count,
                             validate_date, validate_time,
+                            validate_positive_int,
                             validate_minute, validate_second,
                             validate_year,
                             validate_habit_id,
@@ -285,6 +286,27 @@ def test_validate_time():
           == (False, "", "Time must be HH:MM"))
 
 
+def test_validate_positive_int():
+    check("a positive int is valid",
+          validate_positive_int(5) == (True, 5, ""))
+    check("digits as text are valid",
+          validate_positive_int("10") == (True, 10, ""))
+    check("a whole float is valid",
+          validate_positive_int(3.0) == (True, 3, ""))
+    check("zero is invalid",
+          validate_positive_int(0)
+          == (False, 0, "Count must be more than 0"))
+    check("a negative int is invalid",
+          validate_positive_int(-3)
+          == (False, 0, "Count must be more than 0"))
+    check("a fractional float is invalid",
+          validate_positive_int(3.5)
+          == (False, 0, "Count must be a whole number"))
+    check("non-numeric text is invalid",
+          validate_positive_int("abc")
+          == (False, 0, "Count must be a number"))
+
+
 if __name__ == "__main__":
     main()
     test_validate_note_text()
@@ -306,4 +328,5 @@ if __name__ == "__main__":
     test_validate_count()
     test_validate_date()
     test_validate_time()
+    test_validate_positive_int()
     print(f"{PASSED} tests passed")
