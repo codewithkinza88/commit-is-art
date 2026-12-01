@@ -538,3 +538,17 @@ def count_sprout_plants(habits, logs, date_str):
     plants = [plant_for(h, logs, date_str) for h in (habits or [])]
     return sum(1 for plant in plants
                if plant.get("stage") == "sprout")
+
+def garden_blooming_percent(habits, logs, date_str):
+    """Blooming plants / all plants on a date, as a percent.
+
+    "Blooming" means the blooming stage only (via plants_at_stage);
+    0.0 when there are no plants. The stage-only form beside
+    garden_bloom_percent, which also counts full bloom.
+    """
+    plants = total_plants(habits)
+    if not plants:
+        return 0.0
+    return round(100 * len(plants_at_stage(habits, logs, date_str,
+                                           "blooming"))
+                 / plants, 1)
