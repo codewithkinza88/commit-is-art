@@ -25,6 +25,7 @@ from app.insights import (average_consistency, consistency_message,  # noqa: E40
                           average_done_rate_this_week,
                           habit_with_most_minutes_last_30_days,
                           habit_with_most_done_last_7_days,
+                          done_rate_last_14_days,
                           habit_with_longest_streak,
                           done_rate_this_week,
                           done_rate_for_category,
@@ -492,6 +493,21 @@ def test_habit_with_most_done_last_7_days():
           == ("", 0))
 
 
+def test_done_rate_last_14_days():
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    logs = {}
+    set_done(logs, h2["id"], "2026-11-15", True)
+    set_done(logs, h2["id"], "2026-11-20", True)
+    set_done(logs, h2["id"], "2026-11-28", True)
+    set_done(logs, h2["id"], "2026-11-13", True)
+    check("three done ticks of fourteen due is 21.4 percent",
+          done_rate_last_14_days(logs, [h2], "2026-11-28") == 21.4)
+    check("no habits means nothing due and 0.0",
+          done_rate_last_14_days(logs, [], "2026-11-28") == 0.0)
+    check("nothing done in the window means 0.0",
+          done_rate_last_14_days({}, [h2], "2026-11-28") == 0.0)
+
+
 if __name__ == "__main__":
     main()
     test_weekly_done_rate()
@@ -518,4 +534,5 @@ if __name__ == "__main__":
     test_average_done_rate_this_week()
     test_habit_with_most_minutes_last_30_days()
     test_habit_with_most_done_last_7_days()
+    test_done_rate_last_14_days()
     print(f"{PASSED} tests passed")
