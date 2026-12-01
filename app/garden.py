@@ -552,3 +552,16 @@ def garden_blooming_percent(habits, logs, date_str):
     return round(100 * len(plants_at_stage(habits, logs, date_str,
                                            "blooming"))
                  / plants, 1)
+
+def garden_full_bloom_percent(habits, logs, date_str):
+    """Full-bloom plants / all plants on a date, as a percent.
+
+    "Full bloom" means the full_bloom stage only (via
+    plants_at_stage); 0.0 when there are no plants.
+    """
+    plants = total_plants(habits)
+    if not plants:
+        return 0.0
+    return round(100 * len(plants_at_stage(habits, logs, date_str,
+                                           "full_bloom"))
+                 / plants, 1)
