@@ -432,3 +432,14 @@ def habits_with_current_streak_at_least(logs, habits, minimum,
     minimum = max(0, int(minimum or 0))
     return [habit["name"] for habit in (habits or [])
             if current_streak(logs, habit, end_date=end_date) >= minimum]
+
+def habits_with_current_streak_zero(logs, habits, end_date=None):
+    """Names of habits whose current streak is 0.
+
+    Creation order is kept; [] when every habit has a streak
+    (or there are no habits). The zero form beside
+    habits_with_no_streak, for the streak itself rather than
+    the done history.
+    """
+    return [habit["name"] for habit in (habits or [])
+            if current_streak(logs, habit, end_date=end_date) == 0]
