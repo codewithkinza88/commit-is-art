@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app.habits import new_habit  # noqa: E402
 from app.tracker import set_done, log_minutes  # noqa: E402
-from app.categories import best_category, category_summary, legend_categories, total_minutes_by_category, categories_used, count_categories, best_category_minutes, worst_category, best_category_by_done_rate, category_with_lowest_done_rate, count_categories_with_done, category_with_highest_done_rate, count_categories_with_minutes, category_names_by_minutes, category_with_most_minutes, category_with_most_done  # noqa: E402
+from app.categories import best_category, category_summary, legend_categories, total_minutes_by_category, categories_used, count_categories, best_category_minutes, worst_category, best_category_by_done_rate, category_with_lowest_done_rate, count_categories_with_done, category_with_highest_done_rate, count_categories_with_minutes, category_names_by_minutes, category_with_most_minutes, category_with_most_done, category_names_by_done_rate  # noqa: E402
 
 PASSED = 0
 
@@ -298,6 +298,30 @@ def test_category_with_most_done():
           ["category"] == "Study")
 
 
+def test_category_names_by_done_rate():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    h3 = new_habit("Walk", "Health", 0, "🚶", "#BDE0FE", "2026-11-01")
+    h1["days"] = [0]
+    h2["days"] = [0, 1]
+    h3["days"] = [0]
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-23", True)
+    set_done(logs, h2["id"], "2026-11-23", True)
+    check("names sort by done rate, best first",
+          category_names_by_done_rate(logs, [h1, h2, h3], "2026-11-28")
+          == ["Study", "Books", "Health"])
+    check("no habits means no names",
+          category_names_by_done_rate(logs, [], "2026-11-28") == [])
+    logs2 = {}
+    set_done(logs2, h1["id"], "2026-11-23", True)
+    set_done(logs2, h2["id"], "2026-11-23", True)
+    set_done(logs2, h2["id"], "2026-11-24", True)
+    check("a tie on rate breaks by name",
+          category_names_by_done_rate(logs2, [h1, h2], "2026-11-28")
+          == ["Books", "Study"])
+
+
 if __name__ == "__main__":
     test_category_summary()
     test_best_category()
@@ -315,4 +339,5 @@ if __name__ == "__main__":
     test_category_names_by_minutes()
     test_category_with_most_minutes()
     test_category_with_most_done()
+    test_category_names_by_done_rate()
     print(f"{PASSED} tests passed")

@@ -332,3 +332,37 @@ def category_with_most_done(logs, habits, end_date=None):
         return None
     return max(summary.values(),
                key=lambda e: (e["done"], e["minutes"], e["category"]))
+
+def category_names_by_done_rate(logs, habits, end_date=None):
+    """Category names sorted by done rate this week, best first.
+
+    The done rate is each category's done ticks / due ticks over
+    the calendar week Mon..end_date; ties break by name, so the
+    order is stable; [] when there are no habits. The rate form
+    of category_names_by_minutes.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    from app.schedule import habits_due_on
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    monday = end - _timedelta(days=end.weekday())
+    week_days = [monday + _timedelta(days=i)
+                 for i in range(end.weekday() + 1)]
+    summary = {}
+    for day in week_days:
+        for habit in habits_due_on(habits or [], day.weekday()):
+            category = habit.get("category") or "Daily Life"
+            entry = summary.setdefault(category, {"total": 0, "done": 0})
+            entry["total"] += 1
+            if is_done(logs, habit, day.isoformat()):
+                entry["done"] += 1
+    scored = [(name, round(100 * entry["done"] / entry["total"])
+               if entry["total"] else 0)
+              for name, entry in summary.items()]
+    scored.sort(key=lambda pair: (-pair[1], pair[0]))
+    return [name for name, _percent in scored]
