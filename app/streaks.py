@@ -452,3 +452,12 @@ def total_current_streak_days(logs, habits, end_date=None):
     """
     return sum(current_streak(logs, habit, end_date=end_date)
                for habit in (habits or []))
+
+def count_habits_with_streak(logs, habits, end_date=None):
+    """How many habits have a current streak above 0 (0 when none).
+
+    The count form of total_current_streak_days; 0 when no habit
+    is on a streak (or there are no habits).
+    """
+    return sum(1 for habit in (habits or [])
+               if current_streak(logs, habit, end_date=end_date) > 0)
