@@ -443,3 +443,12 @@ def habits_with_current_streak_zero(logs, habits, end_date=None):
     """
     return [habit["name"] for habit in (habits or [])
             if current_streak(logs, habit, end_date=end_date) == 0]
+
+def total_current_streak_days(logs, habits, end_date=None):
+    """Sum of every habit's current streak (0 when no habits).
+
+    The total form beside total_best_streak_days, for the
+    streaks that are alive right now instead of the best ever.
+    """
+    return sum(current_streak(logs, habit, end_date=end_date)
+               for habit in (habits or []))
