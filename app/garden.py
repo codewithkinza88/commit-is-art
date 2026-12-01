@@ -565,3 +565,15 @@ def garden_full_bloom_percent(habits, logs, date_str):
     return round(100 * len(plants_at_stage(habits, logs, date_str,
                                            "full_bloom"))
                  / plants, 1)
+
+def count_full_bloom_plants(habits, logs, date_str):
+    """How many plants sit at the full_bloom stage on a date.
+
+    Only the full_bloom stage counts (a blooming plant is counted
+    by count_blooming_plants instead); 0 when no plant is in full
+    bloom (or there are no habits). Mirror of
+    count_sprout_plants, for the last stage.
+    """
+    plants = [plant_for(h, logs, date_str) for h in (habits or [])]
+    return sum(1 for plant in plants
+               if plant.get("stage") == "full_bloom")
