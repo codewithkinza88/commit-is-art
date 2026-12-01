@@ -15,7 +15,8 @@ from app.goals import (minutes_in_last_7_days, weekly_goal_progress,  # noqa: E4
                        weekly_goal_warning, weekly_goal_remaining,
                        weekly_goal_reached, weekly_goal_percent,
                        weekly_goal_minutes, weekly_goal_target,
-                       weekly_goal_remaining_minutes)
+                       weekly_goal_remaining_minutes,
+                       weekly_goal_met_last_week)
 
 PASSED = 0
 
@@ -148,6 +149,23 @@ def test_weekly_goal_remaining_minutes():
                                         date(2026, 11, 7)) == 50)
 
 
+def test_weekly_goal_met_last_week():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    log_minutes(logs, h1["id"], "2026-11-16", 30)
+    log_minutes(logs, h1["id"], "2026-11-17", 30)
+    log_minutes(logs, h1["id"], "2026-11-25", 10)
+    check("sixty minutes last week meets a sixty-minute goal",
+          weekly_goal_met_last_week(logs, h1, 60, "2026-11-28") is True)
+    logs2 = {}
+    log_minutes(logs2, h1["id"], "2026-11-16", 10)
+    log_minutes(logs2, h1["id"], "2026-11-25", 90)
+    check("this week's minutes do not count for last week",
+          weekly_goal_met_last_week(logs2, h1, 60, "2026-11-28") is False)
+    check("no goal is always met",
+          weekly_goal_met_last_week({}, h1, 0, "2026-11-28") is True)
+
+
 if __name__ == "__main__":
     test_minutes_in_last_7_days()
     test_weekly_goal_progress()
@@ -159,4 +177,5 @@ if __name__ == "__main__":
     test_weekly_goal_minutes()
     test_weekly_goal_target()
     test_weekly_goal_remaining_minutes()
+    test_weekly_goal_met_last_week()
     print(f"{PASSED} tests passed")

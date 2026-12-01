@@ -113,3 +113,18 @@ def weekly_goal_remaining_minutes(logs, habits, target, end_date=None):
     minutes = sum(weekly_goal_progress(logs, habit, target, end_date)["minutes"]
                   for habit in (habits or []))
     return max(0, target - minutes)
+
+def weekly_goal_met_last_week(logs, habit, weekly_target_minutes,
+                              end_date=None):
+    """True when last week's minutes met the weekly target.
+
+    Last week is the 7 days ending 7 days before end_date, so
+    this week's minutes never count. Mirror of weekly_goal_reached
+    for the previous week.
+    """
+    end = end_date or date.today()
+    if isinstance(end, str):
+        end = date.fromisoformat(end)
+    last_week_end = end - timedelta(days=7)
+    return weekly_goal_progress(logs, habit, weekly_target_minutes,
+                                end_date=last_week_end)["met"]
