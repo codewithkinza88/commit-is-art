@@ -151,3 +151,29 @@ def count_unread_by_kind(notifications, kind):
     """
     return sum(1 for n in (notifications or [])
                if n.get("kind") == kind)
+
+def count_unread_this_week(notifications, end_date=None):
+    """Unread notifications dated in the week Mon..end_date.
+
+    Notifications carry no date when they were built for today,
+    so an undated one counts as this week's (it is today's).
+    Dated ones count only inside the week. 0 when there are
+    none. The week form of count_unread_by_kind.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    monday = (end - _timedelta(days=end.weekday())).isoformat()
+    end_str = end.isoformat()
+    count = 0
+    for note in (notifications or []):
+        day = (note or {}).get("date")
+        if not day:
+            count += 1
+        elif monday <= day <= end_str:
+            count += 1
+    return count
