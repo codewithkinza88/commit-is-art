@@ -28,6 +28,7 @@ from app.notes import (MAX_NOTE_LEN, add_note, count_notes,  # noqa: E402
                        notes_last_7_days,
                        notes_last_7_days_count,
                         last_note_for_habit,
+                       notes_last_30_days,
                        notes_count_last_7_days,
                        notes_count_last_14_days,
                        notes_count_last_30_days,
@@ -602,6 +603,28 @@ def test_last_note_for_habit():
           last_note_for_habit(notes, "h9") == "")
 
 
+def test_notes_last_30_days():
+    notes = {}
+    add_note(notes, "h1", "2026-10-09", "Very old note")
+    add_note(notes, "h1", "2026-11-01", "Old note")
+    add_note(notes, "h1", "2026-11-03", "Read chapter 3")
+    add_note(notes, "h1", "2026-11-08", "Finished chapter 4")
+    add_note(notes, "h2", "2026-11-09", "Watered the plants")
+    check("lists the notes of the last 30 days",
+          notes_last_30_days(notes, "2026-11-09")
+          == [("2026-11-01", "h1", "Old note"),
+              ("2026-11-03", "h1", "Read chapter 3"),
+              ("2026-11-08", "h1", "Finished chapter 4"),
+              ("2026-11-09", "h2", "Watered the plants")])
+    check("a note a month back is outside the window",
+          notes_last_30_days(notes, "2026-11-08")
+          == [("2026-11-01", "h1", "Old note"),
+              ("2026-11-03", "h1", "Read chapter 3"),
+              ("2026-11-08", "h1", "Finished chapter 4")])
+    check("no notes in the window means an empty list",
+          notes_last_30_days({}, "2026-11-09") == [])
+
+
 if __name__ == "__main__":
     main()
     test_latest_note()
@@ -640,4 +663,5 @@ if __name__ == "__main__":
     test_notes_last_7_days()
     test_notes_last_7_days_count()
     test_last_note_for_habit()
+    test_notes_last_30_days()
     print(f"{PASSED} tests passed")

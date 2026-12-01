@@ -492,3 +492,20 @@ def last_note_for_habit(notes, habit_id):
     first.
     """
     return latest_note_text(notes or {}, habit_id)
+
+def notes_last_30_days(notes, end_date=None):
+    """(date, habit_id, text) for non-empty notes in the last 30 days.
+
+    Notes dated in the 30 days ending on end_date, ordered by
+    date then habit id; [] when nothing was written in the
+    window. The 30-day form of notes_last_7_days.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    start = (end - _timedelta(days=29)).isoformat()
+    return notes_in_range(notes or {}, start, end.isoformat())
