@@ -308,3 +308,26 @@ def count_habits_due_today(habits, end_date=None):
     The count form of due_today_habit_names.
     """
     return len(due_today_habit_names(habits, end_date))
+
+def count_habits_due_this_week(habits, end_date=None):
+    """How many habits are due in the week Mon..end_date (0 when none).
+
+    A habit counts when it is due on any day of the week; a habit
+    without "days" is due every day, so it always counts. The
+    count form of due_this_week, for the week ending on end_date.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    monday = end - _timedelta(days=end.weekday())
+    count = 0
+    for habit in (habits or []):
+        if any(habits_due_on([habit],
+                             (monday + _timedelta(days=i)).weekday())
+               for i in range(end.weekday() + 1)):
+            count += 1
+    return count
