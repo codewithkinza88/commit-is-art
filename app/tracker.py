@@ -771,3 +771,18 @@ def is_done_this_year(logs, habit, year):
     counts, not just this month's.
     """
     return done_count_this_year_for_habit(logs, habit, year) > 0
+
+def minutes_last_7_days_for_habit(logs, habit, end_date=None):
+    """Minutes for one habit over the 7 days ending on end_date.
+
+    Sums minutes_for over the window; 0 when the habit logged
+    nothing in the window. The 7-day form of
+    minutes_last_30_days_for_habit, for one habit.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    return sum(minutes_for(logs, habit.get("id"),
+                           (end - timedelta(days=i)).isoformat())
+               for i in range(7))

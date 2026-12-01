@@ -48,6 +48,7 @@ from app.tracker import (  # noqa: E402
     done_count_last_30_days_for_habit,
     minutes_last_30_days_for_habit,
     is_done_this_month,
+    minutes_last_7_days_for_habit,
     done_count_this_year_for_habit,
     minutes_this_year_for_habit,
     most_minutes_day_this_year,
@@ -1225,6 +1226,20 @@ def test_is_done_this_year():
           is_done_this_year({}, habit, 2026) is False)
 
 
+def test_minutes_last_7_days_for_habit():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    log_minutes(logs, h1["id"], "2026-11-23", 30)
+    log_minutes(logs, h1["id"], "2026-11-25", 20)
+    log_minutes(logs, h1["id"], "2026-11-21", 99)
+    check("sums the minutes of the last 7 days",
+          minutes_last_7_days_for_habit(logs, h1, "2026-11-28") == 50)
+    check("a day 7 days back is inside the window",
+          minutes_last_7_days_for_habit(logs, h1, "2026-11-27") == 149)
+    check("no minutes in the window means 0",
+          minutes_last_7_days_for_habit({}, h1, "2026-11-28") == 0)
+
+
 if __name__ == "__main__":
     test_add_edit_delete_habit()
     test_tick_and_minutes()
@@ -1306,5 +1321,6 @@ if __name__ == "__main__":
     test_done_count_last_14_days_for_habit()
     test_minutes_last_14_days_for_habit()
     test_is_done_this_year()
+    test_minutes_last_7_days_for_habit()
     print(f"{PASSED} tests passed")
 
