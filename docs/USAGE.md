@@ -211,3 +211,13 @@ and the year gets a best day and a minutes total. The garden
 reads its sprout and growing shares, notes can be listed for
 the last 7 days, and today's due habits are named. Dates are
 checked as YYYY-MM-DD and times as HH:MM.
+
+## Last week, last month and last 60 days 🌱 (version 1.22.0)
+
+One habit gets its minutes for the last 7 days and its done
+ticks and minutes for the last 60 days, insights read the top
+habits and done rates for the last 7, 14, 30 and 60 days, and
+the garden reads its blooming, full-bloom and seed shares.
+Notes can be listed for the last 30 days, the week's due habits
+are counted, last week's goal is checked, and this week's unread
+notifications are counted.

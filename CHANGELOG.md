@@ -2,6 +2,14 @@
 
 All notable changes to Habit Garden are listed here.
 
+## 2026-12-01 — Last week, last month and last 60 days (version 1.22.0)
+
+- One habit, last 7/60 days: `minutes_last_7_days_for_habit()` sums the last week's minutes, `done_count_last_60_days_for_habit()` counts the last 60 days' ticks and `minutes_last_60_days_for_habit()` sums their minutes.
+- Insights: `habit_with_most_minutes_last_30_days()` pairs the top habit of the last 30 days with its minutes, `habit_with_most_done_last_7_days()` and `habit_with_most_done_last_30_days()` pair the most-done habits with their counts, `done_rate_last_14_days()` and `done_rate_last_60_days()` are the 14- and 60-day done rates, `average_done_rate_last_30_days()` averages every habit's 30-day rate and `habit_with_most_done_this_month()` names the month's most-done habit.
+- Streaks and categories: `habits_with_current_streak_zero()` names the habits with no streak, `total_current_streak_days()` sums the current streaks and `count_habits_with_streak()` counts the habits on one, `category_with_most_minutes()` and `category_with_most_done()` find the week's strongest categories and `category_names_by_done_rate()` sorts the categories by done rate.
+- Month and garden: `average_minutes_per_day_this_month()` averages the month's minutes per day, `garden_blooming_percent()` and `garden_full_bloom_percent()` read the blooming and full-bloom shares with `count_full_bloom_plants()`, and `garden_seed_percent()` reads the seed share.
+- Notes, schedule and goals: `notes_last_30_days()` lists the month's notes with `notes_last_30_days_count()`, `last_note_date_for_habit()` reads the latest note date, `count_habits_due_this_week()` counts the week's due habits, `validate_positive_int()` checks a whole number above 0, `weekly_goal_met_last_week()` checks last week's goal, `backup_log_count()` counts a backup's log entries and `count_unread_this_week()` counts this week's unread notifications.
+
 ## 2026-11-30 — The year, the week and today (version 1.21.0)
 
 - This year, one habit: `done_count_this_year_for_habit()` counts the done ticks, `minutes_this_year_for_habit()` sums the minutes, `most_minutes_day_this_year()` finds the best day and `is_done_this_year()` says whether the habit was done at all that year.
