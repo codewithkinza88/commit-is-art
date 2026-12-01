@@ -517,3 +517,11 @@ def notes_last_30_days_count(notes, end_date=None):
     written in the window.
     """
     return len(notes_last_30_days(notes, end_date))
+
+def last_note_date_for_habit(notes, habit_id):
+    """Date of the habit's most recent non-empty note.
+
+    "" when the habit has no notes — the date-only mirror of
+    last_note_for_habit, for when the day matters, not the text.
+    """
+    return latest_note_date(notes or {}, habit_id)
