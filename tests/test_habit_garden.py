@@ -51,6 +51,7 @@ from app.tracker import (  # noqa: E402
     minutes_last_7_days_for_habit,
     done_count_last_60_days_for_habit,
     minutes_last_60_days_for_habit,
+    done_count_last_90_days_for_habit,
     done_count_this_year_for_habit,
     minutes_this_year_for_habit,
     most_minutes_day_this_year,
@@ -1258,6 +1259,20 @@ def test_done_count_last_60_days_for_habit():
           done_count_last_60_days_for_habit({}, habit, "2026-11-28") == 0)
 
 
+def test_done_count_last_90_days_for_habit():
+    habit = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    set_done(logs, habit["id"], "2026-11-15", True)
+    set_done(logs, habit["id"], "2026-11-28", True)
+    set_done(logs, habit["id"], "2026-08-30", True)
+    check("counts the done ticks of the last 90 days",
+          done_count_last_90_days_for_habit(logs, habit, "2026-11-28") == 2)
+    check("a tick 90 days back is inside its own window",
+          done_count_last_90_days_for_habit(logs, habit, "2026-08-30") == 1)
+    check("no done ticks in the window means 0",
+          done_count_last_90_days_for_habit({}, habit, "2026-11-28") == 0)
+
+
 def test_minutes_last_60_days_for_habit():
     h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
     logs = {}
@@ -1357,6 +1372,7 @@ if __name__ == "__main__":
     test_is_done_this_year()
     test_minutes_last_7_days_for_habit()
     test_done_count_last_60_days_for_habit()
+    test_done_count_last_90_days_for_habit()
     test_minutes_last_60_days_for_habit()
     print(f"{PASSED} tests passed")
 

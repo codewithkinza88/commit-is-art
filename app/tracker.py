@@ -802,6 +802,21 @@ def done_count_last_60_days_for_habit(logs, habit, end_date=None):
                if is_done(logs, habit,
                           (end - timedelta(days=i)).isoformat()))
 
+def done_count_last_90_days_for_habit(logs, habit, end_date=None):
+    """Done ticks for one habit over the 90 days ending on end_date.
+
+    Counts the days is_done is True in the window; 0 when the
+    habit was never done in the window. The 90-day form of
+    done_count_last_60_days_for_habit, for one habit.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    return sum(1 for i in range(90)
+               if is_done(logs, habit,
+                          (end - timedelta(days=i)).isoformat()))
+
 def minutes_last_60_days_for_habit(logs, habit, end_date=None):
     """Minutes for one habit over the 60 days ending on end_date.
 
