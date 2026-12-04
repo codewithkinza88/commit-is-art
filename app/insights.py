@@ -1093,3 +1093,32 @@ def habit_with_most_done_last_90_days(logs, habits, end_date=None):
         if count > best_count:
             best_name, best_count = habit["name"], count
     return best_name, best_count
+
+
+def habit_with_most_minutes_last_90_days(logs, habits, end_date=None):
+    """(name, minutes) for the habit with the most minutes in 90 days.
+
+    Minutes over the 90 days ending on end_date via minutes_for;
+    ("", 0) when there are no habits (or nothing was logged in
+    the window). First habit wins a tie (creation order),
+    mirroring habit_with_most_minutes_last_60_days for the
+    longer window.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    habits = list(habits or [])
+    if not habits:
+        return "", 0
+    window = [(end - _timedelta(days=i)).isoformat() for i in range(90)]
+    best_name, best_minutes = "", 0
+    for habit in habits:
+        minutes = sum(minutes_for(logs, habit.get("id"), day)
+                      for day in window)
+        if minutes > best_minutes:
+            best_name, best_minutes = habit["name"], minutes
+    return best_name, best_minutes
