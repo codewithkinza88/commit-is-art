@@ -316,3 +316,29 @@ def count_read_last_30_days(notifications, end_date=None):
         elif start <= day <= end_str:
             count += 1
     return count
+
+
+def count_read_this_month(notifications, year, month):
+    """Read notifications dated in a calendar month.
+
+    Only notifications carrying a truthy "read" flag count; an
+    undated read one counts only when today falls in the month
+    (it is today's). Dated ones count only inside the month.
+    0 when there are none. The read month form of
+    count_unread_this_month.
+    """
+    from datetime import date as _date
+
+    prefix = f"{year:04d}-{month:02d}-"
+    today = _date.today()
+    count = 0
+    for note in (notifications or []):
+        if not (note or {}).get("read"):
+            continue
+        day = (note or {}).get("date")
+        if not day:
+            if today.year == year and today.month == month:
+                count += 1
+        elif day.startswith(prefix):
+            count += 1
+    return count
