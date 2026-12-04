@@ -30,6 +30,8 @@ from app.streaks import (average_best_streak, best_streak,
                          total_current_streak_days,
                          count_habits_with_streak,
                          longest_best_streak_days,
+                         longest_best_streak_days,
+                         longest_current_streak_days,
                          count_habits_with_best_streak,
                          habits_with_current_streak_above_7,
                          count_habits_with_current_streak,
@@ -708,6 +710,22 @@ def test_count_habits_with_current_streak():
           count_habits_with_current_streak({}, [h1, h2], date(2026, 11, 9)) == 0)
 
 
+def test_longest_current_streak_days():
+    h1 = new_habit("Study", "Study", 0, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 0, "📖", "#FFC6FF", "2026-11-01")
+    h3 = new_habit("Walk", "Health", 0, "🚶", "#BDE0FE", "2026-11-01")
+    logs = {}
+    for day in ("2026-11-07", "2026-11-08", "2026-11-09"):
+        set_done(logs, h1["id"], day, True)
+    set_done(logs, h2["id"], "2026-11-09", True)
+    check("the longest current streak is 3 days",
+          longest_current_streak_days(logs, [h1, h2, h3], date(2026, 11, 9)) == 3)
+    check("no habits give 0 days",
+          longest_current_streak_days(logs, [], date(2026, 11, 9)) == 0)
+    check("habits never done give 0 days",
+          longest_current_streak_days({}, [h1, h2], date(2026, 11, 9)) == 0)
+
+
 if __name__ == "__main__":
     test_best_streak()
     test_average_streak()
@@ -749,4 +767,5 @@ if __name__ == "__main__":
     test_count_habits_with_best_streak()
     test_habits_with_current_streak_above_7()
     test_count_habits_with_current_streak()
+    test_longest_current_streak_days()
     print(f"{PASSED} tests passed")

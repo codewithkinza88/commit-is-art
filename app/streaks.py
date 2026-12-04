@@ -506,3 +506,21 @@ def count_habits_with_current_streak(logs, habits, end_date=None):
     """
     return sum(1 for habit in (habits or [])
                if current_streak(logs, habit, end_date=end_date) > 0)
+
+
+def longest_current_streak_days(logs, habits, end_date=None):
+    """Longest current streak in days across all habits (0 when no habits).
+
+    The value form beside longest_current_streak_name, mirroring
+    longest_best_streak_days and returning the max current
+    streak instead of the best one.
+    """
+    habits = list(habits or [])
+    if not habits:
+        return 0
+    best_value = 0
+    for habit in habits:
+        streak = current_streak(logs, habit, end_date=end_date)
+        if streak > best_value:
+            best_value = streak
+    return best_value
