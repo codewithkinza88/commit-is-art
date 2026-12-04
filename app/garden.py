@@ -639,3 +639,16 @@ def garden_sprout_count(habits, logs, date_str):
     plants = [plant_for(h, logs, date_str) for h in (habits or [])]
     return sum(1 for plant in plants
                if plant.get("stage") == "sprout")
+
+
+def garden_full_bloom_count(habits, logs, date_str):
+    """How many plants sit at the full-bloom stage on a date.
+
+    Only the full-bloom stage counts (a blooming plant is
+    counted by garden_blooming_count instead); 0 when no plant
+    is in full bloom (or there are no habits). Mirror of
+    garden_blooming_count, for the full-bloom end of the garden.
+    """
+    plants = [plant_for(h, logs, date_str) for h in (habits or [])]
+    return sum(1 for plant in plants
+               if plant.get("stage") == "full_bloom")
