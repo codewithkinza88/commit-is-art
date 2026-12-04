@@ -46,6 +46,8 @@ from app.insights import (average_consistency, consistency_message,  # noqa: E40
                           habit_with_least_done_last_30_days,
                           habit_with_least_done_last_30_days,
                           habit_with_least_done_last_14_days,
+                          habit_with_least_done_last_14_days,
+                          habit_with_least_done_last_7_days,
                           habit_with_most_done_last_7_days,
                           done_rate_last_14_days,
                           average_done_rate_last_30_days,
@@ -898,6 +900,26 @@ def test_habit_with_least_minutes_last_7_days():
           == ("", 0))
 
 
+def test_habit_with_least_done_last_7_days():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    h3 = new_habit("Walk", "Health", 0, "🚶", "#BDE0FE", "2026-11-01")
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-16", True)
+    set_done(logs, h1["id"], "2026-11-17", True)
+    set_done(logs, h1["id"], "2026-11-18", True)
+    set_done(logs, h2["id"], "2026-11-25", True)
+    check("pairs the window's least-done habit with its count",
+          habit_with_least_done_last_7_days(logs, [h1, h2, h3], "2026-11-28")
+          == ("Read", 1))
+    check("no habits means an empty pair",
+          habit_with_least_done_last_7_days(logs, [], "2026-11-28")
+          == ("", 0))
+    check("nothing done in the window means an empty pair",
+          habit_with_least_done_last_7_days({}, [h1, h2], "2026-11-28")
+          == ("", 0))
+
+
 if __name__ == "__main__":
     main()
     test_weekly_done_rate()
@@ -944,4 +966,5 @@ if __name__ == "__main__":
     test_habit_with_least_minutes_last_14_days()
     test_habit_with_least_done_last_14_days()
     test_habit_with_least_minutes_last_7_days()
+    test_habit_with_least_done_last_7_days()
     print(f"{PASSED} tests passed")
