@@ -614,3 +614,15 @@ def garden_growing_count(habits, logs, date_str):
     plants = [plant_for(h, logs, date_str) for h in (habits or [])]
     return sum(1 for plant in plants
                if plant.get("stage") == "growing")
+
+def garden_seed_count(habits, logs, date_str):
+    """How many plants are still seeds on a date.
+
+    Only the seed stage counts (a sprout is counted by
+    count_sprout_plants instead); 0 when no plant is still a
+    seed (or there are no habits). Mirror of
+    garden_blooming_count, for the seed end of the garden.
+    """
+    plants = [plant_for(h, logs, date_str) for h in (habits or [])]
+    return sum(1 for plant in plants
+               if plant.get("stage") == "seed")

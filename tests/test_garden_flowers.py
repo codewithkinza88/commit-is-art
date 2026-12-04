@@ -32,6 +32,7 @@ from app.garden import (  # noqa: E402
     garden_seed_percent,
     garden_blooming_count,
     garden_growing_count,
+    garden_seed_count,
     garden_stage_names,
 )
 from app.habits import new_habit  # noqa: E402
@@ -709,6 +710,26 @@ def test_garden_growing_count():
           garden_growing_count([], logs, "2026-11-09") == 0)
 
 
+def test_garden_seed_count():
+    h1 = new_habit("Study", "Study", 0, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 0, "📖", "#FFC6FF", "2026-11-01")
+    h3 = new_habit("Walk", "Health", 0, "🚶", "#BDE0FE", "2026-11-01")
+    h4 = new_habit("Meditate", "Health", 0, "🧘", "#BDE0FE", "2026-11-01")
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-09", True)
+    for day in ("2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09"):
+        set_done(logs, h2["id"], day, True)
+    for day in ("2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06",
+                "2026-11-07", "2026-11-08", "2026-11-09"):
+        set_done(logs, h3["id"], day, True)
+    check("counts only the plants still at the seed stage",
+          garden_seed_count([h1, h2, h3, h4], logs, "2026-11-09") == 1)
+    check("a sprout does not count as a seed",
+          garden_seed_count([h1, h2, h3], logs, "2026-11-09") == 0)
+    check("no habits counts 0",
+          garden_seed_count([], logs, "2026-11-09") == 0)
+
+
 if __name__ == "__main__":
     test_garden_flowers()
     test_plant_of_the_day()
@@ -744,4 +765,5 @@ if __name__ == "__main__":
     test_garden_seed_percent()
     test_garden_blooming_count()
     test_garden_growing_count()
+    test_garden_seed_count()
     print(f"{PASSED} tests passed")
