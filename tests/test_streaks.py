@@ -31,6 +31,7 @@ from app.streaks import (average_best_streak, best_streak,
                          count_habits_with_streak,
                          longest_best_streak_days,
                          count_habits_with_best_streak,
+                         habits_with_current_streak_above_7,
                          current_streaks_sorted,
                          total_best_streak_days,
                           habits_with_current_streak_at_least,
@@ -669,6 +670,26 @@ def test_count_habits_with_best_streak():
           count_habits_with_best_streak({}, [h1, h2], date(2026, 11, 9)) == 0)
 
 
+def test_habits_with_current_streak_above_7():
+    h1 = new_habit("Study", "Study", 0, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 0, "📖", "#FFC6FF", "2026-11-01")
+    h3 = new_habit("Walk", "Health", 0, "🚶", "#BDE0FE", "2026-11-01")
+    logs = {}
+    for day in ("2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05",
+                "2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09"):
+        set_done(logs, h1["id"], day, True)
+    for day in ("2026-11-07", "2026-11-08", "2026-11-09"):
+        set_done(logs, h2["id"], day, True)
+    check("only the 8-day streak is above 7",
+          habits_with_current_streak_above_7(logs, [h1, h2, h3],
+                                             date(2026, 11, 9)) == ["Study"])
+    check("a 7-day streak is not above 7",
+          habits_with_current_streak_above_7(logs, [h1, h2, h3],
+                                             date(2026, 11, 8)) == [])
+    check("no habits means no names",
+          habits_with_current_streak_above_7(logs, [], date(2026, 11, 9)) == [])
+
+
 if __name__ == "__main__":
     test_best_streak()
     test_average_streak()
@@ -708,4 +729,5 @@ if __name__ == "__main__":
     test_count_habits_with_streak()
     test_longest_best_streak_days()
     test_count_habits_with_best_streak()
+    test_habits_with_current_streak_above_7()
     print(f"{PASSED} tests passed")
