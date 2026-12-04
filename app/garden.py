@@ -670,3 +670,17 @@ def garden_stage_counts(habits, logs, date_str):
         if stage in counts:
             counts[stage] += 1
     return counts
+
+
+def garden_total_flowers(habits, logs, date_str):
+    """Total flowers across all plants on a date.
+
+    Each plant counts its flower row for its stage (via
+    flowers_for_stage): a seed shows one, a sprout two, a
+    growing plant three, a blooming plant five and one in full
+    bloom seven. 0 when there are no habits. The total form
+    beside garden_stage_counts.
+    """
+    plants = [plant_for(h, logs, date_str) for h in (habits or [])]
+    return sum(len(flowers_for_stage(plant.get("stage")))
+               for plant in plants)
