@@ -36,6 +36,8 @@ from app.streaks import (average_best_streak, best_streak,
                          habits_with_current_streak_above_7,
                          habits_with_current_streak_above_7,
                          habits_with_best_streak_above_7,
+                         habits_with_best_streak_above_7,
+                         habits_with_current_streak_above_14,
                          count_habits_with_current_streak,
                          current_streaks_sorted,
                          total_best_streak_days,
@@ -748,6 +750,28 @@ def test_habits_with_best_streak_above_7():
           habits_with_best_streak_above_7(logs, [], date(2026, 11, 9)) == [])
 
 
+def test_habits_with_current_streak_above_14():
+    h1 = new_habit("Study", "Study", 0, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 0, "📖", "#FFC6FF", "2026-11-01")
+    h3 = new_habit("Walk", "Health", 0, "🚶", "#BDE0FE", "2026-11-01")
+    logs = {}
+    for day in ("2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29",
+                "2026-10-30", "2026-10-31", "2026-11-01", "2026-11-02",
+                "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06",
+                "2026-11-07", "2026-11-08", "2026-11-09"):
+        set_done(logs, h1["id"], day, True)
+    for day in ("2026-11-07", "2026-11-08", "2026-11-09"):
+        set_done(logs, h2["id"], day, True)
+    check("only the 15-day streak is above 14",
+          habits_with_current_streak_above_14(logs, [h1, h2, h3],
+                                              date(2026, 11, 9)) == ["Study"])
+    check("a 14-day streak is not above 14",
+          habits_with_current_streak_above_14(logs, [h1, h2, h3],
+                                              date(2026, 11, 8)) == [])
+    check("no habits means no names",
+          habits_with_current_streak_above_14(logs, [], date(2026, 11, 9)) == [])
+
+
 if __name__ == "__main__":
     test_best_streak()
     test_average_streak()
@@ -791,4 +815,5 @@ if __name__ == "__main__":
     test_count_habits_with_current_streak()
     test_longest_current_streak_days()
     test_habits_with_best_streak_above_7()
+    test_habits_with_current_streak_above_14()
     print(f"{PASSED} tests passed")
