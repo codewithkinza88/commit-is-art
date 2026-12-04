@@ -232,3 +232,33 @@ def count_unread_last_30_days(notifications, end_date=None):
         elif start <= day <= end_str:
             count += 1
     return count
+
+
+def count_read_this_week(notifications, end_date=None):
+    """Read notifications dated in the week Mon..end_date.
+
+    Only notifications carrying a truthy "read" flag count (the
+    unread list holds no read flag, see unread_count); undated
+    read ones count as this week's (they are today's). Dated
+    ones count only inside the week. 0 when there are none. The
+    read form of count_unread_this_week.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    monday = (end - _timedelta(days=end.weekday())).isoformat()
+    end_str = end.isoformat()
+    count = 0
+    for note in (notifications or []):
+        if not (note or {}).get("read"):
+            continue
+        day = (note or {}).get("date")
+        if not day:
+            count += 1
+        elif monday <= day <= end_str:
+            count += 1
+    return count
