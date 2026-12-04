@@ -418,3 +418,34 @@ def count_habits_due_last_month(habits, end_date=None):
                for day in range(1, days_in_month + 1)):
             count += 1
     return count
+
+
+def count_habits_due_last_year(habits, end_date=None):
+    """How many habits are due in the year before end_date (0 when none).
+
+    A habit counts when it is due on any day of the previous
+    year; a habit without "days" is due every day, so it always
+    counts. The last-year form of count_habits_due_last_month,
+    for the calendar year before end_date's year.
+    """
+    import calendar as _calendar
+
+    from datetime import date as _date
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    year = end.year - 1
+    count = 0
+    for habit in (habits or []):
+        due = False
+        for month in range(1, 13):
+            days_in_month = _calendar.monthrange(year, month)[1]
+            if any(is_due_today(habit, _date(year, month, day).weekday())
+                   for day in range(1, days_in_month + 1)):
+                due = True
+                break
+        if due:
+            count += 1
+    return count
