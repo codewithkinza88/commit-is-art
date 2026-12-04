@@ -20,6 +20,7 @@ from app.notifications import (  # noqa: E402
     build_notifications, notification_key, should_refresh, unread_count,
     count_unread_for_habit, count_unread_by_kind,
     count_unread_this_week,
+    count_unread_last_7_days,
 )
 from app.tracker import log_minutes, set_done  # noqa: E402
 
@@ -263,9 +264,28 @@ def test_count_unread_this_week():
           count_unread_this_week([], "2026-11-28") == 0)
 
 
+def test_count_unread_last_7_days():
+    items = [
+        {"kind": "due", "icon": "💧", "title": "t", "text": "x",
+         "date": "2026-11-23"},
+        {"kind": "due", "icon": "💧", "title": "t", "text": "y",
+         "date": "2026-11-28"},
+        {"kind": "streak", "icon": "🔥", "title": "t", "text": "z",
+         "date": "2026-11-17"},
+        {"kind": "goal", "icon": "🎯", "title": "t", "text": "w"},
+    ]
+    check("counts the unread notes of the last 7 days, undated included",
+          count_unread_last_7_days(items, "2026-11-28") == 3)
+    check("an earlier window end counts fewer notes",
+          count_unread_last_7_days(items, "2026-11-25") == 2)
+    check("no notifications count 0",
+          count_unread_last_7_days([], "2026-11-28") == 0)
+
+
 if __name__ == "__main__":
     test_notifications()
     test_count_unread_for_habit()
     test_count_unread_by_kind()
     test_count_unread_this_week()
+    test_count_unread_last_7_days()
     print(f"{PASSED} tests passed")
