@@ -6,6 +6,7 @@ habit needs the most attention right now.
 
 from app.tracker import (days_done_last_7_days, is_done, minutes_for,
                          minutes_for_habit_last_7_days,
+                         minutes_for_habit_last_14_days,
                          minutes_for_habit_last_30_days,
                          done_count_this_month_for_habit,
                          minutes_this_week_for_habit,
@@ -693,3 +694,22 @@ def habit_with_most_done_last_14_days(logs, habits, end_date=None):
         if count > best_count:
             best_name, best_count = habit["name"], count
     return best_name, best_count
+
+def habit_with_most_minutes_last_14_days(logs, habits, end_date=None):
+    """(name, minutes) for the habit with the most minutes in 14 days.
+
+    Minutes over the 14 days ending on end_date via
+    minutes_for_habit_last_14_days; ("", 0) when there are no
+    habits (or nothing was logged in the window). First habit wins
+    a tie (creation order), mirroring
+    habit_with_most_minutes_last_30_days.
+    """
+    habits = list(habits or [])
+    if not habits:
+        return "", 0
+    best_name, best_minutes = "", 0
+    for habit in habits:
+        minutes = minutes_for_habit_last_14_days(logs, habit, end_date)
+        if minutes > best_minutes:
+            best_name, best_minutes = habit["name"], minutes
+    return best_name, best_minutes
