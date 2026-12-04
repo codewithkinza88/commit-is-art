@@ -604,3 +604,21 @@ def notes_last_120_days(notes, end_date=None):
         end = end_date or _date.today()
     start = (end - _timedelta(days=119)).isoformat()
     return notes_in_range(notes or {}, start, end.isoformat())
+
+
+def notes_last_180_days(notes, end_date=None):
+    """(date, habit_id, text) for non-empty notes in the last 180 days.
+
+    Notes dated in the 180 days ending on end_date, ordered by
+    date then habit id; [] when nothing was written in the
+    window. The 180-day form of notes_last_120_days.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    start = (end - _timedelta(days=179)).isoformat()
+    return notes_in_range(notes or {}, start, end.isoformat())
