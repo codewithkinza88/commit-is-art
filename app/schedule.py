@@ -368,3 +368,24 @@ def count_habits_due_last_week(habits, end_date=None):
                for i in range(7)):
             count += 1
     return count
+
+
+def count_habits_due_this_month(habits, year, month):
+    """How many habits are due in a calendar month (0 when none).
+
+    A habit counts when it is due on any day of the month; a habit
+    without "days" is due every day, so it always counts. The
+    month form of count_habits_due_this_week, for the calendar
+    month given by year and month.
+    """
+    import calendar as _calendar
+
+    from datetime import date as _date
+
+    days_in_month = _calendar.monthrange(year, month)[1]
+    count = 0
+    for habit in (habits or []):
+        if any(is_due_today(habit, _date(year, month, day).weekday())
+               for day in range(1, days_in_month + 1)):
+            count += 1
+    return count
