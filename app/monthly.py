@@ -5,7 +5,7 @@ One summary for a whole calendar month: total minutes, average daily
 """
 
 import calendar
-from datetime import date
+from datetime import date, timedelta
 
 from app.tracker import (daily_summary, done_count_today, is_done,
                          total_minutes_today)
@@ -337,3 +337,21 @@ def average_minutes_per_day_this_month(logs, habits, year, month):
     if not total:
         return 0.0
     return round(total / days_in_month, 1)
+
+def average_minutes_per_day_last_30_days(logs, habits, end_date=None):
+    """Total minutes in the 30-day window / 30 (0.0 when none).
+
+    The 30-day rolling-window form beside
+    average_minutes_per_day_this_month, dividing by the 30
+    window days instead of the month's length.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    total = sum(total_minutes_today(logs, habits,
+                                    (end - timedelta(days=i)).isoformat())
+                for i in range(30))
+    if not total:
+        return 0.0
+    return round(total / 30, 1)
