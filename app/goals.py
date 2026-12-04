@@ -7,7 +7,7 @@ a given date.
 
 from datetime import date, timedelta
 
-from app.tracker import minutes_for
+from app.tracker import minutes_for, minutes_this_month_for_habit
 
 
 def minutes_in_last_7_days(logs, habit, end_date=None):
@@ -128,3 +128,17 @@ def weekly_goal_met_last_week(logs, habit, weekly_target_minutes,
     last_week_end = end - timedelta(days=7)
     return weekly_goal_progress(logs, habit, weekly_target_minutes,
                                 end_date=last_week_end)["met"]
+
+def monthly_goal_met_this_month(logs, habit, monthly_target_minutes,
+                                year, month):
+    """True when this month's minutes met the monthly target.
+
+    The month form of weekly_goal_reached — this month's
+    minutes (via minutes_this_month_for_habit) against the
+    target; a target of 0 or less is always met, matching
+    weekly_goal_progress.
+    """
+    target = max(0, int(monthly_target_minutes or 0))
+    if target == 0:
+        return True
+    return minutes_this_month_for_habit(logs, habit, year, month) >= target
