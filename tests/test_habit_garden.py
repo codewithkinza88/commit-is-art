@@ -55,6 +55,7 @@ from app.tracker import (  # noqa: E402
     done_count_last_90_days_for_habit,
     done_count_last_120_days_for_habit,
     done_count_last_180_days_for_habit,
+    minutes_last_180_days_for_habit,
     done_count_this_year_for_habit,
     minutes_this_year_for_habit,
     most_minutes_day_this_year,
@@ -1319,6 +1320,20 @@ def test_done_count_last_180_days_for_habit():
           done_count_last_180_days_for_habit({}, habit, "2026-11-28") == 0)
 
 
+def test_minutes_last_180_days_for_habit():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    log_minutes(logs, h1["id"], "2026-06-15", 30)
+    log_minutes(logs, h1["id"], "2026-11-28", 20)
+    log_minutes(logs, h1["id"], "2026-05-31", 15)
+    check("sums the minutes of the last 180 days",
+          minutes_last_180_days_for_habit(logs, h1, "2026-11-28") == 50)
+    check("minutes 180 days back are inside their own window",
+          minutes_last_180_days_for_habit(logs, h1, "2026-05-31") == 15)
+    check("no minutes in the window means 0",
+          minutes_last_180_days_for_habit({}, h1, "2026-11-28") == 0)
+
+
 def test_minutes_last_60_days_for_habit():
     h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
     logs = {}
@@ -1407,6 +1422,7 @@ if __name__ == "__main__":
     test_done_count_last_120_days_for_habit()
     test_minutes_last_120_days_for_habit()
     test_done_count_last_180_days_for_habit()
+    test_minutes_last_180_days_for_habit()
     test_done_count_this_month_for_habit()
     test_minutes_this_month_for_habit()
     test_most_minutes_day_this_month()
