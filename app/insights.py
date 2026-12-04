@@ -1319,3 +1319,33 @@ def done_rate_last_365_days(logs, habits, end_date=None):
     if not due:
         return 0.0
     return round(100 * done / due, 1)
+
+
+def habit_with_least_minutes_last_90_days(logs, habits, end_date=None):
+    """(name, minutes) for the habit with the least minutes in 90 days.
+
+    Minutes over the 90 days ending on end_date via minutes_for;
+    ("", 0) when there are no habits (or nothing was logged in
+    the window). Only habits with minutes above 0 count, so a
+    habit with no minutes in the window is never the "least".
+    First habit wins a tie (creation order), mirroring
+    habit_with_least_minutes_last_60_days for the longer window.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    habits = list(habits or [])
+    if not habits:
+        return "", 0
+    window = [(end - _timedelta(days=i)).isoformat() for i in range(90)]
+    best_name, best_minutes = "", 0
+    for habit in habits:
+        minutes = sum(minutes_for(logs, habit.get("id"), day)
+                      for day in window)
+        if minutes > 0 and (best_minutes == 0 or minutes < best_minutes):
+            best_name, best_minutes = habit["name"], minutes
+    return best_name, best_minutes
