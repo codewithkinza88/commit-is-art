@@ -232,9 +232,9 @@ def test_ui_api():
           "afternoon_message(summary" in source)
     check("Tonight shows the latest note date",
           "latest_note_date(notes" in source)
-    check("app version is 1.22.0",
+    check("app version is 1.23.0",
           open(os.path.join(root, "app", "version.py"),
-               encoding="utf-8").read().count('APP_VERSION = "1.22.0"') == 1)
+               encoding="utf-8").read().count('APP_VERSION = "1.23.0"') == 1)
     check("Tonight shows notes in the last 2 weeks",
           "notes in the last 2 weeks" in source
           and "notes_count_last_14_days(notes)" in source)

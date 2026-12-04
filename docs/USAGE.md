@@ -221,3 +221,16 @@ the garden reads its blooming, full-bloom and seed shares.
 Notes can be listed for the last 30 days, the week's due habits
 are counted, last week's goal is checked, and this week's unread
 notifications are counted.
+
+## Last 90 days, the least habits and the garden 🌱 (version 1.23.0)
+
+One habit gets its done ticks for the last 90 days, insights
+read the top and least habits for the last 7, 14 and 30 days
+with the 90-day done rate, streaks read the longest best
+streak and the habits past a week, and the weakest categories
+are named. The month gets its average minutes per day and its
+done ticks, the garden counts its blooming, growing and seed
+plants, notes can be listed for the last 60 days and counted
+for the year, next week's due habits are counted, strings and
+positive floats are checked, this month's goal is checked, and
+the last 7 days' unread notifications are counted.

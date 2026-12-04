@@ -2,6 +2,14 @@
 
 All notable changes to Habit Garden are listed here.
 
+## 2026-12-02 — Last 90 days, the least habits and the garden (version 1.23.0)
+
+- One habit, last 90 days: `done_count_last_90_days_for_habit()` counts the last 90 days' ticks.
+- Insights: `habit_with_most_done_last_14_days()` and `habit_with_most_minutes_last_14_days()` pair the top habits of the last 14 days with their counts and minutes, `habit_with_most_minutes_this_month()` pairs the month's top habit with its minutes, `habit_with_least_minutes_last_30_days()` and `habit_with_least_done_last_30_days()` pair the least habits of the last 30 days, `done_rate_last_90_days()` is the 90-day done rate and `average_done_rate_last_14_days()` and `average_done_rate_last_7_days()` average every habit's 14- and 7-day rates.
+- Streaks and categories: `longest_best_streak_days()` reads the longest best streak, `count_habits_with_best_streak()` and `count_habits_with_current_streak()` count the habits on a best or current streak, `habits_with_current_streak_above_7()` names the habits past a week, and `category_with_lowest_minutes()` and `category_with_lowest_done()` find the week's weakest categories.
+- Month and garden: `average_minutes_per_day_last_30_days()` averages the last 30 days' minutes per day, `total_done_last_30_days()` counts their done ticks, and `garden_blooming_count()`, `garden_growing_count()` and `garden_seed_count()` count the plants at each stage.
+- Notes, schedule and goals: `notes_last_60_days()` lists the last 60 days' notes with `notes_last_60_days_count()` and `notes_this_year_count()` counts the year's notes, `count_habits_due_next_week()` counts next week's due habits, `validate_non_empty_string()` checks a non-empty string and `validate_positive_float()` checks a number above 0, `monthly_goal_met_this_month()` checks this month's goal, `backup_note_count()` counts a backup's notes and `count_unread_last_7_days()` counts the last 7 days' unread notifications.
+
 ## 2026-12-01 — Last week, last month and last 60 days (version 1.22.0)
 
 - One habit, last 7/60 days: `minutes_last_7_days_for_habit()` sums the last week's minutes, `done_count_last_60_days_for_habit()` counts the last 60 days' ticks and `minutes_last_60_days_for_habit()` sums their minutes.
