@@ -35,6 +35,7 @@ from app.insights import (average_consistency, consistency_message,  # noqa: E40
                           done_rate_last_90_days,
                           done_rate_last_90_days,
                           done_rate_last_120_days,
+                          done_rate_last_180_days,
                           average_done_rate_last_14_days,
                           average_done_rate_last_14_days,
                           average_done_rate_last_60_days,
@@ -964,6 +965,21 @@ def test_habit_with_most_minutes_last_90_days():
           == ("", 0))
 
 
+def test_done_rate_last_180_days():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    logs = {}
+    for day in ("2026-11-26", "2026-11-27", "2026-11-28"):
+        set_done(logs, h1["id"], day, True)
+        set_done(logs, h2["id"], day, True)
+    check("six ticks of 360 due days is 1.7 percent",
+          done_rate_last_180_days(logs, [h1, h2], "2026-11-28") == 1.7)
+    check("no habits means 0.0",
+          done_rate_last_180_days(logs, [], "2026-11-28") == 0.0)
+    check("no done ticks means 0.0",
+          done_rate_last_180_days({}, [h1, h2], "2026-11-28") == 0.0)
+
+
 if __name__ == "__main__":
     main()
     test_weekly_done_rate()
@@ -1013,4 +1029,5 @@ if __name__ == "__main__":
     test_habit_with_least_done_last_7_days()
     test_habit_with_most_done_last_90_days()
     test_habit_with_most_minutes_last_90_days()
+    test_done_rate_last_180_days()
     print(f"{PASSED} tests passed")
