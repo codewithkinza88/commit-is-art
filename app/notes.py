@@ -586,3 +586,21 @@ def notes_last_90_days_count(notes, end_date=None):
     written in the window.
     """
     return len(notes_last_90_days(notes, end_date))
+
+
+def notes_last_120_days(notes, end_date=None):
+    """(date, habit_id, text) for non-empty notes in the last 120 days.
+
+    Notes dated in the 120 days ending on end_date, ordered by
+    date then habit id; [] when nothing was written in the
+    window. The 120-day form of notes_last_90_days.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    start = (end - _timedelta(days=119)).isoformat()
+    return notes_in_range(notes or {}, start, end.isoformat())
