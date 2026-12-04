@@ -542,3 +542,11 @@ def notes_last_60_days(notes, end_date=None):
         end = end_date or _date.today()
     start = (end - _timedelta(days=59)).isoformat()
     return notes_in_range(notes or {}, start, end.isoformat())
+
+def notes_last_60_days_count(notes, end_date=None):
+    """How many non-empty notes were written in the last 60 days.
+
+    The count form of notes_last_60_days; 0 when nothing was
+    written in the window.
+    """
+    return len(notes_last_60_days(notes, end_date))
