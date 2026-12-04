@@ -525,3 +525,20 @@ def last_note_date_for_habit(notes, habit_id):
     last_note_for_habit, for when the day matters, not the text.
     """
     return latest_note_date(notes or {}, habit_id)
+
+def notes_last_60_days(notes, end_date=None):
+    """(date, habit_id, text) for non-empty notes in the last 60 days.
+
+    Notes dated in the 60 days ending on end_date, ordered by
+    date then habit id; [] when nothing was written in the
+    window. The 60-day form of notes_last_30_days.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    start = (end - _timedelta(days=59)).isoformat()
+    return notes_in_range(notes or {}, start, end.isoformat())
