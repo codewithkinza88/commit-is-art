@@ -1015,3 +1015,25 @@ def habit_with_least_done_last_14_days(logs, habits, end_date=None):
         if count > 0 and (best_count == 0 or count < best_count):
             best_name, best_count = habit["name"], count
     return best_name, best_count
+
+
+def habit_with_least_minutes_last_7_days(logs, habits, end_date=None):
+    """(name, minutes) for the habit with the least minutes in 7 days.
+
+    Minutes over the 7 days ending on end_date via
+    minutes_for_habit_last_7_days; ("", 0) when there are no
+    habits (or nothing was logged in the window). Only habits
+    with minutes above 0 count, so a habit with no minutes in
+    the window is never the "least". First habit wins a tie
+    (creation order), mirroring
+    habit_with_most_minutes_last_7_days.
+    """
+    habits = list(habits or [])
+    if not habits:
+        return "", 0
+    best_name, best_minutes = "", 0
+    for habit in habits:
+        minutes = minutes_for_habit_last_7_days(logs, habit, end_date)
+        if minutes > 0 and (best_minutes == 0 or minutes < best_minutes):
+            best_name, best_minutes = habit["name"], minutes
+    return best_name, best_minutes
