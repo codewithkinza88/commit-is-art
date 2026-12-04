@@ -559,3 +559,21 @@ def notes_this_year_count(notes, year):
     """
     return len(notes_in_range(notes or {}, f"{year:04d}-01-01",
                               f"{year:04d}-12-31"))
+
+
+def notes_last_90_days(notes, end_date=None):
+    """(date, habit_id, text) for non-empty notes in the last 90 days.
+
+    Notes dated in the 90 days ending on end_date, ordered by
+    date then habit id; [] when nothing was written in the
+    window. The 90-day form of notes_last_60_days.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    start = (end - _timedelta(days=89)).isoformat()
+    return notes_in_range(notes or {}, start, end.isoformat())

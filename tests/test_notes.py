@@ -30,6 +30,7 @@ from app.notes import (MAX_NOTE_LEN, add_note, count_notes,  # noqa: E402
                         last_note_for_habit,
                        notes_last_30_days,
                        notes_last_60_days,
+                       notes_last_90_days,
                        notes_last_60_days_count,
                        notes_this_year_count,
                        notes_last_30_days_count,
@@ -710,6 +711,30 @@ def test_notes_this_year_count():
           notes_this_year_count({}, 2026) == 0)
 
 
+def test_notes_last_90_days():
+    notes = {}
+    add_note(notes, "h1", "2026-09-10", "Very old note")
+    add_note(notes, "h1", "2026-09-11", "Old note")
+    add_note(notes, "h1", "2026-11-01", "Old note")
+    add_note(notes, "h1", "2026-11-03", "Read chapter 3")
+    add_note(notes, "h1", "2026-11-08", "Finished chapter 4")
+    add_note(notes, "h2", "2026-11-09", "Watered the plants")
+    check("lists the notes of the last 90 days",
+          notes_last_90_days(notes, "2026-11-09")
+          == [("2026-09-10", "h1", "Very old note"),
+              ("2026-09-11", "h1", "Old note"),
+              ("2026-11-01", "h1", "Old note"),
+              ("2026-11-03", "h1", "Read chapter 3"),
+              ("2026-11-08", "h1", "Finished chapter 4"),
+              ("2026-11-09", "h2", "Watered the plants")])
+    check("a window ending in October only holds the September notes",
+          notes_last_90_days(notes, "2026-10-20")
+          == [("2026-09-10", "h1", "Very old note"),
+              ("2026-09-11", "h1", "Old note")])
+    check("no notes in the window means []",
+          notes_last_90_days({}, "2026-11-09") == [])
+
+
 if __name__ == "__main__":
     main()
     test_latest_note()
@@ -754,4 +779,5 @@ if __name__ == "__main__":
     test_notes_last_60_days()
     test_notes_last_60_days_count()
     test_notes_this_year_count()
+    test_notes_last_90_days()
     print(f"{PASSED} tests passed")
