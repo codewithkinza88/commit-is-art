@@ -652,3 +652,21 @@ def garden_full_bloom_count(habits, logs, date_str):
     plants = [plant_for(h, logs, date_str) for h in (habits or [])]
     return sum(1 for plant in plants
                if plant.get("stage") == "full_bloom")
+
+
+def garden_stage_counts(habits, logs, date_str):
+    """Plant count per growth stage on a date (all stages present).
+
+    One entry per stage — seed, sprout, growing, blooming and
+    full_bloom — each counting the plants at that stage (via
+    plant_for); 0 for a stage with no plants. The dict form
+    beside garden_sprout_count and garden_full_bloom_count.
+    """
+    plants = [plant_for(h, logs, date_str) for h in (habits or [])]
+    counts = {"seed": 0, "sprout": 0, "growing": 0, "blooming": 0,
+              "full_bloom": 0}
+    for plant in plants:
+        stage = plant.get("stage") or "seed"
+        if stage in counts:
+            counts[stage] += 1
+    return counts
