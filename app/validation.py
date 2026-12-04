@@ -401,3 +401,20 @@ def validate_non_empty_string(value):
     if not value.strip():
         return False, "", "Text cannot be empty"
     return True, value, ""
+
+def validate_positive_float(value):
+    """(is_valid, float_value, error) for a number above 0.
+
+    The float when value is a number above 0 — an int, a float,
+    or digits as text; error otherwise. Mirror of
+    validate_positive_int, but fractional values are allowed.
+    """
+    if isinstance(value, bool):
+        return False, 0.0, "Count must be a number"
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return False, 0.0, "Count must be a number"
+    if number <= 0:
+        return False, 0.0, "Count must be more than 0"
+    return True, number, ""

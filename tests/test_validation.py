@@ -16,6 +16,7 @@ from app.validation import (MAX_NAME_LEN, validate_category,  # noqa: E402
                             validate_day, validate_count,
                             validate_date, validate_time,
                             validate_non_empty_string,
+                            validate_positive_float,
                             validate_positive_int,
                             validate_minute, validate_second,
                             validate_year,
@@ -319,6 +320,17 @@ def test_validate_non_empty_string():
           == (False, "", "Text must be a string"))
 
 
+def test_validate_positive_float():
+    check("a positive float is valid",
+          validate_positive_float(2.5) == (True, 2.5, ""))
+    check("zero is invalid",
+          validate_positive_float(0)
+          == (False, 0.0, "Count must be more than 0"))
+    check("a bool is invalid",
+          validate_positive_float(True)
+          == (False, 0.0, "Count must be a number"))
+
+
 if __name__ == "__main__":
     main()
     test_validate_note_text()
@@ -342,4 +354,5 @@ if __name__ == "__main__":
     test_validate_time()
     test_validate_positive_int()
     test_validate_non_empty_string()
+    test_validate_positive_float()
     print(f"{PASSED} tests passed")
