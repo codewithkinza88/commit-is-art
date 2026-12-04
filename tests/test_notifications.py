@@ -23,6 +23,7 @@ from app.notifications import (  # noqa: E402
     count_unread_last_7_days,
     count_unread_last_30_days,
     count_read_this_week,
+    count_unread_this_month,
 )
 from app.tracker import log_minutes, set_done  # noqa: E402
 
@@ -323,6 +324,30 @@ def test_count_read_this_week():
           count_read_this_week([], "2026-11-28") == 0)
 
 
+def test_count_unread_this_month():
+    from datetime import date as _date
+
+    items = [
+        {"kind": "due", "icon": "💧", "title": "t", "text": "x",
+         "date": "2026-11-23"},
+        {"kind": "due", "icon": "💧", "title": "t", "text": "y",
+         "date": "2026-11-28"},
+        {"kind": "streak", "icon": "🔥", "title": "t", "text": "z",
+         "date": "2026-10-31"},
+    ]
+    check("counts the unread notes of November",
+          count_unread_this_month(items, 2026, 11) == 2)
+    check("October holds only its own note",
+          count_unread_this_month(items, 2026, 10) == 1)
+    check("no notes means 0",
+          count_unread_this_month([], 2026, 11) == 0)
+    today = _date.today()
+    check("an undated note counts only in the current month",
+          count_unread_this_month(
+              [{"kind": "goal", "icon": "🎯", "title": "t", "text": "w"}],
+              today.year, today.month) == 1)
+
+
 if __name__ == "__main__":
     test_notifications()
     test_count_unread_for_habit()
@@ -331,4 +356,5 @@ if __name__ == "__main__":
     test_count_unread_last_7_days()
     test_count_unread_last_30_days()
     test_count_read_this_week()
+    test_count_unread_this_month()
     print(f"{PASSED} tests passed")

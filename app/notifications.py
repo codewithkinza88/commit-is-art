@@ -262,3 +262,27 @@ def count_read_this_week(notifications, end_date=None):
         elif monday <= day <= end_str:
             count += 1
     return count
+
+
+def count_unread_this_month(notifications, year, month):
+    """Unread notifications dated in a calendar month.
+
+    Notifications carry no date when they were built for today,
+    so an undated one counts only when today falls in the month
+    (it is today's). Dated ones count only inside the month.
+    0 when there are none. The month form of
+    count_unread_this_week.
+    """
+    from datetime import date as _date
+
+    prefix = f"{year:04d}-{month:02d}-"
+    today = _date.today()
+    count = 0
+    for note in (notifications or []):
+        day = (note or {}).get("date")
+        if not day:
+            if today.year == year and today.month == month:
+                count += 1
+        elif day.startswith(prefix):
+            count += 1
+    return count
