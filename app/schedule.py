@@ -331,3 +331,13 @@ def count_habits_due_this_week(habits, end_date=None):
                for i in range(end.weekday() + 1)):
             count += 1
     return count
+
+def count_habits_due_next_week(habits, end_date=None):
+    """How many habits are due next week (next Mon..Sun, 0 when none).
+
+    A habit counts when it is due on any day of next week; a habit
+    without "days" is due every day, so it always counts. The
+    count form of due_next_week_names, for the week after
+    end_date's week.
+    """
+    return len(due_next_week_names(habits, end_date))
