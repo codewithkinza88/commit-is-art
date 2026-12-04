@@ -496,3 +496,13 @@ def habits_with_current_streak_above_7(logs, habits, end_date=None):
     """
     return [habit["name"] for habit in (habits or [])
             if current_streak(logs, habit, end_date=end_date) > 7]
+
+def count_habits_with_current_streak(logs, habits, end_date=None):
+    """How many habits have a current streak above 0 (0 when none).
+
+    The named count form beside count_habits_with_streak, which
+    it mirrors; 0 when no habit is on a streak (or there are
+    no habits).
+    """
+    return sum(1 for habit in (habits or [])
+               if current_streak(logs, habit, end_date=end_date) > 0)
