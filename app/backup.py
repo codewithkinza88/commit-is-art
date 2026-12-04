@@ -108,3 +108,18 @@ def backup_note_count(backup_data):
         return 0
     notes = backup_data.get("notes")
     return len(notes) if isinstance(notes, dict) else 0
+
+
+def backup_habit_names(backup_data):
+    """Names of the habits a backup dict holds ([] when none).
+
+    The habits part of make_backup only — the mirror of
+    backup_note_count for habits. A missing or non-dict backup
+    holds no habit names.
+    """
+    if not isinstance(backup_data, dict):
+        return []
+    habits = backup_data.get("habits")
+    if not isinstance(habits, list):
+        return []
+    return [h.get("name", "") for h in habits if isinstance(h, dict)]

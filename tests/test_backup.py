@@ -11,7 +11,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from app.backup import (backup_filename, backup_to_json, make_backup,  # noqa: E402
                         restore_from_json, should_auto_backup,
                         backup_counts, backup_total_items,
-                        backup_log_count, backup_note_count)
+                        backup_log_count, backup_note_count,
+                        backup_habit_names)
 from app.habits import new_habit  # noqa: E402
 
 PASSED = 0
@@ -117,10 +118,25 @@ def test_backup_note_count():
           backup_note_count({}) == 0)
 
 
+def test_backup_habit_names():
+    habits = [new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")]
+    logs = {"2026-11-07": {habits[0]["id"]: {"done": True}}}
+    notes = {"2026-11-07": {habits[0]["id"]: "Studied DSA"}}
+    check("a backup with one habit names it",
+          backup_habit_names(make_backup(habits, logs, notes)) == ["Study"])
+    check("two habits keep their order",
+          backup_habit_names({"habits": [{"name": "Study"},
+                                         {"name": "Read"}]})
+          == ["Study", "Read"])
+    check("a backup without habits names none",
+          backup_habit_names({}) == [])
+
+
 if __name__ == "__main__":
     main()
     test_backup_counts()
     test_backup_total_items()
     test_backup_log_count()
     test_backup_note_count()
+    test_backup_habit_names()
     print(f"{PASSED} tests passed")
