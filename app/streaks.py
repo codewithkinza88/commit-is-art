@@ -524,3 +524,14 @@ def longest_current_streak_days(logs, habits, end_date=None):
         if streak > best_value:
             best_value = streak
     return best_value
+
+
+def habits_with_best_streak_above_7(logs, habits, end_date=None):
+    """Names of habits whose best streak is above 7.
+
+    Creation order is kept; [] when no habit reaches the level
+    (or there are no habits). The above-7 form of
+    habits_with_best_streak_at_least, with a strict threshold.
+    """
+    return [habit["name"] for habit in (habits or [])
+            if best_streak(logs, habit, end_date=end_date) > 7]
