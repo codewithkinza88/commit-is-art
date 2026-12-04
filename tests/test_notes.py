@@ -31,6 +31,7 @@ from app.notes import (MAX_NOTE_LEN, add_note, count_notes,  # noqa: E402
                        notes_last_30_days,
                        notes_last_60_days,
                        notes_last_60_days_count,
+                       notes_this_year_count,
                        notes_last_30_days_count,
                        last_note_date_for_habit,
                        notes_count_last_7_days,
@@ -696,6 +697,19 @@ def test_notes_last_60_days_count():
           notes_last_60_days_count({}, "2026-11-09") == 0)
 
 
+def test_notes_this_year_count():
+    notes = {}
+    add_note(notes, "h1", "2025-12-31", "Last year's note")
+    add_note(notes, "h1", "2026-01-05", "New year note")
+    add_note(notes, "h1", "2026-11-09", "Watered the plants")
+    check("counts the notes written this year",
+          notes_this_year_count(notes, 2026) == 2)
+    check("another year counts separately",
+          notes_this_year_count(notes, 2025) == 1)
+    check("no notes in the year means 0",
+          notes_this_year_count({}, 2026) == 0)
+
+
 if __name__ == "__main__":
     main()
     test_latest_note()
@@ -739,4 +753,5 @@ if __name__ == "__main__":
     test_last_note_date_for_habit()
     test_notes_last_60_days()
     test_notes_last_60_days_count()
+    test_notes_this_year_count()
     print(f"{PASSED} tests passed")

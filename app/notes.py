@@ -550,3 +550,12 @@ def notes_last_60_days_count(notes, end_date=None):
     written in the window.
     """
     return len(notes_last_60_days(notes, end_date))
+
+def notes_this_year_count(notes, year):
+    """How many non-empty notes were written in a calendar year.
+
+    The year form of notes_this_month_count — notes dated in
+    the year; 0 when nothing was written that year.
+    """
+    return len(notes_in_range(notes or {}, f"{year:04d}-01-01",
+                              f"{year:04d}-12-31"))
