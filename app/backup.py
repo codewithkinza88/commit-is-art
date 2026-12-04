@@ -96,3 +96,15 @@ def backup_log_count(backup_data):
         return 0
     logs = backup_data.get("logs")
     return len(logs) if isinstance(logs, dict) else 0
+
+def backup_note_count(backup_data):
+    """How many note entries a backup dict holds (0 when none).
+
+    The notes part of make_backup only — the mirror of
+    backup_log_count for notes. A missing or non-dict backup
+    holds 0 note entries.
+    """
+    if not isinstance(backup_data, dict):
+        return 0
+    notes = backup_data.get("notes")
+    return len(notes) if isinstance(notes, dict) else 0

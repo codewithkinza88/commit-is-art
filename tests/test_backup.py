@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from app.backup import (backup_filename, backup_to_json, make_backup,  # noqa: E402
                         restore_from_json, should_auto_backup,
                         backup_counts, backup_total_items,
-                        backup_log_count)
+                        backup_log_count, backup_note_count)
 from app.habits import new_habit  # noqa: E402
 
 PASSED = 0
@@ -104,9 +104,23 @@ def test_backup_log_count():
           backup_log_count(None) == 0)
 
 
+def test_backup_note_count():
+    habits = [new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")]
+    logs = {"2026-11-07": {habits[0]["id"]: {"done": True}}}
+    notes = {"2026-11-07": {habits[0]["id"]: "Studied DSA"}}
+    check("a backup with one note date counts 1",
+          backup_note_count(make_backup(habits, logs, notes)) == 1)
+    check("two note dates count 2",
+          backup_note_count({"notes": {"2026-11-07": {},
+                                       "2026-11-08": {}}}) == 2)
+    check("a backup without notes counts 0",
+          backup_note_count({}) == 0)
+
+
 if __name__ == "__main__":
     main()
     test_backup_counts()
     test_backup_total_items()
     test_backup_log_count()
+    test_backup_note_count()
     print(f"{PASSED} tests passed")
