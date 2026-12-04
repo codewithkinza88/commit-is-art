@@ -33,7 +33,8 @@ from app.monthly import (average_minutes_on_logged_days,  # noqa: E402
                           average_minutes_per_day_last_7_days,
                           average_minutes_per_day_last_7_days,
                           average_minutes_per_day_last_14_days,
-                          total_done_last_30_days)
+                          total_done_last_30_days,
+                          total_minutes_last_60_days)
 
 PASSED = 0
 
@@ -501,6 +502,21 @@ def test_average_minutes_per_day_last_14_days():
           == 0.0)
 
 
+def test_total_minutes_last_60_days():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    log_minutes(logs, h1["id"], "2026-11-05", 30)
+    log_minutes(logs, h1["id"], "2026-11-12", 20)
+    check("fifty minutes in the 60-day window",
+          total_minutes_last_60_days(logs, [h1], "2026-11-30") == 50)
+    logs2 = {}
+    log_minutes(logs2, h1["id"], "2026-10-01", 90)
+    check("minutes outside the 60-day window do not count",
+          total_minutes_last_60_days(logs2, [h1], "2026-11-30") == 0)
+    check("no minutes in the window means 0",
+          total_minutes_last_60_days({}, [h1], "2026-11-30") == 0)
+
+
 if __name__ == "__main__":
     test_monthly_november()
     test_monthly_february_leap_year()
@@ -533,4 +549,5 @@ if __name__ == "__main__":
     test_total_done_last_30_days()
     test_average_minutes_per_day_last_7_days()
     test_average_minutes_per_day_last_14_days()
+    test_total_minutes_last_60_days()
     print(f"{PASSED} tests passed")
