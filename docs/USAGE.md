@@ -222,6 +222,19 @@ Notes can be listed for the last 30 days, the week's due habits
 are counted, last week's goal is checked, and this week's unread
 notifications are counted.
 
+## Last 180 days, last 90 days and the year's done rate 🌱 (version 1.25.0)
+
+One habit gets its done ticks and minutes for the last 180 days,
+insights read the top habits for the last 90 and 180 days and the
+least habits for the last 60 and 90 days with the 180-day and
+yearly done rates, streaks read the habits past a fortnight on
+their best streak, and the month gets its average minutes per day
+and its done ticks and minutes. The garden counts its plants at
+every stage and totals its flowers, notes can be listed for the
+last 180 days, last month's and last year's due habits are
+counted, and the last 30 and 60 days' read and the last 14 days'
+unread notifications are counted.
+
 ## Last 120 days, last 60 days and the sprouts 🌱 (version 1.24.0)
 
 One habit gets its done ticks and minutes for the last 120 days,
