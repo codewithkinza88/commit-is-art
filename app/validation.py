@@ -387,3 +387,17 @@ def validate_positive_int(value):
     if count <= 0:
         return False, 0, "Count must be more than 0"
     return True, count, ""
+
+def validate_non_empty_string(value):
+    """(is_valid, value, error) for a non-empty string.
+
+    The string itself when it is a non-empty string (blank or
+    whitespace-only text is invalid, and so is non-text input);
+    error otherwise. Mirror of validate_positive_int, for text
+    instead of numbers.
+    """
+    if not isinstance(value, str):
+        return False, "", "Text must be a string"
+    if not value.strip():
+        return False, "", "Text cannot be empty"
+    return True, value, ""
