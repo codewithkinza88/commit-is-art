@@ -590,3 +590,27 @@ def garden_seed_percent(habits, logs, date_str):
     return round(100 * len(plants_at_stage(habits, logs, date_str,
                                            "seed"))
                  / plants, 1)
+
+def garden_blooming_count(habits, logs, date_str):
+    """How many plants sit at the blooming stage on a date.
+
+    Only the blooming stage counts (a full-bloom plant is
+    counted by count_full_bloom instead); 0 when no plant is
+    blooming (or there are no habits). The garden_*_count form
+    of count_blooming_plants.
+    """
+    plants = [plant_for(h, logs, date_str) for h in (habits or [])]
+    return sum(1 for plant in plants
+               if plant.get("stage") == "blooming")
+
+def garden_growing_count(habits, logs, date_str):
+    """How many plants sit at the growing stage on a date.
+
+    Only the growing stage counts (a blooming plant is counted
+    by garden_blooming_count instead); 0 when no plant is
+    growing (or there are no habits). Mirror of
+    garden_blooming_count, for the stage below blooming.
+    """
+    plants = [plant_for(h, logs, date_str) for h in (habits or [])]
+    return sum(1 for plant in plants
+               if plant.get("stage") == "growing")
