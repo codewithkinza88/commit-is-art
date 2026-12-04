@@ -369,3 +369,22 @@ def total_done_last_30_days(logs, habits, end_date=None):
     return sum(done_count_today(logs, habits,
                                 (end - timedelta(days=i)).isoformat())
                for i in range(30))
+
+
+def average_minutes_per_day_last_7_days(logs, habits, end_date=None):
+    """Total minutes in the 7-day window / 7 (0.0 when none).
+
+    The 7-day rolling-window form beside
+    average_minutes_per_day_last_30_days, dividing by the 7
+    window days instead of 30.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    total = sum(total_minutes_today(logs, habits,
+                                    (end - timedelta(days=i)).isoformat())
+                for i in range(7))
+    if not total:
+        return 0.0
+    return round(total / 7, 1)
