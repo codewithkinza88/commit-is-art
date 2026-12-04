@@ -341,3 +341,30 @@ def count_habits_due_next_week(habits, end_date=None):
     end_date's week.
     """
     return len(due_next_week_names(habits, end_date))
+
+
+def count_habits_due_last_week(habits, end_date=None):
+    """How many habits are due last week (last Mon..Sun, 0 when none).
+
+    A habit counts when it is due on any day of the week before
+    end_date's week; a habit without "days" is due every day, so
+    it always counts. The last-week form of
+    count_habits_due_this_week, for the week before end_date's
+    week.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    last_monday = (end - _timedelta(days=end.weekday())
+                   - _timedelta(days=7))
+    count = 0
+    for habit in (habits or []):
+        if any(is_due_today(habit,
+                            (last_monday + _timedelta(days=i)).weekday())
+               for i in range(7)):
+            count += 1
+    return count
