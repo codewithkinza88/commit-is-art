@@ -222,6 +222,19 @@ Notes can be listed for the last 30 days, the week's due habits
 are counted, last week's goal is checked, and this week's unread
 notifications are counted.
 
+## Last 120 days, last 60 days and the sprouts 🌱 (version 1.24.0)
+
+One habit gets its done ticks and minutes for the last 120 days,
+insights read the top habits for the last 60 days and the least
+habits for the last 14 and 7 days with the 120-day done rate,
+streaks read the longest current streak and the habits past a
+week and a fortnight, and the month gets its average minutes
+per day and its done ticks. The garden counts its sprout and
+full-bloom plants, notes can be listed for the last 90 and 120
+days, last week's and this month's due habits are counted, a
+backup's habit names are listed, and the last 30 days' unread
+and this week's read notifications are counted.
+
 ## Last 90 days, the least habits and the garden 🌱 (version 1.23.0)
 
 One habit gets its done ticks for the last 90 days, insights

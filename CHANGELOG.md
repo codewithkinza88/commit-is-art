@@ -2,6 +2,14 @@
 
 All notable changes to Habit Garden are listed here.
 
+## 2026-12-03 — Last 120 days, last 60 days and the sprouts (version 1.24.0)
+
+- One habit, last 120 days: `done_count_last_120_days_for_habit()` counts the last 120 days' ticks and `minutes_last_120_days_for_habit()` sums their minutes.
+- Insights: `habit_with_most_done_last_60_days()` and `habit_with_most_minutes_last_60_days()` pair the top habits of the last 60 days with their counts and minutes, `habit_with_least_minutes_last_14_days()`, `habit_with_least_done_last_14_days()`, `habit_with_least_minutes_last_7_days()` and `habit_with_least_done_last_7_days()` pair the least habits of the last 14 and 7 days, `done_rate_last_120_days()` is the 120-day done rate and `average_done_rate_last_60_days()` averages every habit's 60-day rate.
+- Streaks: `longest_current_streak_days()` reads the longest current streak, `habits_with_best_streak_above_7()` names the habits past a week on their best streak and `habits_with_current_streak_above_14()` names the habits past a fortnight.
+- Month and garden: `average_minutes_per_day_last_7_days()` and `average_minutes_per_day_last_14_days()` average the last 7 and 14 days' minutes per day, `total_minutes_last_60_days()` sums the last 60 days' minutes with `total_done_last_60_days()` and `total_done_last_90_days()` counting their done ticks, and `garden_sprout_count()` and `garden_full_bloom_count()` count the plants at each end of the garden.
+- Notes, schedule and notifications: `notes_last_90_days()` lists the last 90 days' notes with `notes_last_90_days_count()`, `notes_last_120_days()` lists the last 120 days' notes, `count_habits_due_last_week()` counts last week's due habits with `count_habits_due_this_month()` counting the month's, `backup_habit_names()` names a backup's habits and `count_unread_last_30_days()`, `count_read_this_week()` and `count_unread_this_month()` count the month's unread and the week's read notifications.
+
 ## 2026-12-02 — Last 90 days, the least habits and the garden (version 1.23.0)
 
 - One habit, last 90 days: `done_count_last_90_days_for_habit()` counts the last 90 days' ticks.

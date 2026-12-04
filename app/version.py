@@ -1,4 +1,4 @@
 """App identity (pure data, no Flet)."""
 
 APP_NAME = "Habit Garden"
-APP_VERSION = "1.23.0"
+APP_VERSION = "1.24.0"
