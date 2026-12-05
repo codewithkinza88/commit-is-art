@@ -74,7 +74,8 @@ from app.insights import (average_consistency, consistency_message,  # noqa: E40
     habit_with_most_minutes_last_120_days,
     habit_with_most_done_last_365_days,
     habit_with_most_minutes_last_365_days,
-    average_done_rate_last_180_days)
+    average_done_rate_last_180_days,
+    average_done_rate_last_365_days)
 from app.tracker import set_done, log_minutes  # noqa: E402
 
 PASSED = 0
@@ -1244,6 +1245,21 @@ def test_average_done_rate_last_180_days():
           average_done_rate_last_180_days({}, [h1, h2], "2026-11-28") == 0.0)
 
 
+def test_average_done_rate_last_365_days():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    logs = {}
+    for day in ("2026-11-23", "2026-11-24", "2026-11-25",
+                "2026-11-26", "2026-11-27", "2026-11-28"):
+        set_done(logs, h1["id"], day, True)
+    check("six of 365 days for one of two habits is 0.8",
+          average_done_rate_last_365_days(logs, [h1, h2], "2026-11-28") == 0.8)
+    check("no habits means 0.0",
+          average_done_rate_last_365_days(logs, [], "2026-11-28") == 0.0)
+    check("no done ticks means 0.0",
+          average_done_rate_last_365_days({}, [h1, h2], "2026-11-28") == 0.0)
+
+
 if __name__ == "__main__":
     main()
     test_weekly_done_rate()
@@ -1307,4 +1323,5 @@ if __name__ == "__main__":
     test_habit_with_most_done_last_365_days()
     test_habit_with_most_minutes_last_365_days()
     test_average_done_rate_last_180_days()
+    test_average_done_rate_last_365_days()
     print(f"{PASSED} tests passed")
