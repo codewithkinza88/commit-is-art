@@ -511,3 +511,34 @@ def count_habits_due_last_90_days(habits, end_date=None):
                for i in range(90)):
             count += 1
     return count
+
+
+def count_habits_due_next_year(habits, end_date=None):
+    """How many habits are due in the year after end_date (0 when none).
+
+    A habit counts when it is due on any day of the next year; a
+    habit without "days" is due every day, so it always counts.
+    The next-year form of count_habits_due_last_year, for the
+    calendar year after end_date's year.
+    """
+    import calendar as _calendar
+
+    from datetime import date as _date
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    year = end.year + 1
+    count = 0
+    for habit in (habits or []):
+        due = False
+        for month in range(1, 13):
+            days_in_month = _calendar.monthrange(year, month)[1]
+            if any(is_due_today(habit, _date(year, month, day).weekday())
+                   for day in range(1, days_in_month + 1)):
+                due = True
+                break
+        if due:
+            count += 1
+    return count
