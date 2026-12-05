@@ -467,3 +467,25 @@ def count_habits_due_yesterday(habits, end_date=None):
         end = end_date or _date.today()
     yesterday = end - _timedelta(days=1)
     return len(habits_due_on(habits or [], yesterday.weekday()))
+
+
+def count_habits_due_last_30_days(habits, end_date=None):
+    """How many habits are due in the 30 days to end_date (0 when none).
+
+    A habit counts when it is due on any day of the window; a habit
+    without "days" is due every day, so it always counts. The
+    30-day form of count_habits_due_this_week.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    count = 0
+    for habit in (habits or []):
+        if any(is_due_today(habit, (end - _timedelta(days=i)).weekday())
+               for i in range(30)):
+            count += 1
+    return count
