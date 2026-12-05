@@ -518,3 +518,27 @@ def count_unread_last_180_days(notifications, end_date=None):
         elif start <= day <= end_str:
             count += 1
     return count
+
+
+def count_unread_this_year(notifications, year):
+    """Unread notifications dated in a calendar year.
+
+    Notifications carry no date when they were built for today,
+    so an undated one counts only when today falls in the year
+    (it is today's). Dated ones count only inside the year.
+    0 when there are none. The year form of
+    count_unread_this_month.
+    """
+    from datetime import date as _date
+
+    prefix = f"{year:04d}-"
+    today = _date.today()
+    count = 0
+    for note in (notifications or []):
+        day = (note or {}).get("date")
+        if not day:
+            if today.year == year:
+                count += 1
+        elif day.startswith(prefix):
+            count += 1
+    return count
