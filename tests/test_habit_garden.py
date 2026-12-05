@@ -66,7 +66,8 @@ from app.tracker import (  # noqa: E402
     best_day_last_60_days,
     best_day_last_90_days,
     minutes_for_habit_last_60_days,
-    minutes_for_habit_last_90_days)
+    minutes_for_habit_last_90_days,
+    days_done_last_90_days)
 from app.garden import (  # noqa: E402
     counts_text, days_to_next_stage, growth_stage, garden_summary,
     empty_garden_message, next_habit_to_water, plants_by_stage,
@@ -1419,6 +1420,21 @@ def test_minutes_for_habit_last_90_days():
           minutes_for_habit_last_90_days({}, habit, "2026-11-09") == 0)
 
 
+def test_days_done_last_90_days():
+    habit = new_habit("Study", "Study", 0, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    set_done(logs, habit["id"], "2026-09-30", True)
+    set_done(logs, habit["id"], "2026-11-08", True)
+    set_done(logs, habit["id"], "2026-11-09", True)
+    set_done(logs, habit["id"], "2026-08-10", True)
+    check("counts done days in the last 90 days",
+          days_done_last_90_days(logs, habit, "2026-11-09") == 3)
+    check("a day 40 days back counts in 90 days but not in 30",
+          days_done_last_30_days(logs, habit, "2026-11-09") == 2)
+    check("no done days means 0",
+          days_done_last_90_days({}, habit, "2026-11-09") == 0)
+
+
 if __name__ == "__main__":
     test_add_edit_delete_habit()
     test_tick_and_minutes()
@@ -1512,5 +1528,6 @@ if __name__ == "__main__":
     test_best_day_last_90_days()
     test_minutes_for_habit_last_60_days()
     test_minutes_for_habit_last_90_days()
+    test_days_done_last_90_days()
     print(f"{PASSED} tests passed")
 
