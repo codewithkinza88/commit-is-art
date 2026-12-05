@@ -2,6 +2,14 @@
 
 All notable changes to Habit Garden are listed here.
 
+## 2026-12-05 — Last 365 days, the year's best and the longest streaks (version 1.26.0)
+
+- Schedule: `count_habits_due_yesterday()` counts yesterday's due habits, `count_habits_due_last_30_days()` and `count_habits_due_last_90_days()` count the last 30 and 90 days' due habits, `count_habits_due_next_year()` counts next year's, `count_due_this_month()` counts the month's and `count_due_last_week()` counts last week's.
+- Notifications: `count_read_last_90_days()`, `count_read_last_180_days()` and `count_read_last_365_days()` count the read notifications of the last 90, 180 and 365 days, `count_unread_last_180_days()` counts the last 180 days' unread and `count_unread_this_year()` counts the year's unread.
+- Tracker: `best_day_last_60_days()` and `best_day_last_90_days()` find the best days of the last 60 and 90 days, `minutes_for_habit_last_60_days()` and `minutes_for_habit_last_90_days()` sum the habit's minutes and `days_done_last_90_days()` counts the done days.
+- Insights: `habit_with_most_done_last_120_days()`, `habit_with_most_minutes_last_120_days()`, `habit_with_most_done_last_365_days()` and `habit_with_most_minutes_last_365_days()` pair the top habits of the last 120 and 365 days, `average_done_rate_last_180_days()` and `average_done_rate_last_365_days()` average every habit's 180-day and yearly rates, and `habit_with_least_minutes_last_180_days()` and `habit_with_least_done_last_180_days()` pair the least habits of the last 180 days.
+- Streaks, month and notes: `habits_with_best_streak_above_30()` and `habits_with_best_streak_above_60()` name the habits past a month and two months on their best streak, `total_minutes_last_365_days()` and `total_done_last_365_days()` sum the year's minutes and done ticks, and `notes_last_365_days()` lists the year's notes.
+
 ## 2026-12-04 — Last 180 days, last 90 days and the year's done rate (version 1.25.0)
 
 - One habit, last 180 days: `done_count_last_180_days_for_habit()` counts the last 180 days' ticks and `minutes_last_180_days_for_habit()` sums their minutes.
