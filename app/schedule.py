@@ -562,3 +562,12 @@ def count_due_this_month(habits, year, month):
                for day in range(1, days_in_month + 1)):
             count += 1
     return count
+
+
+def count_due_last_week(habits, end_date=None):
+    """How many habits are due last week (0 when none).
+
+    The short count form of count_habits_due_last_week, for the
+    week before end_date's week.
+    """
+    return count_habits_due_last_week(habits, end_date)
