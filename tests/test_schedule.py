@@ -32,7 +32,8 @@ from app.schedule import (count_due_every_day, count_due_on_weekday,
                           count_habits_due_last_week,
                           count_habits_due_this_month,
                           count_habits_due_last_month,
-                          count_habits_due_last_year)
+                          count_habits_due_last_year,
+    count_habits_due_yesterday)
 from app.tracker import set_done  # noqa: E402
 
 PASSED = 0
@@ -541,6 +542,21 @@ def test_count_habits_due_last_year():
           count_habits_due_last_year([], "2026-11-28") == 0)
 
 
+def test_count_habits_due_yesterday():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    h3 = new_habit("Walk", "Health", 0, "🚶", "#BDE0FE", "2026-11-01")
+    h1["days"] = [0]
+    h2["days"] = [6]
+    habits = [h1, h2, h3]
+    check("counts the habits due on Friday",
+          count_habits_due_yesterday(habits, "2026-11-28") == 1)
+    check("Sunday adds the Sunday habit",
+          count_habits_due_yesterday(habits, "2026-11-30") == 2)
+    check("no habits count 0",
+          count_habits_due_yesterday([], "2026-11-28") == 0)
+
+
 if __name__ == "__main__":
     main()
     test_due_this_week()
@@ -575,4 +591,5 @@ if __name__ == "__main__":
     test_count_habits_due_this_month()
     test_count_habits_due_last_month()
     test_count_habits_due_last_year()
+    test_count_habits_due_yesterday()
     print(f"{PASSED} tests passed")

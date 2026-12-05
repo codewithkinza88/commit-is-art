@@ -449,3 +449,21 @@ def count_habits_due_last_year(habits, end_date=None):
         if due:
             count += 1
     return count
+
+
+def count_habits_due_yesterday(habits, end_date=None):
+    """How many habits are due yesterday, from end_date (0 when none).
+
+    The count form of due_today_habit_names for the day before
+    end_date; a habit without "days" is due every day, so it
+    always counts.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    yesterday = end - _timedelta(days=1)
+    return len(habits_due_on(habits or [], yesterday.weekday()))
