@@ -594,3 +594,27 @@ def count_read_yesterday(notifications, end_date=None):
         if (note or {}).get("date") == yesterday:
             count += 1
     return count
+
+
+def count_unread_yesterday(notifications, end_date=None):
+    """Unread notifications dated yesterday (the day before end_date).
+
+    Notifications carry no date when they were built for today,
+    so an undated one is today's and does not count here. Dated
+    ones count only when dated on the day before end_date. 0 when
+    there are none. The yesterday form of count_unread_last_14_days.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    yesterday = (end - _timedelta(days=1)).isoformat()
+    count = 0
+    for note in (notifications or []):
+        day = (note or {}).get("date")
+        if day and day == yesterday:
+            count += 1
+    return count
