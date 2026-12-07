@@ -45,7 +45,8 @@ from app.monthly import (average_minutes_on_logged_days,  # noqa: E402
     total_minutes_last_365_days,
     total_done_last_365_days,
     average_minutes_per_day_last_120_days,
-    average_minutes_per_day_last_365_days)
+    average_minutes_per_day_last_365_days,
+    total_done_last_14_days)
 
 PASSED = 0
 
@@ -707,6 +708,22 @@ def test_average_minutes_per_day_last_365_days():
           == 0.0)
 
 
+def test_total_done_last_14_days():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-08", True)
+    set_done(logs, h1["id"], "2026-11-09", True)
+    set_done(logs, h2["id"], "2026-11-09", True)
+    set_done(logs, h1["id"], "2026-10-20", True)
+    check("counts the done ticks of the 14-day window",
+          total_done_last_14_days(logs, [h1, h2], "2026-11-09") == 3)
+    check("an earlier window end counts fewer ticks",
+          total_done_last_14_days(logs, [h1, h2], "2026-11-08") == 1)
+    check("no done ticks in the window means 0",
+          total_done_last_14_days({}, [h1, h2], "2026-11-09") == 0)
+
+
 if __name__ == "__main__":
     test_monthly_november()
     test_monthly_february_leap_year()
@@ -751,4 +768,5 @@ if __name__ == "__main__":
     test_total_done_last_365_days()
     test_average_minutes_per_day_last_120_days()
     test_average_minutes_per_day_last_365_days()
+    test_total_done_last_14_days()
     print(f"{PASSED} tests passed")

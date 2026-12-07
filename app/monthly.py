@@ -611,3 +611,18 @@ def average_minutes_per_day_last_365_days(logs, habits, end_date=None):
     if not total:
         return 0.0
     return round(total / 365, 1)
+
+
+def total_done_last_14_days(logs, habits, end_date=None):
+    """Done ticks in the 14 days ending on end_date (0 when none).
+
+    Sums done_count_today over the window; the rolling-window
+    form beside total_done_last_30_days.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    return sum(done_count_today(logs, habits,
+                                (end - timedelta(days=i)).isoformat())
+               for i in range(14))
