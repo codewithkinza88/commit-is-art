@@ -542,3 +542,30 @@ def count_unread_this_year(notifications, year):
         elif day.startswith(prefix):
             count += 1
     return count
+
+
+def count_read_today(notifications, end_date=None):
+    """Read notifications dated today (end_date), 0 when none.
+
+    Only notifications carrying a truthy "read" flag count;
+    undated read ones count as in the window (they are today's).
+    Dated ones count only when dated on end_date itself. The
+    today form of count_read_last_30_days.
+    """
+    from datetime import date as _date
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    end_str = end.isoformat()
+    count = 0
+    for note in (notifications or []):
+        if not (note or {}).get("read"):
+            continue
+        day = (note or {}).get("date")
+        if not day:
+            count += 1
+        elif day == end_str:
+            count += 1
+    return count
