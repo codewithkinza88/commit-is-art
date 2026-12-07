@@ -486,3 +486,41 @@ def category_with_most_done_last_30_days(logs, habits, end_date=None):
     if best[1]["done"] == 0:
         return "", 0
     return best[0], best[1]["done"]
+
+
+def category_with_most_minutes_last_30_days(logs, habits, end_date=None):
+    """(category, minutes) for the category with the most minutes
+    in the last 30 days.
+
+    Minutes over the 30 days ending on end_date, counted per
+    category from the habits due each day; ("", 0) when there are
+    no habits or no minutes in the window. Ties break by most
+    done ticks, then category name, mirroring
+    category_with_most_minutes for the rolling window.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    from app.schedule import habits_due_on
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    window = [end - _timedelta(days=i) for i in range(29, -1, -1)]
+    summary = {}
+    for day in window:
+        for habit in habits_due_on(habits or [], day.weekday()):
+            category = habit.get("category") or "Daily Life"
+            entry = summary.setdefault(category, {"done": 0, "minutes": 0})
+            if is_done(logs, habit, day.isoformat()):
+                entry["done"] += 1
+            entry["minutes"] += minutes_for(logs, habit.get("id"),
+                                            day.isoformat())
+    if not summary:
+        return "", 0
+    best = max(summary.items(),
+               key=lambda kv: (kv[1]["minutes"], kv[1]["done"], kv[0]))
+    if best[1]["minutes"] == 0:
+        return "", 0
+    return best[0], best[1]["minutes"]
