@@ -659,3 +659,18 @@ def count_habits_due_last_365_days(habits, end_date=None):
                for i in range(365)):
             count += 1
     return count
+
+
+def count_due_last_month(habits, year, month):
+    """How many habits are due in the month before year/month (0 when none).
+
+    A habit counts when it is due on any day of the previous
+    month; a habit without "days" is due every day, so it always
+    counts. The short count form of count_habits_due_last_month,
+    for the calendar month before the given month.
+    """
+    if month == 1:
+        prev_year, prev_month = year - 1, 12
+    else:
+        prev_year, prev_month = year, month - 1
+    return count_habits_due_this_month(habits, prev_year, prev_month)
