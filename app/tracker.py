@@ -999,3 +999,22 @@ def best_day_last_120_days(logs, habits, end_date=None):
         if minutes > 0 and minutes >= best_minutes:
             best_date, best_minutes = day_str, minutes
     return best_date, best_minutes
+
+
+def best_day_last_180_days(logs, habits, end_date=None):
+    """(date, minutes) with the most minutes in the last 180 days.
+
+    ("", 0) when nothing was logged in the window. The 180-day
+    form of best_day_last_30_days; ties go to the most recent day.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    best_date, best_minutes = "", 0
+    for i in range(179, -1, -1):
+        day_str = (end - timedelta(days=i)).isoformat()
+        minutes = total_minutes_today(logs, habits, day_str)
+        if minutes > 0 and minutes >= best_minutes:
+            best_date, best_minutes = day_str, minutes
+    return best_date, best_minutes
