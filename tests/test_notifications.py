@@ -35,7 +35,8 @@ from app.notifications import (  # noqa: E402
     count_unread_this_year,
     count_read_today,
     count_read_yesterday,
-    count_unread_yesterday)
+    count_unread_yesterday,
+    count_unread_last_120_days)
 from app.tracker import log_minutes, set_done  # noqa: E402
 
 PASSED = 0
@@ -607,6 +608,26 @@ def test_count_unread_yesterday():
           count_unread_yesterday([], "2026-11-28") == 0)
 
 
+def test_count_unread_last_120_days():
+    items = [
+        {"kind": "due", "icon": "💧", "title": "t", "text": "x",
+         "date": "2026-11-23"},
+        {"kind": "due", "icon": "💧", "title": "t", "text": "y",
+         "date": "2026-11-28"},
+        {"kind": "streak", "icon": "🔥", "title": "t", "text": "z",
+         "date": "2026-08-05"},
+        {"kind": "goal", "icon": "🎯", "title": "t", "text": "w",
+         "date": "2026-06-15"},
+        {"kind": "goal", "icon": "🎯", "title": "t", "text": "q"},
+    ]
+    check("counts the unread notes of the last 120 days, undated included",
+          count_unread_last_120_days(items, "2026-11-28") == 4)
+    check("an earlier window end counts fewer notes",
+          count_unread_last_120_days(items, "2026-11-25") == 3)
+    check("no notes means 0",
+          count_unread_last_120_days([], "2026-11-28") == 0)
+
+
 if __name__ == "__main__":
     test_notifications()
     test_count_unread_for_habit()
@@ -628,4 +649,5 @@ if __name__ == "__main__":
     test_count_read_today()
     test_count_read_yesterday()
     test_count_unread_yesterday()
+    test_count_unread_last_120_days()
     print(f"{PASSED} tests passed")
