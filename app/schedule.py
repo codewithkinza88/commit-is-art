@@ -674,3 +674,12 @@ def count_due_last_month(habits, year, month):
     else:
         prev_year, prev_month = year, month - 1
     return count_habits_due_this_month(habits, prev_year, prev_month)
+
+
+def count_due_next_year(habits, end_date=None):
+    """How many habits are due next year (0 when none).
+
+    The short count form of count_habits_due_next_year, for the
+    calendar year after end_date's year.
+    """
+    return count_habits_due_next_year(habits, end_date)
