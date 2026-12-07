@@ -2,6 +2,14 @@
 
 All notable changes to Habit Garden are listed here.
 
+## 2026-12-06 — Last 7 days, last 120 days and the year's best day (version 1.27.0)
+
+- Schedule: `count_habits_due_last_7_days()`, `count_habits_due_last_14_days()`, `count_habits_due_last_180_days()` and `count_habits_due_last_365_days()` count the due habits of the last 7, 14, 180 and 365 days, `count_due_last_month()` counts the previous month's and `count_due_next_year()` counts next year's.
+- Notifications: `count_read_today()` and `count_read_yesterday()` count today's and yesterday's read notifications, `count_unread_yesterday()` counts yesterday's unread and `count_unread_last_120_days()` counts the last 120 days' unread.
+- Tracker: `best_day_last_120_days()`, `best_day_last_180_days()` and `best_day_last_365_days()` find the best days of the last 120, 180 and 365 days, `minutes_for_habit_last_120_days()` and `minutes_for_habit_last_180_days()` sum the habit's minutes and `days_done_last_60_days()` counts the done days.
+- Insights and categories: `habit_with_least_minutes_last_120_days()`, `habit_with_least_done_last_120_days()` and `habit_with_least_minutes_last_365_days()` pair the least habits of the last 120 and 365 days, and `category_with_most_done_last_30_days()` and `category_with_most_minutes_last_30_days()` pair the top categories of the last 30 days.
+- Streaks, month and notes: `habits_with_best_streak_above_90()` and `habits_with_best_streak_above_120()` name the habits past three and four months on their best streak, `habits_with_current_streak_above_60()` names the habits past two months on their current streak, `average_minutes_per_day_last_120_days()` and `average_minutes_per_day_last_365_days()` average the daily minutes and `total_done_last_14_days()` counts the done ticks, and `notes_last_14_days()` lists the fortnight's notes with `notes_count_last_120_days()` counting the last 120 days'.
+
 ## 2026-12-05 — Last 365 days, the year's best and the longest streaks (version 1.26.0)
 
 - Schedule: `count_habits_due_yesterday()` counts yesterday's due habits, `count_habits_due_last_30_days()` and `count_habits_due_last_90_days()` count the last 30 and 90 days' due habits, `count_habits_due_next_year()` counts next year's, `count_due_this_month()` counts the month's and `count_due_last_week()` counts last week's.
