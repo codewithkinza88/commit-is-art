@@ -71,7 +71,8 @@ from app.tracker import (  # noqa: E402
     best_day_last_120_days,
     best_day_last_180_days,
     best_day_last_365_days,
-    minutes_for_habit_last_120_days)
+    minutes_for_habit_last_120_days,
+    minutes_for_habit_last_180_days)
 from app.garden import (  # noqa: E402
     counts_text, days_to_next_stage, growth_stage, garden_summary,
     empty_garden_message, next_habit_to_water, plants_by_stage,
@@ -1510,6 +1511,20 @@ def test_minutes_for_habit_last_120_days():
           minutes_for_habit_last_120_days({}, habit, "2026-11-09") == 0)
 
 
+def test_minutes_for_habit_last_180_days():
+    habit = new_habit("Study", "Study", 0, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    log_minutes(logs, habit["id"], "2026-09-30", 20)
+    log_minutes(logs, habit["id"], "2026-11-09", 30)
+    log_minutes(logs, habit["id"], "2026-06-15", 10)
+    check("sums the minutes of the last 180 days",
+          minutes_for_habit_last_180_days(logs, habit, "2026-11-09") == 60)
+    check("a day 147 days back counts in 180 days but not in 120",
+          minutes_for_habit_last_120_days(logs, habit, "2026-11-09") == 50)
+    check("no minutes means 0",
+          minutes_for_habit_last_180_days({}, habit, "2026-11-09") == 0)
+
+
 if __name__ == "__main__":
     test_add_edit_delete_habit()
     test_tick_and_minutes()
@@ -1608,5 +1623,6 @@ if __name__ == "__main__":
     test_best_day_last_180_days()
     test_best_day_last_365_days()
     test_minutes_for_habit_last_120_days()
+    test_minutes_for_habit_last_180_days()
     print(f"{PASSED} tests passed")
 
