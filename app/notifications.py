@@ -569,3 +569,28 @@ def count_read_today(notifications, end_date=None):
         elif day == end_str:
             count += 1
     return count
+
+
+def count_read_yesterday(notifications, end_date=None):
+    """Read notifications dated yesterday (the day before end_date).
+
+    Only notifications carrying a truthy "read" flag count, and
+    only when dated on the day before end_date; undated ones are
+    today's, so they do not count. 0 when there are none. The
+    yesterday form of count_read_today.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    yesterday = (end - _timedelta(days=1)).isoformat()
+    count = 0
+    for note in (notifications or []):
+        if not (note or {}).get("read"):
+            continue
+        if (note or {}).get("date") == yesterday:
+            count += 1
+    return count

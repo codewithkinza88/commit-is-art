@@ -33,7 +33,8 @@ from app.notifications import (  # noqa: E402
     count_read_last_365_days,
     count_unread_last_180_days,
     count_unread_this_year,
-    count_read_today)
+    count_read_today,
+    count_read_yesterday)
 from app.tracker import log_minutes, set_done  # noqa: E402
 
 PASSED = 0
@@ -568,6 +569,25 @@ def test_count_read_today():
           count_read_today([], "2026-11-28") == 0)
 
 
+def test_count_read_yesterday():
+    items = [
+        {"kind": "due", "icon": "💧", "title": "t", "text": "x",
+         "date": "2026-11-27", "read": True},
+        {"kind": "due", "icon": "💧", "title": "t", "text": "y",
+         "date": "2026-11-28", "read": True},
+        {"kind": "goal", "icon": "🎯", "title": "t", "text": "w",
+         "read": True},
+        {"kind": "due", "icon": "💧", "title": "t", "text": "v",
+         "date": "2026-11-27"},
+    ]
+    check("counts yesterday's read notes only",
+          count_read_yesterday(items, "2026-11-28") == 1)
+    check("an earlier end moves yesterday back too",
+          count_read_yesterday(items, "2026-11-27") == 0)
+    check("no notes means 0",
+          count_read_yesterday([], "2026-11-28") == 0)
+
+
 if __name__ == "__main__":
     test_notifications()
     test_count_unread_for_habit()
@@ -587,4 +607,5 @@ if __name__ == "__main__":
     test_count_unread_last_180_days()
     test_count_unread_this_year()
     test_count_read_today()
+    test_count_read_yesterday()
     print(f"{PASSED} tests passed")
