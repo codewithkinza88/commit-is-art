@@ -1084,3 +1084,22 @@ def days_done_last_60_days(logs, habit, end_date=None):
     return sum(1 for i in range(60)
                if is_done(logs, habit,
                           (end - timedelta(days=i)).isoformat()))
+
+
+def best_day_last_21_days(logs, habits, end_date=None):
+    """(date, minutes) with the most minutes in the last 21 days.
+
+    ("", 0) when nothing was logged in the window. The 21-day
+    form of best_day_last_30_days; ties go to the most recent day.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    best_date, best_minutes = "", 0
+    for i in range(20, -1, -1):
+        day_str = (end - timedelta(days=i)).isoformat()
+        minutes = total_minutes_today(logs, habits, day_str)
+        if minutes > 0 and minutes >= best_minutes:
+            best_date, best_minutes = day_str, minutes
+    return best_date, best_minutes
