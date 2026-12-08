@@ -1686,3 +1686,30 @@ def habit_with_least_minutes_last_365_days(logs, habits, end_date=None):
         if minutes > 0 and (best_minutes == 0 or minutes < best_minutes):
             best_name, best_minutes = habit["name"], minutes
     return best_name, best_minutes
+
+
+def habit_with_most_done_last_21_days(logs, habits, end_date=None):
+    """(name, count) for the habit done most often in the last 21 days.
+
+    Done ticks over the 21 days ending on end_date; ("", 0) when
+    there are no habits (or nothing was done in the window).
+    First habit wins a tie (creation order), mirroring
+    habit_with_most_done_last_90_days for the shorter window.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    habits = list(habits or [])
+    if not habits:
+        return "", 0
+    window = [(end - _timedelta(days=i)).isoformat() for i in range(21)]
+    best_name, best_count = "", 0
+    for habit in habits:
+        count = sum(1 for day in window if is_done(logs, habit, day))
+        if count > best_count:
+            best_name, best_count = habit["name"], count
+    return best_name, best_count
