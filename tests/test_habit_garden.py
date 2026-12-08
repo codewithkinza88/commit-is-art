@@ -74,7 +74,8 @@ from app.tracker import (  # noqa: E402
     minutes_for_habit_last_120_days,
     minutes_for_habit_last_180_days,
     days_done_last_60_days,
-    best_day_last_21_days)
+    best_day_last_21_days,
+    best_day_last_45_days)
 from app.garden import (  # noqa: E402
     counts_text, days_to_next_stage, growth_stage, garden_summary,
     empty_garden_message, next_habit_to_water, plants_by_stage,
@@ -1561,6 +1562,25 @@ def test_best_day_last_21_days():
           best_day_last_21_days({}, [h1], "2026-11-09") == ("", 0))
 
 
+def test_best_day_last_45_days():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    log_minutes(logs, h1["id"], "2026-11-09", 30)
+    log_minutes(logs, h1["id"], "2026-10-01", 40)
+    log_minutes(logs, h1["id"], "2026-09-01", 50)
+    check("the best day in the last 45 days is found",
+          best_day_last_45_days(logs, [h1], "2026-11-09")
+          == ("2026-10-01", 40))
+    logs2 = {}
+    log_minutes(logs2, h1["id"], "2026-11-08", 25)
+    log_minutes(logs2, h1["id"], "2026-11-09", 25)
+    check("a tie goes to the most recent day",
+          best_day_last_45_days(logs2, [h1], "2026-11-09")
+          == ("2026-11-09", 25))
+    check("nothing logged means an empty best day",
+          best_day_last_45_days({}, [h1], "2026-11-09") == ("", 0))
+
+
 if __name__ == "__main__":
     test_add_edit_delete_habit()
     test_tick_and_minutes()
@@ -1662,5 +1682,6 @@ if __name__ == "__main__":
     test_minutes_for_habit_last_180_days()
     test_days_done_last_60_days()
     test_best_day_last_21_days()
+    test_best_day_last_45_days()
     print(f"{PASSED} tests passed")
 
