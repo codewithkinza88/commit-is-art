@@ -1138,3 +1138,19 @@ def minutes_for_habit_last_45_days(logs, habit, end_date=None):
     return sum(minutes_for(logs, habit.get("id"),
                            (end - timedelta(days=i)).isoformat())
                for i in range(45))
+
+
+def minutes_for_habit_last_365_days(logs, habit, end_date=None):
+    """Minutes logged for one habit over the last 365 days.
+
+    Sums minutes_for over the 365 days ending on end_date; 0 when
+    the habit logged nothing in the window. The 365-day form of
+    minutes_for_habit_last_30_days.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    return sum(minutes_for(logs, habit.get("id"),
+                           (end - timedelta(days=i)).isoformat())
+               for i in range(365))
