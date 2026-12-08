@@ -801,3 +801,12 @@ def count_due_this_year(habits, end_date=None):
         if due:
             count += 1
     return count
+
+
+def count_due_last_year(habits, end_date=None):
+    """How many habits are due last year (0 when none).
+
+    The short count form of count_habits_due_last_year, for the
+    calendar year before end_date's year.
+    """
+    return count_habits_due_last_year(habits, end_date)
