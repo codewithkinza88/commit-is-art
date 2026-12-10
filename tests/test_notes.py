@@ -48,7 +48,8 @@ from app.notes import (MAX_NOTE_LEN, add_note, count_notes,  # noqa: E402
     notes_last_365_days,
     notes_last_14_days,
     notes_count_last_120_days,
-    notes_count_last_180_days)
+    notes_count_last_180_days,
+    notes_count_last_60_days)
 
 PASSED = 0
 
@@ -901,6 +902,21 @@ def test_notes_count_last_180_days():
           notes_count_last_180_days({}, "2026-11-09") == 0)
 
 
+def test_notes_count_last_60_days():
+    notes = {}
+    add_note(notes, "h1", "2026-11-03", "Read chapter 3")
+    add_note(notes, "h1", "2026-11-08", "Finished chapter 4")
+    add_note(notes, "h2", "2026-11-09", "Watered the plants")
+    add_note(notes, "h1", "2026-09-15", "Autumn note")
+    add_note(notes, "h1", "2026-09-01", "Too old note")
+    check("counts the notes of the last 60 days",
+          notes_count_last_60_days(notes, "2026-11-09") == 4)
+    check("an earlier window end counts fewer notes",
+          notes_count_last_60_days(notes, "2026-11-05") == 2)
+    check("no notes in the window means 0",
+          notes_count_last_60_days({}, "2026-11-09") == 0)
+
+
 if __name__ == "__main__":
     main()
     test_latest_note()
@@ -954,4 +970,5 @@ if __name__ == "__main__":
     test_notes_last_14_days()
     test_notes_count_last_120_days()
     test_notes_count_last_180_days()
+    test_notes_count_last_60_days()
     print(f"{PASSED} tests passed")
