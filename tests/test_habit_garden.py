@@ -79,7 +79,13 @@ from app.tracker import (  # noqa: E402
     minutes_for_habit_last_45_days,
     minutes_for_habit_last_365_days,
     days_done_last_120_days,
-    days_done_last_45_days)
+    days_done_last_45_days,
+    best_day_last_75_days,
+    best_day_last_14_days,
+    minutes_for_habit_last_75_days,
+    minutes_for_habit_last_240_days,
+    days_done_last_75_days,
+    days_done_last_180_days)
 from app.garden import (  # noqa: E402
     counts_text, days_to_next_stage, growth_stage, garden_summary,
     empty_garden_message, next_habit_to_water, plants_by_stage,
@@ -1643,6 +1649,102 @@ def test_days_done_last_45_days():
           days_done_last_45_days({}, habit, "2026-11-09") == 0)
 
 
+def test_best_day_last_75_days():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    log_minutes(logs, h1["id"], "2026-11-09", 30)
+    log_minutes(logs, h1["id"], "2026-09-15", 40)
+    log_minutes(logs, h1["id"], "2026-08-01", 50)
+    check("the best day in the last 75 days is found",
+          best_day_last_75_days(logs, [h1], "2026-11-09")
+          == ("2026-09-15", 40))
+    logs2 = {}
+    log_minutes(logs2, h1["id"], "2026-11-08", 25)
+    log_minutes(logs2, h1["id"], "2026-11-09", 25)
+    check("a tie goes to the most recent day",
+          best_day_last_75_days(logs2, [h1], "2026-11-09")
+          == ("2026-11-09", 25))
+    check("nothing logged means an empty best day",
+          best_day_last_75_days({}, [h1], "2026-11-09") == ("", 0))
+
+
+def test_best_day_last_14_days():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    log_minutes(logs, h1["id"], "2026-11-09", 30)
+    log_minutes(logs, h1["id"], "2026-11-01", 40)
+    log_minutes(logs, h1["id"], "2026-10-20", 50)
+    check("the best day in the last 14 days is found",
+          best_day_last_14_days(logs, [h1], "2026-11-09")
+          == ("2026-11-01", 40))
+    logs2 = {}
+    log_minutes(logs2, h1["id"], "2026-11-08", 25)
+    log_minutes(logs2, h1["id"], "2026-11-09", 25)
+    check("a tie goes to the most recent day",
+          best_day_last_14_days(logs2, [h1], "2026-11-09")
+          == ("2026-11-09", 25))
+    check("nothing logged means an empty best day",
+          best_day_last_14_days({}, [h1], "2026-11-09") == ("", 0))
+
+
+def test_minutes_for_habit_last_75_days():
+    habit = new_habit("Study", "Study", 0, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    log_minutes(logs, habit["id"], "2026-09-30", 20)
+    log_minutes(logs, habit["id"], "2026-11-09", 30)
+    log_minutes(logs, habit["id"], "2026-08-15", 10)
+    check("sums the minutes of the last 75 days",
+          minutes_for_habit_last_75_days(logs, habit, "2026-11-09") == 50)
+    check("a day 40 days back counts in 75 days but not in 30",
+          minutes_for_habit_last_30_days(logs, habit, "2026-11-09") == 30)
+    check("no minutes means 0",
+          minutes_for_habit_last_75_days({}, habit, "2026-11-09") == 0)
+
+
+def test_minutes_for_habit_last_240_days():
+    habit = new_habit("Study", "Study", 0, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    log_minutes(logs, habit["id"], "2026-09-30", 20)
+    log_minutes(logs, habit["id"], "2026-11-09", 30)
+    log_minutes(logs, habit["id"], "2026-04-15", 10)
+    check("sums the minutes of the last 240 days",
+          minutes_for_habit_last_240_days(logs, habit, "2026-11-09") == 60)
+    check("a day last April counts in 240 days but not in 120",
+          minutes_for_habit_last_120_days(logs, habit, "2026-11-09") == 50)
+    check("no minutes means 0",
+          minutes_for_habit_last_240_days({}, habit, "2026-11-09") == 0)
+
+
+def test_days_done_last_75_days():
+    habit = new_habit("Study", "Study", 0, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    set_done(logs, habit["id"], "2026-09-30", True)
+    set_done(logs, habit["id"], "2026-11-08", True)
+    set_done(logs, habit["id"], "2026-11-09", True)
+    set_done(logs, habit["id"], "2026-08-20", True)
+    check("counts done days in the last 75 days",
+          days_done_last_75_days(logs, habit, "2026-11-09") == 3)
+    check("a day 40 days back counts in 75 days but not in 30",
+          days_done_last_30_days(logs, habit, "2026-11-09") == 2)
+    check("no done days means 0",
+          days_done_last_75_days({}, habit, "2026-11-09") == 0)
+
+
+def test_days_done_last_180_days():
+    habit = new_habit("Study", "Study", 0, "📚", "#A5D8FF", "2026-11-01")
+    logs = {}
+    set_done(logs, habit["id"], "2026-09-30", True)
+    set_done(logs, habit["id"], "2026-11-08", True)
+    set_done(logs, habit["id"], "2026-11-09", True)
+    set_done(logs, habit["id"], "2026-06-15", True)
+    check("counts done days in the last 180 days",
+          days_done_last_180_days(logs, habit, "2026-11-09") == 4)
+    check("a day in June counts in 180 days but not in 90",
+          days_done_last_90_days(logs, habit, "2026-11-09") == 3)
+    check("no done days means 0",
+          days_done_last_180_days({}, habit, "2026-11-09") == 0)
+
+
 if __name__ == "__main__":
     test_add_edit_delete_habit()
     test_tick_and_minutes()
@@ -1749,5 +1851,11 @@ if __name__ == "__main__":
     test_minutes_for_habit_last_365_days()
     test_days_done_last_120_days()
     test_days_done_last_45_days()
+    test_best_day_last_75_days()
+    test_best_day_last_14_days()
+    test_minutes_for_habit_last_75_days()
+    test_minutes_for_habit_last_240_days()
+    test_days_done_last_75_days()
+    test_days_done_last_180_days()
     print(f"{PASSED} tests passed")
 
