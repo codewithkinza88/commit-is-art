@@ -2,6 +2,14 @@
 
 All notable changes to Habit Garden are listed here.
 
+## 2026-12-09 — Last 75 days, last 60 days and the year's unread (version 1.29.0)
+
+- Schedule: `count_habits_due_last_240_days()`, `count_habits_due_last_60_days()` and `count_habits_due_last_120_days()` count the due habits of the last 240, 60 and 120 days, `count_due_last_21_days()` counts the last 21 days' and `count_due_last_45_days()` counts the last 45 days'.
+- Notifications: `count_read_last_75_days()` and `count_read_last_120_days()` count the read notifications of the last 75 and 120 days, `count_unread_last_60_days()`, `count_unread_last_90_days()` and `count_unread_last_365_days()` count the last 60, 90 and 365 days' unread.
+- Tracker: `best_day_last_75_days()` and `best_day_last_14_days()` find the best days of the last 75 and 14 days, `minutes_for_habit_last_75_days()` and `minutes_for_habit_last_240_days()` sum the habit's minutes and `days_done_last_75_days()` and `days_done_last_180_days()` count the done days.
+- Insights: `habit_with_most_done_last_75_days()` and `habit_with_most_minutes_last_75_days()` pair the top habits of the last 75 days, `habit_with_least_minutes_last_75_days()` and `habit_with_least_done_last_75_days()` pair the least habits of the last 75 days, and `done_rate_last_75_days()` and `average_done_rate_last_75_days()` are the 75-day done rates.
+- Categories, streaks, month and notes: `category_with_most_done_last_90_days()` and `category_with_most_minutes_last_90_days()` pair the top categories of the last 90 days with `category_with_lowest_minutes_last_30_days()` naming the lowest of the last 30, `habits_with_best_streak_above_45()` names the habits past 45 days on their best streak with `habits_with_current_streak_above_21()` naming the habits past 21 days on their current streak, and `total_done_last_45_days()` counts the done ticks with `notes_count_last_60_days()` counting the last 60 days' notes.
+
 ## 2026-12-08 — Last 21 days, last 45 days and the year's due habits (version 1.28.0)
 
 - Schedule: `count_habits_due_last_21_days()`, `count_habits_due_last_45_days()`, `count_habits_due_last_75_days()` and `count_habits_due_last_150_days()` count the due habits of the last 21, 45, 75 and 150 days, `count_due_this_year()` counts this year's and `count_due_last_year()` counts last year's.
