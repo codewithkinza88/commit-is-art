@@ -762,3 +762,147 @@ def count_unread_last_45_days(notifications, end_date=None):
         elif start <= day <= end_str:
             count += 1
     return count
+
+
+def count_read_last_75_days(notifications, end_date=None):
+    """Read notifications dated in the last 75 days.
+
+    Only notifications carrying a truthy "read" flag count;
+    undated read ones count as in the window (they are today's).
+    Dated ones count only inside the 75 days ending on end_date.
+    0 when there are none. The 75-day read form of
+    count_read_this_week.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    start = (end - _timedelta(days=74)).isoformat()
+    end_str = end.isoformat()
+    count = 0
+    for note in (notifications or []):
+        if not (note or {}).get("read"):
+            continue
+        day = (note or {}).get("date")
+        if not day:
+            count += 1
+        elif start <= day <= end_str:
+            count += 1
+    return count
+
+
+def count_read_last_120_days(notifications, end_date=None):
+    """Read notifications dated in the last 120 days.
+
+    Only notifications carrying a truthy "read" flag count;
+    undated read ones count as in the window (they are today's).
+    Dated ones count only inside the 120 days ending on end_date.
+    0 when there are none. The 120-day read form of
+    count_read_this_week.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    start = (end - _timedelta(days=119)).isoformat()
+    end_str = end.isoformat()
+    count = 0
+    for note in (notifications or []):
+        if not (note or {}).get("read"):
+            continue
+        day = (note or {}).get("date")
+        if not day:
+            count += 1
+        elif start <= day <= end_str:
+            count += 1
+    return count
+
+
+def count_unread_last_60_days(notifications, end_date=None):
+    """Unread notifications dated in the last 60 days.
+
+    Notifications carry no date when they were built for today,
+    so an undated one counts as in the window (it is today's).
+    Dated ones count only inside the 60 days ending on end_date.
+    0 when there are none. The 60-day form of
+    count_unread_last_30_days.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    start = (end - _timedelta(days=59)).isoformat()
+    end_str = end.isoformat()
+    count = 0
+    for note in (notifications or []):
+        day = (note or {}).get("date")
+        if not day:
+            count += 1
+        elif start <= day <= end_str:
+            count += 1
+    return count
+
+
+def count_unread_last_90_days(notifications, end_date=None):
+    """Unread notifications dated in the last 90 days.
+
+    Notifications carry no date when they were built for today,
+    so an undated one counts as in the window (it is today's).
+    Dated ones count only inside the 90 days ending on end_date.
+    0 when there are none. The 90-day form of
+    count_unread_last_30_days.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    start = (end - _timedelta(days=89)).isoformat()
+    end_str = end.isoformat()
+    count = 0
+    for note in (notifications or []):
+        day = (note or {}).get("date")
+        if not day:
+            count += 1
+        elif start <= day <= end_str:
+            count += 1
+    return count
+
+
+def count_unread_last_365_days(notifications, end_date=None):
+    """Unread notifications dated in the last 365 days.
+
+    Notifications carry no date when they were built for today,
+    so an undated one counts as in the window (it is today's).
+    Dated ones count only inside the 365 days ending on end_date.
+    0 when there are none. The 365-day form of
+    count_unread_last_30_days.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    start = (end - _timedelta(days=364)).isoformat()
+    end_str = end.isoformat()
+    count = 0
+    for note in (notifications or []):
+        day = (note or {}).get("date")
+        if not day:
+            count += 1
+        elif start <= day <= end_str:
+            count += 1
+    return count
