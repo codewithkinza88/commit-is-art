@@ -1854,3 +1854,170 @@ def average_done_rate_last_21_days(logs, habits, end_date=None):
     rates = [done_rate_for_habit(logs, habit, date_strs)
              for habit in habits]
     return round(100 * sum(rates) / len(rates), 1)
+
+
+def habit_with_least_done_last_75_days(logs, habits, end_date=None):
+    """(name, count) for the habit done least often in 75 days.
+
+    Done ticks over the 75 days ending on end_date; ("", 0) when
+    there are no habits (or nothing was done in the window).
+    Only habits with a count above 0 count, so a habit with no
+    done ticks in the window is never the "least". First habit
+    wins a tie (creation order), mirroring
+    habit_with_least_done_last_14_days for the longer window.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    habits = list(habits or [])
+    if not habits:
+        return "", 0
+    window = [(end - _timedelta(days=i)).isoformat() for i in range(75)]
+    best_name, best_count = "", 0
+    for habit in habits:
+        count = sum(1 for day in window if is_done(logs, habit, day))
+        if count > 0 and (best_count == 0 or count < best_count):
+            best_name, best_count = habit["name"], count
+    return best_name, best_count
+
+
+def habit_with_least_minutes_last_75_days(logs, habits, end_date=None):
+    """(name, minutes) for the habit with the least minutes in 75 days.
+
+    Minutes over the 75 days ending on end_date via minutes_for;
+    ("", 0) when there are no habits (or nothing was logged in
+    the window). Only habits with minutes above 0 count, so a
+    habit with no minutes in the window is never the "least".
+    First habit wins a tie (creation order), mirroring
+    habit_with_least_minutes_last_14_days for the longer window.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    habits = list(habits or [])
+    if not habits:
+        return "", 0
+    window = [(end - _timedelta(days=i)).isoformat() for i in range(75)]
+    best_name, best_minutes = "", 0
+    for habit in habits:
+        minutes = sum(minutes_for(logs, habit.get("id"), day)
+                      for day in window)
+        if minutes > 0 and (best_minutes == 0 or minutes < best_minutes):
+            best_name, best_minutes = habit["name"], minutes
+    return best_name, best_minutes
+
+
+def habit_with_most_done_last_75_days(logs, habits, end_date=None):
+    """(name, count) for the habit done most often in the last 75 days.
+
+    Done ticks over the 75 days ending on end_date; ("", 0) when
+    there are no habits (or nothing was done in the window).
+    First habit wins a tie (creation order), mirroring
+    habit_with_most_done_last_60_days for the longer window.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    habits = list(habits or [])
+    if not habits:
+        return "", 0
+    window = [(end - _timedelta(days=i)).isoformat() for i in range(75)]
+    best_name, best_count = "", 0
+    for habit in habits:
+        count = sum(1 for day in window if is_done(logs, habit, day))
+        if count > best_count:
+            best_name, best_count = habit["name"], count
+    return best_name, best_count
+
+
+def habit_with_most_minutes_last_75_days(logs, habits, end_date=None):
+    """(name, minutes) for the habit with the most minutes in 75 days.
+
+    Minutes over the 75 days ending on end_date via minutes_for;
+    ("", 0) when there are no habits (or nothing was logged in
+    the window). First habit wins a tie (creation order),
+    mirroring habit_with_most_minutes_last_60_days for the longer window.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    habits = list(habits or [])
+    if not habits:
+        return "", 0
+    window = [(end - _timedelta(days=i)).isoformat() for i in range(75)]
+    best_name, best_minutes = "", 0
+    for habit in habits:
+        minutes = sum(minutes_for(logs, habit.get("id"), day)
+                      for day in window)
+        if minutes > best_minutes:
+            best_name, best_minutes = habit["name"], minutes
+    return best_name, best_minutes
+
+
+def done_rate_last_75_days(logs, habits, end_date=None):
+    """Done ticks / due ticks over the last 75 days, as a percent.
+
+    Due ticks count each habit due on each day of the window
+    (via habits_due_on); 0.0 when nothing was due in the window.
+    The 75-day form of done_rate_last_120_days.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    from app.schedule import habits_due_on
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    due = 0
+    done = 0
+    for i in range(75):
+        day = end - _timedelta(days=i)
+        for habit in habits_due_on(habits or [], day.weekday()):
+            due += 1
+            if is_done(logs, habit, day.isoformat()):
+                done += 1
+    if not due:
+        return 0.0
+    return round(100 * done / due, 1)
+
+
+def average_done_rate_last_75_days(logs, habits, end_date=None):
+    """Mean done rate across all habits over the last 75 days.
+
+    Each habit's rate is its done days / 75 (via
+    done_rate_for_habit), averaged and shown as a percent;
+    0.0 when there are no habits. The 75-day form of
+    average_done_rate_last_60_days.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    habits = list(habits or [])
+    if not habits:
+        return 0.0
+    date_strs = [(end - _timedelta(days=i)).isoformat() for i in range(75)]
+    rates = [done_rate_for_habit(logs, habit, date_strs)
+             for habit in habits]
+    return round(100 * sum(rates) / len(rates), 1)
