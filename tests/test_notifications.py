@@ -45,7 +45,12 @@ from app.notifications import (  # noqa: E402
     count_read_last_120_days,
     count_unread_last_60_days,
     count_unread_last_90_days,
-    count_unread_last_365_days)
+    count_unread_last_365_days,
+    count_read_last_240_days,
+    count_read_last_7_days,
+    count_read_last_14_days,
+    count_unread_last_75_days,
+    count_unread_last_240_days)
 from app.tracker import log_minutes, set_done  # noqa: E402
 
 PASSED = 0
@@ -803,6 +808,99 @@ def test_count_unread_last_365_days():
           count_unread_last_365_days([], "2026-11-28") == 0)
 
 
+def test_count_read_last_240_days():
+    items = [
+        {"kind": "due", "icon": "💧", "title": "t", "text": "x",
+         "date": "2026-11-28", "read": True},
+        {"kind": "due", "icon": "💧", "title": "t", "text": "y",
+         "date": "2026-11-27", "read": True},
+        {"kind": "goal", "icon": "🎯", "title": "t", "text": "w",
+         "read": True},
+        {"kind": "due", "icon": "💧", "title": "t", "text": "v",
+         "date": "2026-11-28"},
+    ]
+    check("counts the read notes of the last 240 days, undated included",
+          count_read_last_240_days(items, "2026-11-28") == 3)
+    check("an earlier window end counts only the undated note",
+          count_read_last_240_days(items, "2026-11-10") == 1)
+    check("no notes means 0",
+          count_read_last_240_days([], "2026-11-28") == 0)
+
+
+def test_count_read_last_7_days():
+    items = [
+        {"kind": "due", "icon": "💧", "title": "t", "text": "x",
+         "date": "2026-11-28", "read": True},
+        {"kind": "due", "icon": "💧", "title": "t", "text": "y",
+         "date": "2026-11-27", "read": True},
+        {"kind": "goal", "icon": "🎯", "title": "t", "text": "w",
+         "read": True},
+        {"kind": "due", "icon": "💧", "title": "t", "text": "v",
+         "date": "2026-11-28"},
+    ]
+    check("counts the read notes of the last 7 days, undated included",
+          count_read_last_7_days(items, "2026-11-28") == 3)
+    check("an earlier window end counts only the undated note",
+          count_read_last_7_days(items, "2026-11-10") == 1)
+    check("no notes means 0",
+          count_read_last_7_days([], "2026-11-28") == 0)
+
+
+def test_count_read_last_14_days():
+    items = [
+        {"kind": "due", "icon": "💧", "title": "t", "text": "x",
+         "date": "2026-11-28", "read": True},
+        {"kind": "due", "icon": "💧", "title": "t", "text": "y",
+         "date": "2026-11-27", "read": True},
+        {"kind": "goal", "icon": "🎯", "title": "t", "text": "w",
+         "read": True},
+        {"kind": "due", "icon": "💧", "title": "t", "text": "v",
+         "date": "2026-11-28"},
+    ]
+    check("counts the read notes of the last 14 days, undated included",
+          count_read_last_14_days(items, "2026-11-28") == 3)
+    check("an earlier window end counts only the undated note",
+          count_read_last_14_days(items, "2026-11-10") == 1)
+    check("no notes means 0",
+          count_read_last_14_days([], "2026-11-28") == 0)
+
+
+def test_count_unread_last_75_days():
+    items = [
+        {"kind": "due", "icon": "💧", "title": "t", "text": "x",
+         "date": "2026-11-23"},
+        {"kind": "due", "icon": "💧", "title": "t", "text": "y",
+         "date": "2026-11-28"},
+        {"kind": "streak", "icon": "🔥", "title": "t", "text": "z",
+         "date": "2026-09-01"},
+        {"kind": "goal", "icon": "🎯", "title": "t", "text": "w"},
+    ]
+    check("counts the unread notes of the last 75 days, undated included",
+          count_unread_last_75_days(items, "2026-11-28") == 3)
+    check("an earlier window end counts fewer notes",
+          count_unread_last_75_days(items, "2026-11-25") == 2)
+    check("no notes means 0",
+          count_unread_last_75_days([], "2026-11-28") == 0)
+
+
+def test_count_unread_last_240_days():
+    items = [
+        {"kind": "due", "icon": "💧", "title": "t", "text": "x",
+         "date": "2026-11-23"},
+        {"kind": "due", "icon": "💧", "title": "t", "text": "y",
+         "date": "2026-11-28"},
+        {"kind": "streak", "icon": "🔥", "title": "t", "text": "z",
+         "date": "2026-04-15"},
+        {"kind": "goal", "icon": "🎯", "title": "t", "text": "w"},
+    ]
+    check("counts the unread notes of the last 240 days, undated included",
+          count_unread_last_240_days(items, "2026-11-28") == 4)
+    check("an earlier window end counts fewer notes",
+          count_unread_last_240_days(items, "2026-11-05") == 2)
+    check("no notes means 0",
+          count_unread_last_240_days([], "2026-11-28") == 0)
+
+
 if __name__ == "__main__":
     test_notifications()
     test_count_unread_for_habit()
@@ -834,4 +932,9 @@ if __name__ == "__main__":
     test_count_unread_last_60_days()
     test_count_unread_last_90_days()
     test_count_unread_last_365_days()
+    test_count_read_last_240_days()
+    test_count_read_last_7_days()
+    test_count_read_last_14_days()
+    test_count_unread_last_75_days()
+    test_count_unread_last_240_days()
     print(f"{PASSED} tests passed")
