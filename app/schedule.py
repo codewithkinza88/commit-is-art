@@ -894,3 +894,61 @@ def count_due_last_45_days(habits, end_date=None):
     ending on end_date.
     """
     return count_habits_due_last_45_days(habits, end_date)
+
+
+def count_habits_due_last_300_days(habits, end_date=None):
+    """How many habits are due in the 300 days to end_date (0 when none).
+
+    A habit counts when it is due on any day of the window; a habit
+    without "days" is due every day, so it always counts. The
+    300-day form of count_habits_due_last_30_days.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    count = 0
+    for habit in (habits or []):
+        if any(is_due_today(habit, (end - _timedelta(days=i)).weekday())
+               for i in range(300)):
+            count += 1
+    return count
+
+
+def count_due_last_7_days(habits, end_date=None):
+    """How many habits are due in the last 7 days (0 when none).
+
+    The short count form of count_habits_due_last_7_days, for the 7 days
+    ending on end_date.
+    """
+    return count_habits_due_last_7_days(habits, end_date)
+
+
+def count_due_last_14_days(habits, end_date=None):
+    """How many habits are due in the last 14 days (0 when none).
+
+    The short count form of count_habits_due_last_14_days, for the 14 days
+    ending on end_date.
+    """
+    return count_habits_due_last_14_days(habits, end_date)
+
+
+def count_due_last_30_days(habits, end_date=None):
+    """How many habits are due in the last 30 days (0 when none).
+
+    The short count form of count_habits_due_last_30_days, for the 30 days
+    ending on end_date.
+    """
+    return count_habits_due_last_30_days(habits, end_date)
+
+
+def count_due_last_90_days(habits, end_date=None):
+    """How many habits are due in the last 90 days (0 when none).
+
+    The short count form of count_habits_due_last_90_days, for the 90 days
+    ending on end_date.
+    """
+    return count_habits_due_last_90_days(habits, end_date)
