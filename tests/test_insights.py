@@ -92,7 +92,13 @@ from app.insights import (average_consistency, consistency_message,  # noqa: E40
     habit_with_most_done_last_75_days,
     habit_with_most_minutes_last_75_days,
     done_rate_last_75_days,
-    average_done_rate_last_75_days)
+    average_done_rate_last_75_days,
+    habit_with_least_done_last_240_days,
+    habit_with_most_done_last_45_days,
+    habit_with_most_minutes_last_45_days,
+    habit_with_least_minutes_last_240_days,
+    done_rate_last_45_days,
+    average_done_rate_last_150_days)
 from app.tracker import set_done, log_minutes  # noqa: E402
 
 PASSED = 0
@@ -1612,6 +1618,118 @@ def test_average_done_rate_last_75_days():
           average_done_rate_last_75_days({}, [h1, h2], "2026-11-28") == 0.0)
 
 
+def test_habit_with_least_done_last_240_days():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    h3 = new_habit("Walk", "Health", 0, "🚶", "#BDE0FE", "2026-11-01")
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-23", True)
+    set_done(logs, h1["id"], "2026-11-24", True)
+    set_done(logs, h1["id"], "2026-11-25", True)
+    set_done(logs, h2["id"], "2026-11-25", True)
+    set_done(logs, h2["id"], "2026-09-01", True)
+    check("pairs the window's least-done habit with its count",
+          habit_with_least_done_last_240_days(logs, [h1, h2, h3], "2026-11-28")
+          == ("Read", 2))
+    check("no habits means an empty pair",
+          habit_with_least_done_last_240_days(logs, [], "2026-11-28")
+          == ("", 0))
+    check("nothing done in the window means an empty pair",
+          habit_with_least_done_last_240_days({}, [h1, h2], "2026-11-28")
+          == ("", 0))
+
+
+def test_habit_with_most_done_last_45_days():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    h3 = new_habit("Walk", "Health", 0, "🚶", "#BDE0FE", "2026-11-01")
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-25", True)
+    set_done(logs, h1["id"], "2026-11-26", True)
+    set_done(logs, h1["id"], "2026-11-27", True)
+    set_done(logs, h2["id"], "2026-11-26", True)
+    set_done(logs, h2["id"], "2026-09-01", True)
+    check("pairs the window's most-done habit with its count",
+          habit_with_most_done_last_45_days(logs, [h1, h2, h3], "2026-11-28")
+          == ("Study", 3))
+    check("no habits means an empty pair",
+          habit_with_most_done_last_45_days(logs, [], "2026-11-28")
+          == ("", 0))
+    check("nothing done in the window means an empty pair",
+          habit_with_most_done_last_45_days({}, [h1, h2], "2026-11-28")
+          == ("", 0))
+
+
+def test_habit_with_most_minutes_last_45_days():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    h3 = new_habit("Walk", "Health", 0, "🚶", "#BDE0FE", "2026-11-01")
+    logs = {}
+    log_minutes(logs, h1["id"], "2026-11-25", 30)
+    log_minutes(logs, h1["id"], "2026-11-26", 20)
+    log_minutes(logs, h2["id"], "2026-11-26", 10)
+    log_minutes(logs, h2["id"], "2026-09-01", 5)
+    check("pairs the window's most-minutes habit with its minutes",
+          habit_with_most_minutes_last_45_days(logs, [h1, h2, h3], "2026-11-28")
+          == ("Study", 50))
+    check("no habits means an empty pair",
+          habit_with_most_minutes_last_45_days(logs, [], "2026-11-28")
+          == ("", 0))
+    check("nothing logged in the window means an empty pair",
+          habit_with_most_minutes_last_45_days({}, [h1, h2], "2026-11-28")
+          == ("", 0))
+
+
+def test_habit_with_least_minutes_last_240_days():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    h3 = new_habit("Walk", "Health", 0, "🚶", "#BDE0FE", "2026-11-01")
+    logs = {}
+    log_minutes(logs, h1["id"], "2026-11-25", 30)
+    log_minutes(logs, h1["id"], "2026-11-26", 20)
+    log_minutes(logs, h2["id"], "2026-11-26", 10)
+    log_minutes(logs, h2["id"], "2026-09-01", 5)
+    check("pairs the window's least-minutes habit with its minutes",
+          habit_with_least_minutes_last_240_days(logs, [h1, h2, h3], "2026-11-28")
+          == ("Read", 15))
+    check("no habits means an empty pair",
+          habit_with_least_minutes_last_240_days(logs, [], "2026-11-28")
+          == ("", 0))
+    check("nothing logged in the window means an empty pair",
+          habit_with_least_minutes_last_240_days({}, [h1, h2], "2026-11-28")
+          == ("", 0))
+
+
+def test_done_rate_last_45_days():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-27", True)
+    set_done(logs, h1["id"], "2026-11-28", True)
+    set_done(logs, h2["id"], "2026-11-28", True)
+    check("three of 90 due ticks is 3.3 percent",
+          done_rate_last_45_days(logs, [h1, h2], "2026-11-28") == 3.3)
+    check("no habits means 0.0",
+          done_rate_last_45_days(logs, [], "2026-11-28") == 0.0)
+    check("no done ticks means 0.0",
+          done_rate_last_45_days({}, [h1, h2], "2026-11-28") == 0.0)
+
+
+def test_average_done_rate_last_150_days():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-27", True)
+    set_done(logs, h1["id"], "2026-11-28", True)
+    set_done(logs, h2["id"], "2026-11-28", True)
+    check("the mean of two habits over 150 days is 1.0 percent",
+          average_done_rate_last_150_days(logs, [h1, h2], "2026-11-28") == 1.0)
+    check("no habits means 0.0",
+          average_done_rate_last_150_days(logs, [], "2026-11-28") == 0.0)
+    check("no done ticks means 0.0",
+          average_done_rate_last_150_days({}, [h1, h2], "2026-11-28") == 0.0)
+
+
 if __name__ == "__main__":
     main()
     test_weekly_done_rate()
@@ -1693,4 +1811,10 @@ if __name__ == "__main__":
     test_habit_with_most_minutes_last_75_days()
     test_done_rate_last_75_days()
     test_average_done_rate_last_75_days()
+    test_habit_with_least_done_last_240_days()
+    test_habit_with_most_done_last_45_days()
+    test_habit_with_most_minutes_last_45_days()
+    test_habit_with_least_minutes_last_240_days()
+    test_done_rate_last_45_days()
+    test_average_done_rate_last_150_days()
     print(f"{PASSED} tests passed")
