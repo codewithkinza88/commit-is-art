@@ -1284,3 +1284,103 @@ def days_done_last_180_days(logs, habit, end_date=None):
     return sum(1 for i in range(180)
                if is_done(logs, habit,
                           (end - timedelta(days=i)).isoformat()))
+
+
+def best_day_last_240_days(logs, habits, end_date=None):
+    """(date, minutes) with the most minutes in the last 240 days.
+
+    ("", 0) when nothing was logged in the window. The 240-day
+    form of best_day_last_7_days; ties go to the most recent day.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    best_date, best_minutes = "", 0
+    for i in range(239, -1, -1):
+        day_str = (end - timedelta(days=i)).isoformat()
+        minutes = total_minutes_today(logs, habits, day_str)
+        if minutes > 0 and minutes >= best_minutes:
+            best_date, best_minutes = day_str, minutes
+    return best_date, best_minutes
+
+
+def best_day_last_150_days(logs, habits, end_date=None):
+    """(date, minutes) with the most minutes in the last 150 days.
+
+    ("", 0) when nothing was logged in the window. The 150-day
+    form of best_day_last_7_days; ties go to the most recent day.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    best_date, best_minutes = "", 0
+    for i in range(149, -1, -1):
+        day_str = (end - timedelta(days=i)).isoformat()
+        minutes = total_minutes_today(logs, habits, day_str)
+        if minutes > 0 and minutes >= best_minutes:
+            best_date, best_minutes = day_str, minutes
+    return best_date, best_minutes
+
+
+def minutes_for_habit_last_150_days(logs, habit, end_date=None):
+    """Minutes logged for one habit over the last 150 days.
+
+    Sums minutes_for over the 150 days ending on end_date; 0 when
+    the habit logged nothing in the window. The 150-day form of
+    minutes_for_habit_last_14_days.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    return sum(minutes_for(logs, habit.get("id"),
+                           (end - timedelta(days=i)).isoformat())
+               for i in range(150))
+
+
+def minutes_for_habit_last_300_days(logs, habit, end_date=None):
+    """Minutes logged for one habit over the last 300 days.
+
+    Sums minutes_for over the 300 days ending on end_date; 0 when
+    the habit logged nothing in the window. The 300-day form of
+    minutes_for_habit_last_14_days.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    return sum(minutes_for(logs, habit.get("id"),
+                           (end - timedelta(days=i)).isoformat())
+               for i in range(300))
+
+
+def days_done_last_240_days(logs, habit, end_date=None):
+    """How many of the last 240 days (ending on end_date) the habit
+    was done — a number from 0 to 240.
+
+    The 240-day form of days_done_last_14_days.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    return sum(1 for i in range(240)
+               if is_done(logs, habit,
+                          (end - timedelta(days=i)).isoformat()))
+
+
+def days_done_last_365_days(logs, habit, end_date=None):
+    """How many of the last 365 days (ending on end_date) the habit
+    was done — a number from 0 to 365.
+
+    The 365-day form of days_done_last_14_days.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    return sum(1 for i in range(365)
+               if is_done(logs, habit,
+                          (end - timedelta(days=i)).isoformat()))
