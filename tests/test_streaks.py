@@ -53,7 +53,9 @@ from app.streaks import (average_best_streak, best_streak,
     habits_with_best_streak_above_21,
     habits_with_current_streak_above_90,
     habits_with_best_streak_above_45,
-    habits_with_current_streak_above_21)
+    habits_with_current_streak_above_21,
+    habits_with_best_streak_above_75,
+    habits_with_current_streak_above_30)
 
 PASSED = 0
 
@@ -1011,6 +1013,52 @@ def test_habits_with_current_streak_above_21():
           habits_with_current_streak_above_21(logs, [], date(2026, 11, 9)) == [])
 
 
+def test_habits_with_best_streak_above_75():
+    from datetime import timedelta as _timedelta
+
+    h1 = new_habit("Study", "Study", 0, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 0, "📖", "#FFC6FF", "2026-11-01")
+    h3 = new_habit("Walk", "Health", 0, "🚶", "#BDE0FE", "2026-11-01")
+    logs = {}
+    start = date(2026, 8, 26)
+    for i in range(76):
+        set_done(logs, h1["id"],
+                 (start + _timedelta(days=i)).isoformat(), True)
+    for day in ("2026-11-07", "2026-11-08", "2026-11-09"):
+        set_done(logs, h2["id"], day, True)
+    check("only the 76-day best streak is above 75",
+          habits_with_best_streak_above_75(logs, [h1, h2, h3],
+                 date(2026, 11, 9)) == ["Study"])
+    check("a 75-day best streak is not above 75",
+          habits_with_best_streak_above_75(logs, [h1, h2, h3],
+                 date(2026, 11, 8)) == [])
+    check("no habits means no names",
+          habits_with_best_streak_above_75(logs, [], date(2026, 11, 9)) == [])
+
+
+def test_habits_with_current_streak_above_30():
+    from datetime import timedelta as _timedelta
+
+    h1 = new_habit("Study", "Study", 0, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 0, "📖", "#FFC6FF", "2026-11-01")
+    h3 = new_habit("Walk", "Health", 0, "🚶", "#BDE0FE", "2026-11-01")
+    logs = {}
+    start = date(2026, 10, 10)
+    for i in range(31):
+        set_done(logs, h1["id"],
+                 (start + _timedelta(days=i)).isoformat(), True)
+    for day in ("2026-11-07", "2026-11-08", "2026-11-09"):
+        set_done(logs, h2["id"], day, True)
+    check("only the 31-day current streak is above 30",
+          habits_with_current_streak_above_30(logs, [h1, h2, h3],
+                 date(2026, 11, 9)) == ["Study"])
+    check("a 30-day current streak is not above 30",
+          habits_with_current_streak_above_30(logs, [h1, h2, h3],
+                 date(2026, 11, 8)) == [])
+    check("no habits means no names",
+          habits_with_current_streak_above_30(logs, [], date(2026, 11, 9)) == [])
+
+
 if __name__ == "__main__":
     test_best_streak()
     test_average_streak()
@@ -1065,4 +1113,6 @@ if __name__ == "__main__":
     test_habits_with_current_streak_above_90()
     test_habits_with_best_streak_above_45()
     test_habits_with_current_streak_above_21()
+    test_habits_with_best_streak_above_75()
+    test_habits_with_current_streak_above_30()
     print(f"{PASSED} tests passed")
