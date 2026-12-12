@@ -2214,3 +2214,31 @@ def habit_with_most_done_last_150_days(logs, habits, end_date=None):
         if count > best_count:
             best_name, best_count = habit["name"], count
     return best_name, best_count
+
+
+def habit_with_least_done_last_150_days(logs, habits, end_date=None):
+    """(name, count) for the habit with the least done in 150 days.
+
+    Only habits with count above 0 count, so a
+    habit with no count in the window is never the "least".
+    ("", 0) when there are no habits (or nothing in the window).
+    First habit wins a tie (creation order), mirroring the
+    60-day form for the longer window.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    habits = list(habits or [])
+    if not habits:
+        return "", 0
+    window = [(end - _timedelta(days=i)).isoformat() for i in range(150)]
+    best_name, best_count = "", 0
+    for habit in habits:
+        count = sum(1 for day in window if is_done(logs, habit, day))
+        if count > 0 and (best_count == 0 or count < best_count):
+            best_name, best_count = habit["name"], count
+    return best_name, best_count
