@@ -64,7 +64,8 @@ from app.schedule import (count_due_every_day, count_due_on_weekday,
     count_due_last_60_days,
     count_due_last_75_days,
     count_due_last_120_days,
-    count_due_last_180_days)
+    count_due_last_180_days,
+    count_due_last_240_days)
 from app.tracker import set_done  # noqa: E402
 
 PASSED = 0
@@ -1053,6 +1054,21 @@ def test_count_due_last_180_days():
           count_due_last_180_days([], "2026-11-28") == 0)
 
 
+def test_count_due_last_240_days():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    h3 = new_habit("Walk", "Health", 0, "🚶", "#BDE0FE", "2026-11-01")
+    h1["days"] = [0]
+    h2["days"] = [6]
+    habits = [h1, h2, h3]
+    check("counts the habits due in the last 240 days",
+          count_due_last_240_days(habits, "2026-11-28") == 3)
+    check("only the Monday habit counts on its own",
+          count_due_last_240_days([h1], "2026-11-28") == 1)
+    check("no habits count 0",
+          count_due_last_240_days([], "2026-11-28") == 0)
+
+
 if __name__ == "__main__":
     main()
     test_due_this_week()
@@ -1119,4 +1135,5 @@ if __name__ == "__main__":
     test_count_due_last_75_days()
     test_count_due_last_120_days()
     test_count_due_last_180_days()
+    test_count_due_last_240_days()
     print(f"{PASSED} tests passed")
