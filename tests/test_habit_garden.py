@@ -91,7 +91,8 @@ from app.tracker import (  # noqa: E402
     minutes_for_habit_last_150_days,
     minutes_for_habit_last_300_days,
     days_done_last_240_days,
-    days_done_last_365_days)
+    days_done_last_365_days,
+    best_day_last_300_days)
 from app.garden import (  # noqa: E402
     counts_text, days_to_next_stage, growth_stage, garden_summary,
     empty_garden_message, next_habit_to_water, plants_by_stage,
@@ -1847,6 +1848,25 @@ def test_days_done_last_365_days():
           days_done_last_365_days({}, habit, "2026-11-09") == 0)
 
 
+def test_best_day_last_300_days():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    logs = {}
+    log_minutes(logs, h1["id"], "2026-11-08", 20)
+    log_minutes(logs, h1["id"], "2026-11-09", 30)
+    log_minutes(logs, h2["id"], "2026-11-09", 10)
+    log_minutes(logs, h1["id"], "2026-02-01", 50)
+    check("the best day of the last 300 days is found",
+          best_day_last_300_days(logs, [h1, h2], "2026-11-09")
+          == ("2026-02-01", 50))
+    check("a window before every log is empty",
+          best_day_last_300_days(logs, [h1, h2], "2026-01-01")
+          == ("", 0))
+    check("no logs means an empty pair",
+          best_day_last_300_days({}, [h1, h2], "2026-11-09")
+          == ("", 0))
+
+
 if __name__ == "__main__":
     test_add_edit_delete_habit()
     test_tick_and_minutes()
@@ -1965,5 +1985,6 @@ if __name__ == "__main__":
     test_minutes_for_habit_last_300_days()
     test_days_done_last_240_days()
     test_days_done_last_365_days()
+    test_best_day_last_300_days()
     print(f"{PASSED} tests passed")
 
