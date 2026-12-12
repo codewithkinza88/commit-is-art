@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app.habits import new_habit  # noqa: E402
 from app.tracker import set_done, log_minutes  # noqa: E402
-from app.categories import best_category, category_summary, legend_categories, total_minutes_by_category, categories_used, count_categories, best_category_minutes, worst_category, best_category_by_done_rate, category_with_lowest_done_rate, count_categories_with_done, category_with_highest_done_rate, count_categories_with_minutes, category_names_by_minutes, category_with_most_minutes, category_with_most_done, category_names_by_done_rate, category_with_lowest_minutes, category_with_lowest_done, category_with_most_done_last_30_days, category_with_most_minutes_last_30_days, category_with_most_done_last_60_days, category_with_most_minutes_last_60_days, category_with_lowest_done_last_30_days, category_with_lowest_minutes_last_30_days, category_with_most_done_last_90_days, category_with_most_minutes_last_90_days  # noqa: E402
+from app.categories import best_category, category_summary, legend_categories, total_minutes_by_category, categories_used, count_categories, best_category_minutes, worst_category, best_category_by_done_rate, category_with_lowest_done_rate, count_categories_with_done, category_with_highest_done_rate, count_categories_with_minutes, category_names_by_minutes, category_with_most_minutes, category_with_most_done, category_names_by_done_rate, category_with_lowest_minutes, category_with_lowest_done, category_with_most_done_last_30_days, category_with_most_minutes_last_30_days, category_with_most_done_last_60_days, category_with_most_minutes_last_60_days, category_with_lowest_done_last_30_days, category_with_lowest_minutes_last_30_days, category_with_most_done_last_90_days, category_with_most_minutes_last_90_days, category_with_lowest_done_last_60_days, category_with_most_done_last_120_days, category_with_most_minutes_last_120_days  # noqa: E402
 
 PASSED = 0
 
@@ -528,6 +528,66 @@ def test_category_with_most_minutes_last_90_days():
           == ("", 0))
 
 
+def test_category_with_lowest_done_last_60_days():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-27", True)
+    set_done(logs, h1["id"], "2026-11-28", True)
+    set_done(logs, h2["id"], "2026-11-28", True)
+    log_minutes(logs, h1["id"], "2026-11-28", 30)
+    log_minutes(logs, h2["id"], "2026-11-28", 50)
+    check("the category with the fewest done ticks in 60 days is found",
+          category_with_lowest_done_last_60_days(logs, [h1, h2], "2026-11-28")
+          == ("Books", 1))
+    check("no habits means an empty pair",
+          category_with_lowest_done_last_60_days(logs, [], "2026-11-28")
+          == ("", 0))
+    check("no done ticks in the window means an empty pair",
+          category_with_lowest_done_last_60_days({}, [h1, h2], "2026-11-28")
+          == ("", 0))
+
+
+def test_category_with_most_done_last_120_days():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-27", True)
+    set_done(logs, h1["id"], "2026-11-28", True)
+    set_done(logs, h2["id"], "2026-11-28", True)
+    log_minutes(logs, h1["id"], "2026-11-28", 30)
+    log_minutes(logs, h2["id"], "2026-11-28", 50)
+    check("the category with the most done ticks in 120 days is found",
+          category_with_most_done_last_120_days(logs, [h1, h2], "2026-11-28")
+          == ("Study", 2))
+    check("no habits means an empty pair",
+          category_with_most_done_last_120_days(logs, [], "2026-11-28")
+          == ("", 0))
+    check("no done ticks in the window means an empty pair",
+          category_with_most_done_last_120_days({}, [h1, h2], "2026-11-28")
+          == ("", 0))
+
+
+def test_category_with_most_minutes_last_120_days():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-27", True)
+    set_done(logs, h1["id"], "2026-11-28", True)
+    set_done(logs, h2["id"], "2026-11-28", True)
+    log_minutes(logs, h1["id"], "2026-11-28", 30)
+    log_minutes(logs, h2["id"], "2026-11-28", 50)
+    check("the category with the most minutes in 120 days is found",
+          category_with_most_minutes_last_120_days(logs, [h1, h2], "2026-11-28")
+          == ("Books", 50))
+    check("no habits means an empty pair",
+          category_with_most_minutes_last_120_days(logs, [], "2026-11-28")
+          == ("", 0))
+    check("no minutes in the window means an empty pair",
+          category_with_most_minutes_last_120_days({}, [h1, h2], "2026-11-28")
+          == ("", 0))
+
+
 if __name__ == "__main__":
     test_category_summary()
     test_best_category()
@@ -556,4 +616,7 @@ if __name__ == "__main__":
     test_category_with_lowest_minutes_last_30_days()
     test_category_with_most_done_last_90_days()
     test_category_with_most_minutes_last_90_days()
+    test_category_with_lowest_done_last_60_days()
+    test_category_with_most_done_last_120_days()
+    test_category_with_most_minutes_last_120_days()
     print(f"{PASSED} tests passed")
