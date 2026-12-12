@@ -56,7 +56,8 @@ from app.streaks import (average_best_streak, best_streak,
     habits_with_current_streak_above_21,
     habits_with_best_streak_above_75,
     habits_with_current_streak_above_30,
-    habits_with_best_streak_above_100)
+    habits_with_best_streak_above_100,
+    habits_with_current_streak_above_45)
 
 PASSED = 0
 
@@ -1083,6 +1084,29 @@ def test_habits_with_best_streak_above_100():
           == [])
 
 
+def test_habits_with_current_streak_above_45():
+    from datetime import timedelta as _timedelta
+
+    h1 = new_habit("Study", "Study", 0, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 0, "📖", "#FFC6FF", "2026-11-01")
+    logs = {}
+    start = date(2026, 9, 25)
+    for i in range(46):
+        set_done(logs, h1["id"],
+                 (start + _timedelta(days=i)).isoformat(), True)
+    for day in ("2026-11-07", "2026-11-08", "2026-11-09"):
+        set_done(logs, h2["id"], day, True)
+    check("only the 46-day current streak is above 45",
+          habits_with_current_streak_above_45(logs, [h1, h2],
+                 date(2026, 11, 9)) == ["Study"])
+    check("a 45-day current streak is not above 45",
+          habits_with_current_streak_above_45(logs, [h1, h2],
+                 date(2026, 11, 8)) == [])
+    check("no habits means no names",
+          habits_with_current_streak_above_45(logs, [], date(2026, 11, 9))
+          == [])
+
+
 if __name__ == "__main__":
     test_best_streak()
     test_average_streak()
@@ -1140,4 +1164,5 @@ if __name__ == "__main__":
     test_habits_with_best_streak_above_75()
     test_habits_with_current_streak_above_30()
     test_habits_with_best_streak_above_100()
+    test_habits_with_current_streak_above_45()
     print(f"{PASSED} tests passed")
