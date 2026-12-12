@@ -2,6 +2,14 @@
 
 All notable changes to Habit Garden are listed here.
 
+## 2026-12-12 — Last 150 days, last 300 days and streaks past 100 (version 1.31.0)
+
+- Schedule: `count_due_last_60_days()`, `count_due_last_75_days()`, `count_due_last_120_days()`, `count_due_last_180_days()`, `count_due_last_240_days()` and `count_due_last_365_days()` count the due habits of the last 60, 75, 120, 180, 240 and 365 days in short form.
+- Notifications: `count_read_last_150_days()` and `count_read_last_300_days()` count the read notifications of the last 150 and 300 days, `count_unread_last_150_days()` and `count_unread_last_300_days()` count the unread.
+- Tracker: `best_day_last_300_days()` finds the best day of the last 300 days, `minutes_for_habit_last_21_days()` sums a habit's minutes over three weeks, and `days_done_last_150_days()` and `days_done_last_300_days()` count the done days.
+- Insights: `habit_with_most_done_last_150_days()`, `habit_with_least_done_last_150_days()`, `habit_with_most_minutes_last_150_days()` and `habit_with_least_minutes_last_150_days()` pair the top and least habits of the last 150 days, `done_rate_last_150_days()` is the 150-day done rate and `average_done_rate_last_300_days()` the 300-day mean.
+- Categories, streaks, month and notes: `category_with_lowest_minutes_last_60_days()` names the lowest-minutes category of the last 60 days with `category_with_most_done_last_150_days()` and `category_with_most_minutes_last_150_days()` pairing the top categories of the last 150, `habits_with_best_streak_above_100()` names the habits past 100 days on their best streak with `habits_with_current_streak_above_45()` naming the habits past 45 on their current streak, and `total_minutes_last_45_days()` and `total_done_last_75_days()` count the minutes and ticks with `notes_count_last_150_days()` and `notes_count_last_240_days()` counting the notes.
+
 ## 2026-12-10 — Last 300 days, the year's best day and 150-day rates (version 1.30.0)
 
 - Schedule: `count_habits_due_last_300_days()` counts the due habits of the last 300 days, `count_due_last_7_days()`, `count_due_last_14_days()`, `count_due_last_30_days()` and `count_due_last_90_days()` count the last 7, 14, 30 and 90 days'.
