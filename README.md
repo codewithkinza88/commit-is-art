@@ -31,8 +31,8 @@ see `docs/UI.md` for the full guide.
   You need Python 3.10+ on your computer. That is all — there is no
   account or sign-in.
 - **Android APK (latest built version):**
-  [Download Habit Garden APK — 60.6 MB](https://github.com/codewithkinza88/commit-is-art/actions/runs/48938207560/artifacts/16601760944)
-  — built 12 December 2026 from commit `5e691ec` (GitHub Actions run #33).
+  [Download Habit Garden APK — 60.6 MB](https://github.com/codewithkinza88/commit-is-art/actions/runs/48943610278/artifacts/16603548917)
+  — built 12 December 2026 from commit `7a05e07` (GitHub Actions run #34).
   Sign in to GitHub as `codewithkinza88` first (otherwise the link
   shows a 404), download the ZIP, unzip it, and install the APK inside.
   Do not install older APKs — they crash on launch. This APK has not
