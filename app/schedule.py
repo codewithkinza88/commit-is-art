@@ -952,3 +952,12 @@ def count_due_last_90_days(habits, end_date=None):
     ending on end_date.
     """
     return count_habits_due_last_90_days(habits, end_date)
+
+
+def count_due_last_60_days(habits, end_date=None):
+    """How many habits are due in the last 60 days (0 when none).
+
+    The short count form of count_habits_due_last_60_days, for the
+    60 days ending on end_date.
+    """
+    return count_habits_due_last_60_days(habits, end_date)
