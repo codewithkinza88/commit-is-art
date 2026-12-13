@@ -1006,3 +1006,12 @@ def count_due_last_365_days(habits, end_date=None):
     365 days ending on end_date.
     """
     return count_habits_due_last_365_days(habits, end_date)
+
+
+def count_due_last_150_days(habits, end_date=None):
+    """How many habits are due in the last 150 days (0 when none).
+
+    The short count form of count_habits_due_last_150_days, for the
+    150 days ending on end_date.
+    """
+    return count_habits_due_last_150_days(habits, end_date)
