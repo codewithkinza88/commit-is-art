@@ -722,3 +722,14 @@ def habits_with_current_streak_above_75(logs, habits, end_date=None):
     """
     return [habit["name"] for habit in (habits or [])
             if current_streak(logs, habit, end_date=end_date) > 75]
+
+
+def habits_with_current_streak_above_120(logs, habits, end_date=None):
+    """Names of habits whose current streak is above 120.
+
+    Creation order is kept; [] when no habit reaches the level
+    (or there are no habits). The above-120 form of
+    habits_with_current_streak_at_least, with a strict threshold.
+    """
+    return [habit["name"] for habit in (habits or [])
+            if current_streak(logs, habit, end_date=end_date) > 120]
