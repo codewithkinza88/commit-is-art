@@ -708,3 +708,21 @@ def total_done_last_75_days(logs, habits, end_date=None):
     return sum(done_count_today(logs, habits,
                                 (end - timedelta(days=i)).isoformat())
                for i in range(75))
+
+
+def total_minutes_last_75_days(logs, habits, end_date=None):
+    """Total minutes logged across all habits in the 75 days to end_date.
+
+    Sums total_minutes_today over the window; the rolling-window
+    form beside total_minutes_last_60_days. 0 when there are no
+    logs or no habits.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    total = 0
+    for i in range(75):
+        day = (end - timedelta(days=i)).isoformat()
+        total += total_minutes_today(logs, habits, day)
+    return total
