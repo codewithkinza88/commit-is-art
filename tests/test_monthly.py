@@ -52,7 +52,8 @@ from app.monthly import (average_minutes_on_logged_days,  # noqa: E402
     total_minutes_last_21_days,
     total_minutes_last_45_days,
     total_done_last_75_days,
-    total_minutes_last_75_days)
+    total_minutes_last_75_days,
+    total_minutes_last_150_days)
 
 PASSED = 0
 
@@ -826,6 +827,22 @@ def test_total_minutes_last_75_days():
           total_minutes_last_75_days({}, [h1, h2], "2026-11-09") == 0)
 
 
+def test_total_minutes_last_150_days():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    logs = {}
+    log_minutes(logs, h1["id"], "2026-11-08", 20)
+    log_minutes(logs, h1["id"], "2026-11-09", 30)
+    log_minutes(logs, h2["id"], "2026-11-09", 10)
+    log_minutes(logs, h1["id"], "2026-09-20", 40)
+    check("counts the minutes of the 150-day window",
+          total_minutes_last_150_days(logs, [h1, h2], "2026-11-09") == 100)
+    check("an earlier window end counts fewer minutes",
+          total_minutes_last_150_days(logs, [h1, h2], "2026-11-08") == 60)
+    check("no minutes in the window means 0",
+          total_minutes_last_150_days({}, [h1, h2], "2026-11-09") == 0)
+
+
 if __name__ == "__main__":
     test_monthly_november()
     test_monthly_february_leap_year()
@@ -877,4 +894,5 @@ if __name__ == "__main__":
     test_total_minutes_last_45_days()
     test_total_done_last_75_days()
     test_total_minutes_last_75_days()
+    test_total_minutes_last_150_days()
     print(f"{PASSED} tests passed")
