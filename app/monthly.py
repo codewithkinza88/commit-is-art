@@ -759,3 +759,22 @@ def total_done_last_150_days(logs, habits, end_date=None):
     return sum(done_count_today(logs, habits,
                                 (end - timedelta(days=i)).isoformat())
                for i in range(150))
+
+
+def average_minutes_per_day_last_90_days(logs, habits, end_date=None):
+    """Total minutes in the 90-day window / 90 (0.0 when none).
+
+    The 90-day rolling-window form beside
+    average_minutes_per_day_last_60_days, dividing by the 90
+    window days instead of 60.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    total = sum(total_minutes_today(logs, habits,
+                                    (end - timedelta(days=i)).isoformat())
+                for i in range(90))
+    if not total:
+        return 0.0
+    return round(total / 90, 1)
