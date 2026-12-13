@@ -2,6 +2,13 @@
 
 All notable changes to Habit Garden are listed here.
 
+## 2026-12-13 — Last 240 days, last 300 days and streaks past 150 (version 1.32.0)
+
+- Schedule and tracker: `count_due_last_150_days()` counts the due habits of the last 150 days in short form, and `days_done_last_21_days()` counts a habit's done days over three weeks.
+- Insights: `habit_with_most_done_last_240_days()` and `habit_with_most_minutes_last_240_days()` pair the top habits of the last 240 days, `habit_with_most_done_last_300_days()`, `habit_with_least_done_last_300_days()`, `habit_with_most_minutes_last_300_days()` and `habit_with_least_minutes_last_300_days()` pair the top and least habits of the last 300, `done_rate_last_240_days()` and `done_rate_last_300_days()` are the 240- and 300-day done rates and `average_done_rate_last_120_days()` and `average_done_rate_last_240_days()` the 120- and 240-day means.
+- Categories: `category_with_most_done_last_180_days()` and `category_with_most_minutes_last_180_days()` pair the top categories of the last 180 days with `category_with_most_done_last_240_days()` and `category_with_most_minutes_last_240_days()` pairing the top categories of the last 240, and `category_with_lowest_done_last_90_days()`, `category_with_lowest_minutes_last_90_days()`, `category_with_lowest_done_last_120_days()` and `category_with_lowest_minutes_last_120_days()` name the lowest categories of the last 90 and 120 days.
+- Streaks, month and notes: `habits_with_best_streak_above_150()` names the habits past 150 days on their best streak with `habits_with_current_streak_above_75()` and `habits_with_current_streak_above_120()` naming the habits past 75 and 120 on their current streak, `total_minutes_last_75_days()` and `total_minutes_last_150_days()` count the minutes with `total_done_last_150_days()` counting the ticks and `average_minutes_per_day_last_90_days()` averaging the minutes, and `notes_count_last_300_days()` and `notes_count_last_365_days()` count the notes.
+
 ## 2026-12-12 — Last 150 days, last 300 days and streaks past 100 (version 1.31.0)
 
 - Schedule: `count_due_last_60_days()`, `count_due_last_75_days()`, `count_due_last_120_days()`, `count_due_last_180_days()`, `count_due_last_240_days()` and `count_due_last_365_days()` count the due habits of the last 60, 75, 120, 180, 240 and 365 days in short form.
