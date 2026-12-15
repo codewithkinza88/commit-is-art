@@ -2,6 +2,12 @@
 
 All notable changes to Habit Garden are listed here.
 
+## 2026-12-14 — Last 300 days, last 365 days and streaks past 180 (version 1.33.0)
+
+- Schedule and insights: `count_due_last_300_days()` counts the due habits of the last 300 days in short form, and `habit_with_least_done_last_365_days()` names the least-done habit of the last year.
+- Categories: `category_with_most_done_last_300_days()` and `category_with_most_minutes_last_300_days()` pair the top categories of the last 300 days with `category_with_most_done_last_365_days()` and `category_with_most_minutes_last_365_days()` pairing the top categories of the last year, and `category_with_lowest_done_last_150_days()`, `category_with_lowest_minutes_last_150_days()`, `category_with_lowest_done_last_180_days()`, `category_with_lowest_minutes_last_180_days()`, `category_with_lowest_done_last_240_days()`, `category_with_lowest_minutes_last_240_days()`, `category_with_lowest_done_last_300_days()` and `category_with_lowest_minutes_last_300_days()` name the lowest categories of the last 150, 180, 240 and 300 days.
+- Streaks, month and notes: `habits_with_best_streak_above_180()` names the habits past 180 days on their best streak with `habits_with_current_streak_above_100()`, `habits_with_current_streak_above_150()` and `habits_with_current_streak_above_180()` naming the habits past 100, 150 and 180 on their current streak, `total_done_last_240_days()` and `total_done_last_300_days()` count the ticks with `total_minutes_last_240_days()` and `total_minutes_last_300_days()` counting the minutes and `average_minutes_per_day_last_150_days()`, `average_minutes_per_day_last_180_days()`, `average_minutes_per_day_last_240_days()` and `average_minutes_per_day_last_300_days()` averaging them, and `notes_count_last_21_days()`, `notes_count_last_45_days()` and `notes_count_last_75_days()` count the notes.
+
 ## 2026-12-13 — Last 240 days, last 300 days and streaks past 150 (version 1.32.0)
 
 - Schedule and tracker: `count_due_last_150_days()` counts the due habits of the last 150 days in short form, and `days_done_last_21_days()` counts a habit's done days over three weeks.
