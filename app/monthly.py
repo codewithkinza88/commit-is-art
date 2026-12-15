@@ -901,3 +901,22 @@ def average_minutes_per_day_last_240_days(logs, habits, end_date=None):
     if not total:
         return 0.0
     return round(total / 240, 1)
+
+
+def average_minutes_per_day_last_300_days(logs, habits, end_date=None):
+    """Total minutes in the 300-day window / 300 (0.0 when none).
+
+    The 300-day rolling-window form beside
+    average_minutes_per_day_last_90_days, dividing by the 300
+    window days instead of 90.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    total = sum(total_minutes_today(logs, habits,
+                                    (end - timedelta(days=i)).isoformat())
+                for i in range(300))
+    if not total:
+        return 0.0
+    return round(total / 300, 1)

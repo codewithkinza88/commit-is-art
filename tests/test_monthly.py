@@ -62,7 +62,8 @@ from app.monthly import (average_minutes_on_logged_days,  # noqa: E402
     total_minutes_last_300_days,
     average_minutes_per_day_last_150_days,
     average_minutes_per_day_last_180_days,
-    average_minutes_per_day_last_240_days)
+    average_minutes_per_day_last_240_days,
+    average_minutes_per_day_last_300_days)
 
 PASSED = 0
 
@@ -999,6 +1000,22 @@ def test_average_minutes_per_day_last_240_days():
           average_minutes_per_day_last_240_days(logs, [], "2026-11-09") == 0.0)
 
 
+def test_average_minutes_per_day_last_300_days():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    logs = {}
+    log_minutes(logs, h1["id"], "2026-11-08", 20)
+    log_minutes(logs, h1["id"], "2026-11-09", 30)
+    log_minutes(logs, h2["id"], "2026-11-09", 10)
+    log_minutes(logs, h1["id"], "2026-09-20", 40)
+    check("100 minutes over 300 days averages 0.3 a day",
+          average_minutes_per_day_last_300_days(logs, [h1, h2], "2026-11-09") == 0.3)
+    check("no minutes in the window means 0.0",
+          average_minutes_per_day_last_300_days({}, [h1, h2], "2026-11-09") == 0.0)
+    check("no habits means 0.0",
+          average_minutes_per_day_last_300_days(logs, [], "2026-11-09") == 0.0)
+
+
 if __name__ == "__main__":
     test_monthly_november()
     test_monthly_february_leap_year()
@@ -1060,4 +1077,5 @@ if __name__ == "__main__":
     test_average_minutes_per_day_last_150_days()
     test_average_minutes_per_day_last_180_days()
     test_average_minutes_per_day_last_240_days()
+    test_average_minutes_per_day_last_300_days()
     print(f"{PASSED} tests passed")
