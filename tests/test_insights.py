@@ -119,7 +119,8 @@ from app.insights import (average_consistency, consistency_message,  # noqa: E40
     habit_with_most_done_last_28_days,
     habit_with_least_done_last_28_days,
     habit_with_most_minutes_last_28_days,
-    habit_with_least_minutes_last_28_days)
+    habit_with_least_minutes_last_28_days,
+    done_rate_last_28_days)
 from app.tracker import set_done, log_minutes  # noqa: E402
 
 PASSED = 0
@@ -2099,6 +2100,20 @@ def test_habit_with_least_minutes_last_28_days():
     check("nothing in the window means an empty pair", habit_with_least_minutes_last_28_days({}, [h1, h2], "2026-11-28") == ("", 0))
 
 
+def test_done_rate_last_28_days():
+    h1 = new_habit("Study", "Study", 60, "📚", "#A5D8FF", "2026-11-01")
+    h2 = new_habit("Read", "Books", 30, "📖", "#F9A8D4", "2026-11-01")
+    logs = {}
+    set_done(logs, h1["id"], "2026-11-27", True)
+    set_done(logs, h1["id"], "2026-11-28", True)
+    set_done(logs, h2["id"], "2026-11-28", True)
+    log_minutes(logs, h1["id"], "2026-11-28", 30)
+    log_minutes(logs, h2["id"], "2026-11-28", 50)
+    check("three done of 56 due over 28 days is 5.4 percent", done_rate_last_28_days(logs, [h1, h2], "2026-11-28") == 5.4)
+    check("no habits means 0.0", done_rate_last_28_days(logs, [], "2026-11-28") == 0.0)
+    check("no done ticks means 0.0", done_rate_last_28_days({}, [h1, h2], "2026-11-28") == 0.0)
+
+
 if __name__ == "__main__":
     main()
     test_weekly_done_rate()
@@ -2207,4 +2222,5 @@ if __name__ == "__main__":
     test_habit_with_least_done_last_28_days()
     test_habit_with_most_minutes_last_28_days()
     test_habit_with_least_minutes_last_28_days()
+    test_done_rate_last_28_days()
     print(f"{PASSED} tests passed")
