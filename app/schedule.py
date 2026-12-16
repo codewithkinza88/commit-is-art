@@ -1077,3 +1077,12 @@ def count_habits_due_last_100_days(habits, end_date=None):
                for i in range(100)):
             count += 1
     return count
+
+
+def count_due_last_100_days(habits, end_date=None):
+    """How many habits are due in the last 100 days (0 when none).
+
+    The short count form of count_habits_due_last_100_days, for the
+    100 days ending on end_date.
+    """
+    return count_habits_due_last_100_days(habits, end_date)
