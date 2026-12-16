@@ -2787,3 +2787,26 @@ def done_rate_last_28_days(logs, habits, end_date=None):
     if not due:
         return 0.0
     return round(100 * done / due, 1)
+
+
+def average_done_rate_last_28_days(logs, habits, end_date=None):
+    """Mean done rate across all habits over the last 28 days.
+
+    Each habit's rate is its done days / 28 (via
+    done_rate_for_habit), averaged and shown as a percent;
+    0.0 when there are no habits. The 28-day form of
+    average_done_rate_last_30_days.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    habits = list(habits or [])
+    if not habits:
+        return 0.0
+    date_strs = [(end - _timedelta(days=i)).isoformat() for i in range(28)]
+    rates = [done_rate_for_habit(logs, habit, date_strs) for habit in habits]
+    return round(100 * sum(rates) / len(rates), 1)
