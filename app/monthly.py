@@ -933,3 +933,20 @@ def total_done_last_28_days(logs, habits, end_date=None):
     else:
         end = end_date or date.today()
     return sum(done_count_today(logs, habits, (end - timedelta(days=i)).isoformat()) for i in range(28))
+
+
+def total_minutes_last_28_days(logs, habits, end_date=None):
+    """Total minutes logged across all habits in the 28 days to end_date.
+
+    Sums total_minutes_today over the window; 0 when there are
+    no logs or no habits.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    total = 0
+    for i in range(28):
+        day = (end - timedelta(days=i)).isoformat()
+        total += total_minutes_today(logs, habits, day)
+    return total
