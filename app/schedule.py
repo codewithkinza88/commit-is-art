@@ -1046,3 +1046,12 @@ def count_habits_due_last_28_days(habits, end_date=None):
                for i in range(28)):
             count += 1
     return count
+
+
+def count_due_last_28_days(habits, end_date=None):
+    """How many habits are due in the last 28 days (0 when none).
+
+    The short count form of count_habits_due_last_28_days, for the
+    28 days ending on end_date.
+    """
+    return count_habits_due_last_28_days(habits, end_date)
