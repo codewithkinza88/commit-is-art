@@ -1464,3 +1464,16 @@ def days_done_last_21_days(logs, habit, end_date=None):
     return sum(1 for i in range(21)
                if is_done(logs, habit,
                           (end - timedelta(days=i)).isoformat()))
+
+
+def days_done_last_28_days(logs, habit, end_date=None):
+    """How many of the last 28 days (ending on end_date) the habit
+    was done — a number from 0 to 28.
+
+    The 28-day form of days_done_last_30_days.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    return sum(1 for i in range(28) if is_done(logs, habit, (end - timedelta(days=i)).isoformat()))
