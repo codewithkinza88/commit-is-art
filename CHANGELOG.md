@@ -2,6 +2,12 @@
 
 All notable changes to Habit Garden are listed here.
 
+## 2026-12-16 — Last 28 days and last 100 days (version 1.34.0)
+
+- Schedule and tracker: `count_habits_due_last_28_days()` and `count_due_last_28_days()` count the due habits of the last 28 days with `count_habits_due_last_100_days()` and `count_due_last_100_days()` counting the last 100 days, and `days_done_last_28_days()` counts a habit's done days in four weeks.
+- Insights and categories: the most/least habit and category helpers for the last 28 days, `done_rate_last_28_days()` and `average_done_rate_last_28_days()`, plus `habit_with_most_done_last_100_days()`, `habit_with_least_minutes_last_100_days()`, `category_with_most_done_last_100_days()` and `category_with_lowest_minutes_last_100_days()` for the last 100 days.
+- Month, notes and streaks: `total_done_last_28_days()`, `total_minutes_last_28_days()` and `average_minutes_per_day_last_28_days()` with their 100-day forms, `notes_count_last_28_days()` and `notes_count_last_100_days()`, and `habits_with_best_streak_above_28()` and `habits_with_current_streak_above_28()`.
+
 ## 2026-12-14 — Last 300 days, last 365 days and streaks past 180 (version 1.33.0)
 
 - Schedule and insights: `count_due_last_300_days()` counts the due habits of the last 300 days in short form, and `habit_with_least_done_last_365_days()` names the least-done habit of the last year.
