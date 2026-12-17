@@ -996,3 +996,19 @@ def total_minutes_last_100_days(logs, habits, end_date=None):
         day = (end - timedelta(days=i)).isoformat()
         total += total_minutes_today(logs, habits, day)
     return total
+
+
+def average_minutes_per_day_last_100_days(logs, habits, end_date=None):
+    """Total minutes in the 100-day window / 100 (0.0 when none).
+
+    The 100-day rolling-window form beside
+    average_minutes_per_day_last_30_days.
+    """
+    if isinstance(end_date, str):
+        end = date.fromisoformat(end_date)
+    else:
+        end = end_date or date.today()
+    total = sum(total_minutes_today(logs, habits, (end - timedelta(days=i)).isoformat()) for i in range(100))
+    if not total:
+        return 0.0
+    return round(total / 100, 1)
