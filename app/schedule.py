@@ -1108,3 +1108,12 @@ def count_habits_due_last_35_days(habits, end_date=None):
                for i in range(35)):
             count += 1
     return count
+
+
+def count_due_last_35_days(habits, end_date=None):
+    """How many habits are due in the last 35 days (0 when none).
+
+    The short count form of count_habits_due_last_35_days, for the
+    35 days ending on end_date.
+    """
+    return count_habits_due_last_35_days(habits, end_date)
