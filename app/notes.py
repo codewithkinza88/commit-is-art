@@ -901,3 +901,21 @@ def notes_count_last_100_days(notes, end_date=None):
         end = end_date or _date.today()
     start = (end - _timedelta(days=99)).isoformat()
     return len(notes_in_range(notes or {}, start, end.isoformat()))
+
+
+def notes_count_last_35_days(notes, end_date=None):
+    """How many non-empty notes were written in the last 35 days.
+
+    Counts notes_in_range over the 35 days ending on end_date
+    (default today); 0 when nothing was written in the window.
+    The 35-day form of notes_count_last_30_days.
+    """
+    from datetime import date as _date
+    from datetime import timedelta as _timedelta
+
+    if isinstance(end_date, str):
+        end = _date.fromisoformat(end_date)
+    else:
+        end = end_date or _date.today()
+    start = (end - _timedelta(days=34)).isoformat()
+    return len(notes_in_range(notes or {}, start, end.isoformat()))
