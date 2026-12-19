@@ -1139,3 +1139,12 @@ def count_habits_due_last_200_days(habits, end_date=None):
                for i in range(200)):
             count += 1
     return count
+
+
+def count_due_last_200_days(habits, end_date=None):
+    """How many habits are due in the last 200 days (0 when none).
+
+    The short count form of count_habits_due_last_200_days, for the
+    200 days ending on end_date.
+    """
+    return count_habits_due_last_200_days(habits, end_date)
